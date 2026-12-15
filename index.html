@@ -117,6 +117,12 @@ const LICH = [
 {"ma": "Bài 10.3", "ngay": "2026-12-30", "gio": "21:12", "kenh": "Threads", "chude": "Set sơ mi trắng cổ trụ tay phồng và chân váy bí trắng", "link": null, "tt": "Chờ duyệt"},
 {"ma": "Bài 10.4", "ngay": "2026-12-30", "gio": "06:25", "kenh": "Instagram", "chude": "Set sơ mi trắng cổ trụ tay phồng và chân váy bí trắng", "link": null, "tt": "Chờ duyệt"}
 ];
+// Số đọc trực tiếp trên Facebook, chỉ dùng khi Buffer chưa có số của bài đó.
+const FB = {luc: '2026-12-15T15:49:00+07:00', so: {
+'6b20f7239694cc3366263ecc': {reach:0,views:2,impressions:1,reactions:1,comments:1,shares:0},
+'6b20c58554d6a426ba9c4e1d': {reach:29,views:48,impressions:45,reactions:1,comments:1,shares:0},
+'6b20c31508e878e28e71e705': {reach:1,views:10,impressions:1,reactions:1,comments:1,shares:0}
+}};
 const TEN = {reach:'Người xem',impressions:'Lượt hiển thị',reactions:'Cảm xúc',comments:'Bình luận',shares:'Chia sẻ',clicks:'Lượt bấm',views:'Lượt xem',reposts:'Đăng lại',saves:'Lưu lại'};
 const CHINH = ['reach','impressions','reactions','comments','shares','clicks'];
 const KENH = {facebook:'Facebook',tiktok:'TikTok',instagram:'Instagram',threads:'Threads'};
@@ -124,7 +130,7 @@ const $ = (id) => document.getElementById(id);
 const so = (n) => new Intl.NumberFormat('vi-VN').format(n);
 const gio = (iso) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date(iso)).map((x) => [x.type, x.value])); return `${p.hour}:${p.minute} ngày ${p.day}/${p.month}/${p.year}`; };
 const the = (tag, cls, chu) => { const e = document.createElement(tag); if (cls) e.className = cls; if (chu != null) e.textContent = chu; return e; };
-const xem = (b) => b.so ? (b.so.reach || b.so.views || 0) : 0;
+const xem = (b) => b.so ? (b.so.reach ?? b.so.views ?? 0) : 0;
 const dongDau = (b) => b.noidung.split('\n')[0] || 'Bài không có chữ';
 
 const veBai = (b) => {
@@ -136,6 +142,7 @@ const veBai = (b) => {
   for (const k of Object.keys(TEN)) if (CHINH.includes(k) || (b.so && k in b.so)) { const d = the('div'); d.append(the('dt', '', TEN[k]), the('dd', '', b.so && k in b.so ? so(b.so[k]) : '—')); dl.append(d); }
   than.append(dl);
   if (!b.so) than.append(the('p', 'nho', 'Đang chờ số liệu. Bài mới thường có số sau khoảng một ngày.'));
+  if (b.fb) than.append(the('p', 'nho', `Số xem trực tiếp trên Facebook lúc ${gio(FB.luc)}. Khi Buffer có số mới, trang sẽ tự thay.`));
   const d = the('details'); d.append(the('summary', '', 'Xem cả bài viết'), the('div', 'day-du', b.noidung)); than.append(d);
   if (/^https:\/\//.test(b.link || '')) { const a = the('a', '', 'Mở bài trên ' + mang); a.href = b.link; a.target = '_blank'; a.rel = 'noopener'; than.append(a); }
   o.append(anh, than); return o;
@@ -181,6 +188,7 @@ veLich();
 fetch('data.json?t=' + Date.now()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(({capnhat, bai}) => {
   const cu = Date.now() - new Date(capnhat) > 3 * 864e5;
   $('luc').textContent = 'Cập nhật lúc ' + gio(capnhat) + (cu ? '. Số liệu đang chậm hơn bình thường.' : '');
+  for (const b of bai) if (!b.so && FB.so[b.id]) { b.so = FB.so[b.id]; b.fb = true; }
   baiBuffer = bai; veLich();
   const co = bai.filter((b) => b.so);
   $('t-bai').textContent = so(bai.length);
