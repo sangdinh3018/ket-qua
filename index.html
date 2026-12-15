@@ -56,7 +56,7 @@ select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(-
 <body>
 <main>
   <div><h1>Min Charie: lịch và kết quả đăng bài</h1>
-  <p class="mo">Đã đăng <b id="t-bai">–</b> bài qua Buffer. Trong lịch còn <b id="t-con">–</b> bài, trong đó <b id="t-vuong">–</b> bài chưa đăng được vì thiếu sản phẩm thật hoặc nội dung.</p>
+  <p class="mo">Đã đăng <b id="t-bai">–</b> bài qua Buffer. Trong lịch còn <b id="t-con">–</b> bài, trong đó <b id="t-vuong">–</b> bài cần bạn kiểm tra ảnh hoặc sửa nội dung.</p>
   <p class="nho" id="luc">Đang tải số liệu…</p></div>
   <div class="tong">
     <div class="hop"><span class="mo">Người xem</span><span class="lon" id="t-xem">–</span><span class="nho">Cộng người xem của từng bài</span></div>
@@ -66,7 +66,7 @@ select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(-
   </div>
   <section><div><h2>Bài đã đăng và kết quả</h2><p class="nho">Buffer cập nhật số liệu mỗi ngày một lần. Bài mới đăng hiện dấu “—” cho đến lần cập nhật sau đó.</p></div><div class="ds" id="ds"></div></section>
   <section>
-    <div class="dau"><div><h2>Lịch đăng 2 tuần</h2><p class="nho">Lấy từ file Excel lúc xuất gần nhất.</p></div><select id="loc" aria-label="Lọc theo kênh"><option value="">Mọi kênh</option><option>Facebook</option><option>TikTok</option><option>Instagram</option><option>Threads</option></select></div>
+    <div class="dau"><div><h2>Lịch đăng bài</h2><p class="nho">Lấy từ file Excel lúc xuất gần nhất.</p></div><select id="loc" aria-label="Lọc theo kênh"><option value="">Mọi kênh</option><option>Facebook</option><option>TikTok</option><option>Instagram</option><option>Threads</option></select></div>
     <div class="chu" id="chu"></div>
     <div class="lich" id="lich"></div>
   </section>
@@ -74,38 +74,48 @@ select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(-
 </main>
 <script>
 {
-// Lịch lấy từ lich-noi-dung-2-tuan.xlsx
+// Lịch lấy từ lich-dang-bai.xlsx
 const LICH = [
-{"ma": "B01", "ngay": "2026-12-21", "gio": "12:00", "kenh": "Threads", "chude": "Màu bạn mặc nhiều nhất", "link": null, "tt": "Chờ duyệt"},
-{"ma": "B02", "ngay": "2026-12-21", "gio": "20:00", "kenh": "Facebook", "chude": "Giới thiệu sản phẩm", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B03", "ngay": "2026-12-22", "gio": "12:00", "kenh": "Threads", "chude": "Mẹo chọn đồ buổi sáng", "link": null, "tt": "Chờ duyệt"},
-{"ma": "B04", "ngay": "2026-12-22", "gio": "19:30", "kenh": "TikTok", "chude": "1 món, 3 cách phối", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B05", "ngay": "2026-12-22", "gio": "20:00", "kenh": "Instagram", "chude": "Xem kỹ từng chi tiết", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B06", "ngay": "2026-12-23", "gio": "12:00", "kenh": "Threads", "chude": "Một ngày ở shop", "link": null, "tt": "Chờ duyệt"},
-{"ma": "B07", "ngay": "2026-12-23", "gio": "20:00", "kenh": "Facebook", "chude": "Phản hồi của khách", "link": null, "tt": "Thiếu nội dung"},
-{"ma": "B08", "ngay": "2026-12-24", "gio": "12:00", "kenh": "Threads", "chude": "Đồ mặc tối Giáng sinh", "link": null, "tt": "Chờ duyệt"},
-{"ma": "B09", "ngay": "2026-12-24", "gio": "19:30", "kenh": "TikTok", "chude": "Thử đồ thật", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B10", "ngay": "2026-12-24", "gio": "20:00", "kenh": "Instagram", "chude": "Bộ đồ Giáng sinh", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B11", "ngay": "2026-12-25", "gio": "12:00", "kenh": "Threads", "chude": "Một câu về sản phẩm", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B12", "ngay": "2026-12-25", "gio": "20:00", "kenh": "Facebook", "chude": "Cách tự đo để chọn size", "link": "https://www.facebook.com/122096023923589639/posts/122096023431589639", "tt": "Đã đăng"},
-{"ma": "B13", "ngay": "2026-12-26", "gio": "19:30", "kenh": "TikTok", "chude": "Đóng đơn cùng shop", "link": null, "tt": "Chờ duyệt"},
-{"ma": "B14", "ngay": "2026-12-26", "gio": "20:00", "kenh": "Instagram", "chude": "Hậu trường chụp ảnh", "link": null, "tt": "Chờ duyệt"},
-{"ma": "B15", "ngay": "2026-12-27", "gio": "20:00", "kenh": "Facebook", "chude": "Ưu đãi cuối tuần 1", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B16", "ngay": "2026-12-28", "gio": "12:00", "kenh": "Threads", "chude": "Món đồ mặc nhiều nhất năm", "link": null, "tt": "Chờ duyệt"},
-{"ma": "B17", "ngay": "2026-12-28", "gio": "20:00", "kenh": "Facebook", "chude": "Giới thiệu sản phẩm", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B18", "ngay": "2026-12-29", "gio": "12:00", "kenh": "Threads", "chude": "Hỏi chọn màu", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B19", "ngay": "2026-12-29", "gio": "19:30", "kenh": "TikTok", "chude": "Từ đi làm sang đi chơi", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B20", "ngay": "2026-12-29", "gio": "20:00", "kenh": "Instagram", "chude": "Một món, nhiều màu", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B21", "ngay": "2026-12-30", "gio": "12:00", "kenh": "Threads", "chude": "Hỏi ý khách", "link": null, "tt": "Chờ duyệt"},
-{"ma": "B22", "ngay": "2026-12-30", "gio": "20:00", "kenh": "Facebook", "chude": "3 công thức phối dễ nhớ", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B23", "ngay": "2026-12-31", "gio": "12:00", "kenh": "Threads", "chude": "Dọn tủ đồ cuối năm", "link": null, "tt": "Chờ duyệt"},
-{"ma": "B24", "ngay": "2026-12-31", "gio": "19:30", "kenh": "TikTok", "chude": "3 điều nên biết trước khi mua", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B25", "ngay": "2026-12-31", "gio": "20:00", "kenh": "Instagram", "chude": "Bộ đồ đêm giao thừa", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B26", "ngay": "2027-01-01", "gio": "10:00", "kenh": "Facebook", "chude": "Chúc năm mới và ưu đãi", "link": null, "tt": "Chờ duyệt"},
-{"ma": "B27", "ngay": "2027-01-01", "gio": "12:00", "kenh": "Threads", "chude": "Mục tiêu mua sắm năm mới", "link": null, "tt": "Chờ duyệt"},
-{"ma": "B28", "ngay": "2027-01-02", "gio": "19:30", "kenh": "TikTok", "chude": "Hỏi đáp về sản phẩm", "link": null, "tt": "Cần sản phẩm thật"},
-{"ma": "B29", "ngay": "2027-01-02", "gio": "20:00", "kenh": "Instagram", "chude": "Khách mặc đẹp", "link": null, "tt": "Thiếu nội dung"},
-{"ma": "B30", "ngay": "2027-01-03", "gio": "20:00", "kenh": "Facebook", "chude": "Nhắc ưu đãi sắp hết", "link": null, "tt": "Thiếu nội dung"}
+{"ma": "Bài 1.1", "ngay": "2026-12-15", "gio": "15:15", "kenh": "Facebook", "chude": "Set đỏ rượu vang trễ vai, chân váy ngắn", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 1.2", "ngay": "2026-12-21", "gio": "19:00", "kenh": "TikTok", "chude": "Set đỏ rượu vang trễ vai, chân váy ngắn", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 1.3", "ngay": "2026-12-21", "gio": "21:12", "kenh": "Threads", "chude": "Set đỏ rượu vang trễ vai, chân váy ngắn", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 1.4", "ngay": "2026-12-21", "gio": "06:25", "kenh": "Instagram", "chude": "Set đỏ rượu vang trễ vai, chân váy ngắn", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 2.1", "ngay": "2026-12-15", "gio": "19:15", "kenh": "Facebook", "chude": "Đầm lụa xanh navy cổ V, nhún ngực, dáng dài", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 2.2", "ngay": "2026-12-22", "gio": "19:00", "kenh": "TikTok", "chude": "Đầm lụa xanh navy cổ V, nhún ngực, dáng dài", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 2.3", "ngay": "2026-12-22", "gio": "21:12", "kenh": "Threads", "chude": "Đầm lụa xanh navy cổ V, nhún ngực, dáng dài", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 2.4", "ngay": "2026-12-22", "gio": "06:25", "kenh": "Instagram", "chude": "Đầm lụa xanh navy cổ V, nhún ngực, dáng dài", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 3.1", "ngay": "2026-12-15", "gio": "20:02", "kenh": "Facebook", "chude": "Set sơ mi lụa be cổ nhọn, gân dọc và chân váy bí", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 3.2", "ngay": "2026-12-23", "gio": "19:00", "kenh": "TikTok", "chude": "Set sơ mi lụa be cổ nhọn, gân dọc và chân váy bí", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 3.3", "ngay": "2026-12-23", "gio": "21:12", "kenh": "Threads", "chude": "Set sơ mi lụa be cổ nhọn, gân dọc và chân váy bí", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 3.4", "ngay": "2026-12-23", "gio": "06:25", "kenh": "Instagram", "chude": "Set sơ mi lụa be cổ nhọn, gân dọc và chân váy bí", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 4.1", "ngay": "2026-12-24", "gio": "20:02", "kenh": "Facebook", "chude": "Đầm lụa hai dây màu champagne, hở lưng", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 4.2", "ngay": "2026-12-24", "gio": "19:00", "kenh": "TikTok", "chude": "Đầm lụa hai dây màu champagne, hở lưng", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 4.3", "ngay": "2026-12-24", "gio": "21:12", "kenh": "Threads", "chude": "Đầm lụa hai dây màu champagne, hở lưng", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 4.4", "ngay": "2026-12-24", "gio": "06:25", "kenh": "Instagram", "chude": "Đầm lụa hai dây màu champagne, hở lưng", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 5.1", "ngay": "2026-12-25", "gio": "20:02", "kenh": "Facebook", "chude": "Đầm lụa hai dây cổ đổ xanh oliu", "link": null, "tt": "Cần kiểm tra ảnh"},
+{"ma": "Bài 5.2", "ngay": "2026-12-25", "gio": "19:00", "kenh": "TikTok", "chude": "Đầm lụa hai dây cổ đổ xanh oliu", "link": null, "tt": "Cần kiểm tra ảnh"},
+{"ma": "Bài 5.3", "ngay": "2026-12-25", "gio": "21:12", "kenh": "Threads", "chude": "Đầm lụa hai dây cổ đổ xanh oliu", "link": null, "tt": "Cần kiểm tra ảnh"},
+{"ma": "Bài 5.4", "ngay": "2026-12-25", "gio": "06:25", "kenh": "Instagram", "chude": "Đầm lụa hai dây cổ đổ xanh oliu", "link": null, "tt": "Cần kiểm tra ảnh"},
+{"ma": "Bài 6.1", "ngay": "2026-12-26", "gio": "20:02", "kenh": "Facebook", "chude": "Set trắng áo nhún vạt đính hạt và chân váy ngắn", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 6.2", "ngay": "2026-12-26", "gio": "19:00", "kenh": "TikTok", "chude": "Set trắng áo nhún vạt đính hạt và chân váy ngắn", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 6.3", "ngay": "2026-12-26", "gio": "21:12", "kenh": "Threads", "chude": "Set trắng áo nhún vạt đính hạt và chân váy ngắn", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 6.4", "ngay": "2026-12-26", "gio": "06:25", "kenh": "Instagram", "chude": "Set trắng áo nhún vạt đính hạt và chân váy ngắn", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 7.1", "ngay": "2026-12-27", "gio": "20:02", "kenh": "Facebook", "chude": "Áo buộc nơ xanh navy và chân váy dài màu tím khói", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 7.2", "ngay": "2026-12-27", "gio": "19:00", "kenh": "TikTok", "chude": "Áo buộc nơ xanh navy và chân váy dài màu tím khói", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 7.3", "ngay": "2026-12-27", "gio": "21:12", "kenh": "Threads", "chude": "Áo buộc nơ xanh navy và chân váy dài màu tím khói", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 7.4", "ngay": "2026-12-27", "gio": "06:25", "kenh": "Instagram", "chude": "Áo buộc nơ xanh navy và chân váy dài màu tím khói", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 8.1", "ngay": "2026-12-28", "gio": "20:02", "kenh": "Facebook", "chude": "Set áo yếm dáng xòe và quần suông màu trắng kem", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 8.2", "ngay": "2026-12-28", "gio": "19:00", "kenh": "TikTok", "chude": "Set áo yếm dáng xòe và quần suông màu trắng kem", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 8.3", "ngay": "2026-12-28", "gio": "21:12", "kenh": "Threads", "chude": "Set áo yếm dáng xòe và quần suông màu trắng kem", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 8.4", "ngay": "2026-12-28", "gio": "06:25", "kenh": "Instagram", "chude": "Set áo yếm dáng xòe và quần suông màu trắng kem", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 9.1", "ngay": "2026-12-29", "gio": "20:02", "kenh": "Facebook", "chude": "Áo dài yếm lụa trắng kem, cổ đính ngọc, kèm áo khoác mỏng", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 9.2", "ngay": "2026-12-29", "gio": "19:00", "kenh": "TikTok", "chude": "Áo dài yếm lụa trắng kem, cổ đính ngọc, kèm áo khoác mỏng", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 9.3", "ngay": "2026-12-29", "gio": "21:12", "kenh": "Threads", "chude": "Áo dài yếm lụa trắng kem, cổ đính ngọc, kèm áo khoác mỏng", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 9.4", "ngay": "2026-12-29", "gio": "06:25", "kenh": "Instagram", "chude": "Áo dài yếm lụa trắng kem, cổ đính ngọc, kèm áo khoác mỏng", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 10.1", "ngay": "2026-12-30", "gio": "20:02", "kenh": "Facebook", "chude": "Set sơ mi trắng cổ trụ tay phồng và chân váy bí trắng", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 10.2", "ngay": "2026-12-30", "gio": "19:00", "kenh": "TikTok", "chude": "Set sơ mi trắng cổ trụ tay phồng và chân váy bí trắng", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 10.3", "ngay": "2026-12-30", "gio": "21:12", "kenh": "Threads", "chude": "Set sơ mi trắng cổ trụ tay phồng và chân váy bí trắng", "link": null, "tt": "Chờ duyệt"},
+{"ma": "Bài 10.4", "ngay": "2026-12-30", "gio": "06:25", "kenh": "Instagram", "chude": "Set sơ mi trắng cổ trụ tay phồng và chân váy bí trắng", "link": null, "tt": "Chờ duyệt"}
 ];
 const TEN = {reach:'Người xem',impressions:'Lượt hiển thị',reactions:'Cảm xúc',comments:'Bình luận',shares:'Chia sẻ',clicks:'Lượt bấm',views:'Lượt xem',reposts:'Đăng lại',saves:'Lưu lại'};
 const CHINH = ['reach','impressions','reactions','comments','shares','clicks'];
@@ -131,7 +141,7 @@ const veBai = (b) => {
   o.append(anh, than); return o;
 };
 
-const MAU = {'Đã đăng':'light-dark(#257de0,#338ced)','Đã duyệt':'light-dark(#f47230,#e76624)','Chờ duyệt':'light-dark(#00b894,#00a888)','Cần sản phẩm thật':'light-dark(#f2a600,#d28e05)','Thiếu nội dung':'light-dark(#a3a19b,#777)'};
+const MAU = {'Đã đăng':'light-dark(#257de0,#338ced)','Đã duyệt':'light-dark(#f47230,#e76624)','Đã lên lịch':'light-dark(#b0408f,#b0408f)','Chờ duyệt':'light-dark(#00b894,#00a888)','Cần kiểm tra ảnh':'light-dark(#f2a600,#d28e05)','Cần sửa':'light-dark(#a3a19b,#777)'};
 const THU = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
 const tenNgay = (s) => { const [y, m, d] = s.split('-').map(Number); return `${THU[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`; };
 const lucLich = (r) => new Date(`${r.ngay}T${r.gio}:00+07:00`);
@@ -144,7 +154,7 @@ const veLich = () => {
   const nay = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
   $('t-duyet').textContent = so(ds.filter((r) => r.tt === 'Chờ duyệt').length);
   $('t-con').textContent = so(ds.filter((r) => r.tt !== 'Đã đăng').length);
-  $('t-vuong').textContent = so(ds.filter((r) => r.tt === 'Cần sản phẩm thật' || r.tt === 'Thiếu nội dung').length);
+  $('t-vuong').textContent = so(ds.filter((r) => r.tt === 'Cần kiểm tra ảnh' || r.tt === 'Cần sửa').length);
   $('chu').replaceChildren(...Object.keys(MAU).map((t) => { const s = khoa(t); s.append(the('b', '', so(loc.filter((r) => r.tt === t).length))); return s; }));
   const toi = ds.filter((r) => r.tt !== 'Đã đăng' && lucLich(r) > new Date()).sort((a, b) => lucLich(a) - lucLich(b))[0];
   if (toi) { const n = the('div', 'nho'); n.append(khoa(toi.tt)); $('ke').replaceChildren(the('b', '', `${toi.gio} ${tenNgay(toi.ngay)}`), the('div', '', `${toi.ma} · ${toi.kenh} · ${toi.chude}`), n); } else $('ke').textContent = 'Không còn bài nào';
@@ -158,7 +168,7 @@ const veLich = () => {
   $('lich').replaceChildren(...[...new Set(loc.map((r) => r.ngay))].sort().map((n) => {
     const o = the('div', 'ngay' + (n === nay ? ' nay' : '')); o.append(the('b', '', tenNgay(n)));
     for (const r of loc.filter((x) => x.ngay === n).sort((a, b) => a.gio.localeCompare(b.gio))) {
-      const c = the('div', 'o'); c.style.borderColor = MAU[r.tt]; c.append(the('span', '', `${r.gio} ${r.kenh}`));
+      const c = the('div', 'o'); c.style.borderColor = MAU[r.tt]; c.append(the('span', '', `${r.gio} ${r.kenh} · ${r.ma}`));
       if (/^https:\/\//.test(r.link || '')) { const a = the('a', '', r.chude); a.href = r.link; a.target = '_blank'; a.rel = 'noopener'; c.append(a); } else c.append(r.chude);
       c.append(the('span', '', r.tt)); o.append(c);
     }
