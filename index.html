@@ -6,76 +6,71 @@
 <meta name="robots" content="noindex">
 <title>Min Charie: lịch và kết quả đăng bài</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1210);--ink:light-dark(#2a1a16,#f6ece8);--soft:light-dark(#6d5650,#c9b4ad);--line:light-dark(#e6dad5,#463430);--media:light-dark(#f3e8e3,#2a1c18);--bar:light-dark(#a8583d,#d98e73);--choco:#3d2722}
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#191919);--panel:light-dark(#fff,#232323);--ink:light-dark(#191919,#efefef);--soft:light-dark(#666,#a8a8a8);--line:light-dark(#e2e0da,#3a3a3a);--xanh:light-dark(#257de0,#338ced)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,Roboto,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,Roboto,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd{margin:0}
-header{background:var(--choco);color:#fff}
-header>div,main{max-width:1180px;margin:auto;padding:clamp(28px,4vw,48px) clamp(16px,4vw,40px)}
-h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;font-weight:600}
-header p{color:#e3cfc8;margin-top:8px}
-.tong{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
-.tong dt{color:#e3cfc8;font-size:15px}
-.tong dd{font-size:clamp(22px,4vw,38px);font-weight:600;line-height:1.2}
-main{display:grid;gap:48px}
-h2{font-size:24px;font-weight:600;margin-bottom:16px}
-.ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:20px}
-article{display:grid;grid-template-columns:minmax(110px,38%) 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.anh{background:var(--media);position:relative;min-height:270px;display:grid;place-items:center;font-size:19px;line-height:1.35;padding:16px}
+main{max-width:1240px;margin:auto;padding:28px 20px 40px;display:grid;gap:32px}
+h1{font-size:30px;line-height:1.2;font-weight:600;margin-bottom:8px}
+h2{font-size:19px;font-weight:600}
+h3{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.nho{color:var(--soft);font-size:13px}
+.mo{color:var(--soft)}
+.hop{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.tong{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tong .hop{display:grid;gap:2px;align-content:start}
+.lon{font-size:26px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
+section{display:grid;gap:14px}
+.ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+article{display:grid;grid-template-columns:minmax(110px,36%) 1fr;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.anh{background:var(--bg);border-right:1px solid var(--line);position:relative;min-height:250px;display:grid;place-items:center;font-size:19px;line-height:1.35;padding:14px}
 .anh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.than{padding:18px;display:grid;gap:12px;align-content:start}
-.nho{color:var(--soft);font-size:14px}
-h3{font-size:17px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.so{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px 8px}
-.so dt{color:var(--soft);font-size:13px;line-height:1.3}
-.so dd{font-size:23px;font-weight:600;line-height:1.2}
+.than{padding:16px;display:grid;gap:12px;align-content:start}
+.so{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
 .so div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-summary{cursor:pointer;min-height:32px}
-.day-du{white-space:pre-line;overflow-wrap:anywhere;font-size:15px}
-a{color:inherit;text-underline-offset:4px}
-a:focus-visible,summary:focus-visible{outline:3px solid #d98e73;outline-offset:3px}
-.hang{display:grid;grid-template-columns:minmax(110px,30%) 1fr 64px;gap:12px;align-items:center;padding:7px 0}
-.hang i{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--bar);min-width:2px}
-.hang b{font-weight:600}
-.dau{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;margin-bottom:12px}
-.dau h2{margin:0}
-select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px}
-.ke{margin-bottom:12px}
-.chu{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-bottom:14px}
-.chu span{display:inline-flex;align-items:center;gap:7px}
-.chu i{width:11px;height:11px;border-radius:3px}
-.lich{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.ngay{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:9px;align-content:start;font-size:14px;line-height:1.35}
-.ngay.nay{outline:2px solid var(--bar)}
-.o{border-left:4px solid;padding-left:8px;overflow-wrap:anywhere}
-.o small{display:block;font-size:13px;color:var(--soft)}
-[hidden]{display:none}
-@media(max-width:860px){.lich{grid-template-columns:1fr}}
-@media(max-width:640px){.tong{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){article{grid-template-columns:1fr}.anh{min-height:0;aspect-ratio:4/3}}
+.so dt{color:var(--soft);font-size:13px;line-height:1.3}
+.so dd{font-size:22px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+details{font-size:13px}
+summary{cursor:pointer;padding:4px 0}
+.day-du{white-space:pre-line;overflow-wrap:anywhere;font-size:14px;padding-top:6px}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--xanh);outline-offset:2px}
+.dau{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:end}
+select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px}
+.chu{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+.khoa{display:inline-flex;align-items:center;gap:6px}
+.khoa i{width:10px;height:10px;border-radius:3px;flex:none}
+.lich{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ngay{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:6px;align-content:start;font-size:13px;line-height:1.35}
+.ngay>b{font-weight:600}
+.ngay.nay{outline:2px solid var(--xanh)}
+.o{border-left:4px solid;padding-left:7px;overflow-wrap:anywhere}
+.o span{display:block;color:var(--soft)}
+.hang{display:grid;grid-template-columns:86px 1fr 28px;gap:10px;align-items:center}
+.vach{display:flex;gap:2px;height:20px}
+.vach i{border-radius:3px;min-width:4px}
+@media(max-width:800px){.lich{grid-template-columns:1fr}.tong{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){article{grid-template-columns:1fr}.anh{border:0;min-height:0;aspect-ratio:4/3}}
 </style>
 </head>
 <body>
-<header><div>
-  <h1>Min Charie: lịch và kết quả đăng bài</h1>
-  <p id="luc">Đang tải số liệu…</p>
-  <dl class="tong">
-    <div><dt>Bài đã đăng</dt><dd id="t-bai">–</dd></div>
-    <div><dt>Người xem</dt><dd id="t-xem">–</dd></div>
-    <div><dt>Tương tác</dt><dd id="t-tt">–</dd></div>
-    <div><dt>Chờ bạn duyệt</dt><dd id="t-duyet">–</dd></div>
-  </dl>
-</div></header>
 <main>
+  <div><h1>Min Charie: lịch và kết quả đăng bài</h1>
+  <p class="mo">Đã đăng <b id="t-bai">–</b> bài qua Buffer. Trong lịch còn <b id="t-con">–</b> bài, trong đó <b id="t-vuong">–</b> bài chưa đăng được vì thiếu sản phẩm thật hoặc nội dung.</p>
+  <p class="nho" id="luc">Đang tải số liệu…</p></div>
+  <div class="tong">
+    <div class="hop"><span class="mo">Người xem</span><span class="lon" id="t-xem">–</span><span class="nho">Cộng người xem của từng bài</span></div>
+    <div class="hop"><span class="mo">Tương tác</span><span class="lon" id="t-tt">–</span><span class="nho">Cảm xúc, bình luận, chia sẻ</span></div>
+    <div class="hop"><span class="mo">Chờ bạn duyệt</span><span class="lon" id="t-duyet">–</span><span class="nho">Bài trong lịch đã đủ thông tin</span></div>
+    <div class="hop"><span class="mo">Bài kế tiếp trong lịch</span><div id="ke"></div></div>
+  </div>
+  <section><div><h2>Bài đã đăng và kết quả</h2><p class="nho">Buffer cập nhật số liệu mỗi ngày một lần. Bài mới đăng hiện dấu “—” cho đến lần cập nhật sau đó.</p></div><div class="ds" id="ds"></div></section>
   <section>
-    <div class="dau"><h2>Lịch đăng bài</h2><select id="loc" aria-label="Lọc theo kênh"><option value="">Mọi kênh</option><option>Facebook</option><option>TikTok</option><option>Instagram</option><option>Threads</option></select></div>
-    <p class="ke" id="ke"></p>
+    <div class="dau"><div><h2>Lịch đăng 2 tuần</h2><p class="nho">Lấy từ file Excel lúc xuất gần nhất.</p></div><select id="loc" aria-label="Lọc theo kênh"><option value="">Mọi kênh</option><option>Facebook</option><option>TikTok</option><option>Instagram</option><option>Threads</option></select></div>
     <div class="chu" id="chu"></div>
     <div class="lich" id="lich"></div>
   </section>
-  <section id="so-sanh" hidden><h2>Bài nào được xem nhiều nhất</h2><div id="cot"></div></section>
-  <section><h2>Từng bài đăng</h2><div class="ds" id="ds"></div></section>
-  <p class="nho">Người xem là tổng của từng bài, một người xem hai bài được tính hai lần. Tương tác gồm cảm xúc, bình luận và chia sẻ. Số liệu lấy từ Buffer, mới khoảng mỗi ngày một lần.</p>
+  <section class="hop"><div><h2>Mỗi kênh đã sẵn sàng đến đâu</h2><p class="nho">Số bài trong lịch của từng kênh, cùng màu với chú giải của lịch ở trên.</p></div><div id="kenh" style="display:grid;gap:14px"></div></section>
 </main>
 <script>
 {
@@ -112,7 +107,8 @@ const LICH = [
 {"ma": "B29", "ngay": "2027-01-02", "gio": "20:00", "kenh": "Instagram", "chude": "Khách mặc đẹp", "link": null, "tt": "Thiếu nội dung"},
 {"ma": "B30", "ngay": "2027-01-03", "gio": "20:00", "kenh": "Facebook", "chude": "Nhắc ưu đãi sắp hết", "link": null, "tt": "Thiếu nội dung"}
 ];
-const TEN = {reach:'Người xem',views:'Lượt xem',impressions:'Lượt hiển thị',reactions:'Cảm xúc',comments:'Bình luận',shares:'Chia sẻ',reposts:'Đăng lại',saves:'Lưu lại',clicks:'Lượt bấm'};
+const TEN = {reach:'Người xem',impressions:'Lượt hiển thị',reactions:'Cảm xúc',comments:'Bình luận',shares:'Chia sẻ',clicks:'Lượt bấm',views:'Lượt xem',reposts:'Đăng lại',saves:'Lưu lại'};
+const CHINH = ['reach','impressions','reactions','comments','shares','clicks'];
 const KENH = {facebook:'Facebook',tiktok:'TikTok',instagram:'Instagram',threads:'Threads'};
 const $ = (id) => document.getElementById(id);
 const so = (n) => new Intl.NumberFormat('vi-VN').format(n);
@@ -124,12 +120,12 @@ const dongDau = (b) => b.noidung.split('\n')[0] || 'Bài không có chữ';
 const veBai = (b) => {
   const o = the('article'), anh = the('div', 'anh'), than = the('div', 'than'), mang = KENH[b.kenh] || b.kenh;
   if (b.anh) { const i = the('img'); i.src = b.anh; i.alt = 'Ảnh của bài: ' + dongDau(b); i.loading = 'lazy'; anh.append(i); } else anh.textContent = dongDau(b);
-  than.append(the('div', 'nho', `${mang} · ${b.loai} · ${gio(b.luc)}`), the('h3', '', dongDau(b)));
-  if (b.so) {
-    const dl = the('dl', 'so');
-    for (const k of Object.keys(TEN)) if (k in b.so) { const d = the('div'); d.append(the('dt', '', TEN[k]), the('dd', '', so(b.so[k]))); dl.append(d); }
-    than.append(dl);
-  } else than.append(the('p', 'nho', 'Đang chờ số liệu. Bài mới thường có số sau khoảng một ngày.'));
+  than.append(the('div', 'nho', `Đã đăng · ${mang} · ${b.loai} · ${gio(b.luc)}`), the('h3', '', dongDau(b)));
+  // Sáu chỉ số chính luôn hiện; chỉ số riêng của từng mạng chỉ hiện khi có.
+  const dl = the('dl', 'so');
+  for (const k of Object.keys(TEN)) if (CHINH.includes(k) || (b.so && k in b.so)) { const d = the('div'); d.append(the('dt', '', TEN[k]), the('dd', '', b.so && k in b.so ? so(b.so[k]) : '—')); dl.append(d); }
+  than.append(dl);
+  if (!b.so) than.append(the('p', 'nho', 'Đang chờ số liệu. Bài mới thường có số sau khoảng một ngày.'));
   const d = the('details'); d.append(the('summary', '', 'Xem cả bài viết'), the('div', 'day-du', b.noidung)); than.append(d);
   if (/^https:\/\//.test(b.link || '')) { const a = the('a', '', 'Mở bài trên ' + mang); a.href = b.link; a.target = '_blank'; a.rel = 'noopener'; than.append(a); }
   o.append(anh, than); return o;
@@ -141,20 +137,30 @@ const tenNgay = (s) => { const [y, m, d] = s.split('-').map(Number); return `${T
 const lucLich = (r) => new Date(`${r.ngay}T${r.gio}:00+07:00`);
 // Bài trên Buffer khớp với lịch nếu cùng link, hoặc cùng kênh và đăng lệch không quá 30 phút.
 const ghep = (bai) => LICH.map((r) => { const b = bai.find((x) => (r.link && x.link === r.link) || (x.kenh === r.kenh.toLowerCase() && Math.abs(new Date(x.luc) - lucLich(r)) <= 18e5)); return b ? {...r, tt: 'Đã đăng', link: b.link || r.link} : r; });
+const khoa = (t) => { const s = the('span', 'khoa'), i = the('i'); i.style.background = MAU[t]; s.append(i, t); return s; };
 let baiBuffer = [];
 const veLich = () => {
   const ds = ghep(baiBuffer), k = $('loc').value, loc = ds.filter((r) => !k || r.kenh === k);
   const nay = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
   $('t-duyet').textContent = so(ds.filter((r) => r.tt === 'Chờ duyệt').length);
-  $('chu').replaceChildren(...Object.keys(MAU).map((t) => { const s = the('span'), i = the('i'); i.style.background = MAU[t]; s.append(i, t + ' ', the('b', '', so(loc.filter((r) => r.tt === t).length))); return s; }));
-  const toi = loc.filter((r) => r.tt !== 'Đã đăng' && lucLich(r) > new Date()).sort((a, b) => lucLich(a) - lucLich(b))[0];
-  $('ke').replaceChildren(...(toi ? ['Bài kế tiếp: ', the('b', '', `${toi.gio} ${tenNgay(toi.ngay)}`), ` · ${toi.kenh} · ${toi.chude} (${toi.tt.toLowerCase()})`] : ['Không còn bài nào sắp tới trong lịch.']));
+  $('t-con').textContent = so(ds.filter((r) => r.tt !== 'Đã đăng').length);
+  $('t-vuong').textContent = so(ds.filter((r) => r.tt === 'Cần sản phẩm thật' || r.tt === 'Thiếu nội dung').length);
+  $('chu').replaceChildren(...Object.keys(MAU).map((t) => { const s = khoa(t); s.append(the('b', '', so(loc.filter((r) => r.tt === t).length))); return s; }));
+  const toi = ds.filter((r) => r.tt !== 'Đã đăng' && lucLich(r) > new Date()).sort((a, b) => lucLich(a) - lucLich(b))[0];
+  if (toi) { const n = the('div', 'nho'); n.append(khoa(toi.tt)); $('ke').replaceChildren(the('b', '', `${toi.gio} ${tenNgay(toi.ngay)}`), the('div', '', `${toi.ma} · ${toi.kenh} · ${toi.chude}`), n); } else $('ke').textContent = 'Không còn bài nào';
+  const ks = Object.values(KENH).map((k) => [k, ds.filter((r) => r.kenh === k)]), max = Math.max(1, ...ks.map((x) => x[1].length));
+  $('kenh').replaceChildren(...ks.map(([k, a]) => {
+    const h = the('div', 'hang'), v = the('div', 'vach'), dem = Object.keys(MAU).map((t) => [t, a.filter((r) => r.tt === t).length]).filter((x) => x[1]);
+    v.setAttribute('role', 'img'); v.setAttribute('aria-label', k + ': ' + dem.map((x) => x.join(' ')).join(', '));
+    for (const [t, n] of dem) { const i = the('i'); i.style.background = MAU[t]; i.style.width = n / max * 100 + '%'; i.title = `${t}: ${n} bài`; v.append(i); }
+    h.append(the('span', '', k), v, the('span', '', so(a.length))); return h;
+  }));
   $('lich').replaceChildren(...[...new Set(loc.map((r) => r.ngay))].sort().map((n) => {
     const o = the('div', 'ngay' + (n === nay ? ' nay' : '')); o.append(the('b', '', tenNgay(n)));
     for (const r of loc.filter((x) => x.ngay === n).sort((a, b) => a.gio.localeCompare(b.gio))) {
-      const c = the('div', 'o'); c.style.borderColor = MAU[r.tt]; c.append(the('small', '', `${r.gio} ${r.kenh}`));
+      const c = the('div', 'o'); c.style.borderColor = MAU[r.tt]; c.append(the('span', '', `${r.gio} ${r.kenh}`));
       if (/^https:\/\//.test(r.link || '')) { const a = the('a', '', r.chude); a.href = r.link; a.target = '_blank'; a.rel = 'noopener'; c.append(a); } else c.append(r.chude);
-      c.append(the('small', '', r.tt)); o.append(c);
+      c.append(the('span', '', r.tt)); o.append(c);
     }
     return o;
   }));
@@ -171,11 +177,6 @@ fetch('data.json?t=' + Date.now()).then((r) => { if (!r.ok) throw new Error(r.st
   $('t-xem').textContent = co.length ? so(co.reduce((s, b) => s + xem(b), 0)) : 'Chờ số liệu';
   $('t-tt').textContent = co.length ? so(co.reduce((s, b) => s + ['reactions','comments','shares','reposts'].reduce((t, k) => t + (b.so[k] || 0), 0), 0)) : 'Chờ số liệu';
   $('ds').replaceChildren(...bai.map(veBai));
-  const top = [...co].sort((a, b) => xem(b) - xem(a)).slice(0, 10), max = top.length ? xem(top[0]) : 0;
-  if (top.length > 1 && max) {
-    $('so-sanh').hidden = false;
-    $('cot').replaceChildren(...top.map((b) => { const h = the('div', 'hang'), w = the('div'), i = the('i'); i.style.width = xem(b) / max * 100 + '%'; w.append(i); h.append(the('span', '', dongDau(b)), w, the('b', '', so(xem(b)))); return h; }));
-  }
 }).catch(() => { $('luc').textContent = 'Chưa tải được số liệu. Bạn thử mở lại trang sau ít phút.'; });
 }
 </script>
