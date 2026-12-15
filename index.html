@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Min Charie: kết quả bài đăng</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1210);--ink:light-dark(#2a1a16,#f6ece8);--soft:light-dark(#6d5650,#c9b4ad);--line:light-dark(#e6dad5,#463430);--media:light-dark(#f3e8e3,#2a1c18);--bar:light-dark(#a8583d,#d98e73);--choco:#3d2722}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}
+header{background:var(--choco);color:#fff}
+header>div,main{max-width:1180px;margin:auto;padding:clamp(28px,4vw,48px) clamp(16px,4vw,40px)}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;font-weight:600}
+header p{color:#e3cfc8;margin-top:8px}
+.tong{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.tong dt{color:#e3cfc8;font-size:15px}
+.tong dd{font-size:clamp(22px,4vw,38px);font-weight:600;line-height:1.2}
+main{display:grid;gap:48px}
+h2{font-size:24px;font-weight:600;margin-bottom:16px}
+.ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:20px}
+article{display:grid;grid-template-columns:minmax(110px,38%) 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.anh{background:var(--media);position:relative;min-height:270px;display:grid;place-items:center;font-size:19px;line-height:1.35;padding:16px}
+.anh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.than{padding:18px;display:grid;gap:12px;align-content:start}
+.nho{color:var(--soft);font-size:14px}
+h3{font-size:17px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.so{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px 8px}
+.so dt{color:var(--soft);font-size:13px;line-height:1.3}
+.so dd{font-size:23px;font-weight:600;line-height:1.2}
+.so div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+summary{cursor:pointer;min-height:32px}
+.day-du{white-space:pre-line;overflow-wrap:anywhere;font-size:15px}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #d98e73;outline-offset:3px}
+.hang{display:grid;grid-template-columns:minmax(110px,30%) 1fr 64px;gap:12px;align-items:center;padding:7px 0}
+.hang i{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--bar);min-width:2px}
+.hang b{font-weight:600}
+[hidden]{display:none}
+@media(max-width:420px){article{grid-template-columns:1fr}.anh{min-height:0;aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+<header><div>
+  <h1>Min Charie: kết quả bài đăng</h1>
+  <p id="luc">Đang tải số liệu…</p>
+  <dl class="tong">
+    <div><dt>Bài đã đăng</dt><dd id="t-bai">–</dd></div>
+    <div><dt>Người xem</dt><dd id="t-xem">–</dd></div>
+    <div><dt>Tương tác</dt><dd id="t-tt">–</dd></div>
+  </dl>
+</div></header>
+<main>
+  <section id="so-sanh" hidden><h2>Bài nào được xem nhiều nhất</h2><div id="cot"></div></section>
+  <section><h2>Từng bài đăng</h2><div class="ds" id="ds"></div></section>
+  <p class="nho">Người xem là tổng của từng bài, một người xem hai bài được tính hai lần. Tương tác gồm cảm xúc, bình luận và chia sẻ. Số liệu lấy từ Buffer, mới khoảng mỗi ngày một lần.</p>
+</main>
+<script>
+{
+const TEN = {reach:'Người xem',views:'Lượt xem',impressions:'Lượt hiển thị',reactions:'Cảm xúc',comments:'Bình luận',shares:'Chia sẻ',reposts:'Đăng lại',saves:'Lưu lại',clicks:'Lượt bấm'};
+const KENH = {facebook:'Facebook',tiktok:'TikTok',instagram:'Instagram',threads:'Threads'};
+const $ = (id) => document.getElementById(id);
+const so = (n) => new Intl.NumberFormat('vi-VN').format(n);
+const gio = (iso) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date(iso)).map((x) => [x.type, x.value])); return `${p.hour}:${p.minute} ngày ${p.day}/${p.month}/${p.year}`; };
+const the = (tag, cls, chu) => { const e = document.createElement(tag); if (cls) e.className = cls; if (chu != null) e.textContent = chu; return e; };
+const xem = (b) => b.so ? (b.so.reach || b.so.views || 0) : 0;
+const dongDau = (b) => b.noidung.split('\n')[0] || 'Bài không có chữ';
+
+const veBai = (b) => {
+  const o = the('article'), anh = the('div', 'anh'), than = the('div', 'than'), mang = KENH[b.kenh] || b.kenh;
+  if (b.anh) { const i = the('img'); i.src = b.anh; i.alt = 'Ảnh của bài: ' + dongDau(b); i.loading = 'lazy'; anh.append(i); } else anh.textContent = dongDau(b);
+  than.append(the('div', 'nho', `${mang} · ${b.loai} · ${gio(b.luc)}`), the('h3', '', dongDau(b)));
+  if (b.so) {
+    const dl = the('dl', 'so');
+    for (const k of Object.keys(TEN)) if (k in b.so) { const d = the('div'); d.append(the('dt', '', TEN[k]), the('dd', '', so(b.so[k]))); dl.append(d); }
+    than.append(dl);
+  } else than.append(the('p', 'nho', 'Đang chờ số liệu. Bài mới thường có số sau khoảng một ngày.'));
+  const d = the('details'); d.append(the('summary', '', 'Xem cả bài viết'), the('div', 'day-du', b.noidung)); than.append(d);
+  if (/^https:\/\//.test(b.link || '')) { const a = the('a', '', 'Mở bài trên ' + mang); a.href = b.link; a.target = '_blank'; a.rel = 'noopener'; than.append(a); }
+  o.append(anh, than); return o;
+};
+
+fetch('data.json?t=' + Date.now()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(({capnhat, bai}) => {
+  const cu = Date.now() - new Date(capnhat) > 3 * 864e5;
+  $('luc').textContent = 'Cập nhật lúc ' + gio(capnhat) + (cu ? '. Số liệu đang chậm hơn bình thường.' : '');
+  const co = bai.filter((b) => b.so);
+  $('t-bai').textContent = so(bai.length);
+  $('t-xem').textContent = co.length ? so(co.reduce((s, b) => s + xem(b), 0)) : 'Chờ số liệu';
+  $('t-tt').textContent = co.length ? so(co.reduce((s, b) => s + ['reactions','comments','shares','reposts'].reduce((t, k) => t + (b.so[k] || 0), 0), 0)) : 'Chờ số liệu';
+  $('ds').replaceChildren(...bai.map(veBai));
+  const top = [...co].sort((a, b) => xem(b) - xem(a)).slice(0, 10), max = top.length ? xem(top[0]) : 0;
+  if (top.length > 1 && max) {
+    $('so-sanh').hidden = false;
+    $('cot').replaceChildren(...top.map((b) => { const h = the('div', 'hang'), w = the('div'), i = the('i'); i.style.width = xem(b) / max * 100 + '%'; w.append(i); h.append(the('span', '', dongDau(b)), w, the('b', '', so(xem(b)))); return h; }));
+  }
+}).catch(() => { $('luc').textContent = 'Chưa tải được số liệu. Bạn thử mở lại trang sau ít phút.'; });
+}
+</script>
+</body>
+</html>
