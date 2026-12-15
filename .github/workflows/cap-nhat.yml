@@ -2,8 +2,7 @@ name: Cập nhật kết quả
 
 on:
   schedule:
-    - cron: '17 6 * * *'   # 13:17 giờ Việt Nam
-    - cron: '17 13 * * *'  # 20:17 giờ Việt Nam
+    - cron: '17 1-21/4 * * *'  # 00:17, 04:17, 08:17, 12:17, 16:17, 20:17 giờ Việt Nam
   workflow_dispatch:
   push:
     branches: [main]
