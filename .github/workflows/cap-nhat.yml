@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.dang.outputs.page_url }}
+      url: ${{ steps.dang.outputs.page_url || steps.dang2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -47,3 +47,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
       - uses: actions/deploy-pages@v5
         id: dang
+        continue-on-error: true
+
+      - name: Chờ rồi thử lại nếu GitHub chậm
+        if: steps.dang.outcome == 'failure'
+        run: sleep 30
+
+      - uses: actions/deploy-pages@v5
+        id: dang2
+        if: steps.dang.outcome == 'failure'
