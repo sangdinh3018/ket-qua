@@ -79,6 +79,7 @@ for (const p of posts) {
     link: p.externalLink || cu.bai.find((x) => x.id === p.id)?.link || null,
     anh: await layAnh(p.id, a?.thumbnail, daCo),
     so: coSo ? Object.fromEntries(p.metrics.filter((m) => CHI_SO.includes(m.type)).map((m) => [m.type, m.value])) : null,
+    capso: coSo ? p.metricsUpdatedAt : null,
   });
 }
 bai.sort((x, y) => String(y.luc).localeCompare(String(x.luc)));
