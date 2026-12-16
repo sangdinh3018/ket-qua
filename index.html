@@ -144,7 +144,7 @@ const veBai = (b) => {
   for (const k of Object.keys(TEN)) if (CHINH.includes(k) || (b.so && k in b.so)) { const d = the('div'); d.append(the('dt', '', TEN[k]), the('dd', '', b.so && k in b.so ? so(b.so[k]) : '—')); dl.append(d); }
   than.append(dl);
   if (!b.so) than.append(the('p', 'nho', 'Đang chờ số liệu. Bài mới thường có số sau khoảng một ngày.'));
-  if (b.fb) than.append(the('p', 'nho', `Số xem trực tiếp trên Facebook lúc ${gio(FB.luc)}. Khi Buffer có số mới, trang sẽ tự thay.`));
+  if (b.fb) than.append(the('p', 'nho', `Số đọc trực tiếp trên Facebook lúc ${gio(FB.luc)}. Khi Buffer có số mới hơn, trang sẽ tự thay.`));
   const d = the('details'); d.append(the('summary', '', 'Xem cả bài viết'), the('div', 'day-du', b.noidung)); than.append(d);
   if (/^https:\/\//.test(b.link || '')) { const a = the('a', '', 'Mở bài trên ' + mang); a.href = b.link; a.target = '_blank'; a.rel = 'noopener'; than.append(a); }
   o.append(anh, than); return o;
@@ -190,7 +190,8 @@ veLich();
 fetch('data.json?t=' + Date.now()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(({capnhat, bai}) => {
   const cu = Date.now() - new Date(capnhat) > 3 * 864e5;
   $('luc').textContent = 'Cập nhật lúc ' + gio(capnhat) + (cu ? '. Số liệu đang chậm hơn bình thường.' : '');
-  for (const b of bai) if (!b.so && FB.so[b.id]) { b.so = FB.so[b.id]; b.fb = true; }
+  // Mỗi bài lấy số mới hơn: số đọc trên Facebook thay số Buffer nếu đọc sau lần Buffer làm mới số của bài đó.
+  for (const b of bai) if (FB.so[b.id] && (!b.so || !b.capso || new Date(FB.luc) > new Date(b.capso))) { b.so = {...b.so, ...FB.so[b.id]}; b.fb = true; }
   baiBuffer = bai; veLich();
   const co = bai.filter((b) => b.so);
   $('t-bai').textContent = so(bai.length);
