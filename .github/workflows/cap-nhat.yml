@@ -3,6 +3,7 @@ name: Cập nhật kết quả
 on:
   schedule:
     - cron: '17 1-21/4 * * *'  # 00:17, 04:17, 08:17, 12:17, 16:17, 20:17 giờ Việt Nam
+    - cron: '30 13 * * *'  # 20:30 giờ Việt Nam: lấy số rồi gửi báo cáo ngày qua Telegram
   workflow_dispatch:
     inputs:
       bao_cao:
@@ -37,7 +38,7 @@ jobs:
         run: node cap-nhat.mjs
 
       - name: Gửi báo cáo ngày qua Telegram
-        if: inputs.bao_cao
+        if: github.event.schedule == '30 13 * * *' || inputs.bao_cao
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
