@@ -56,23 +56,28 @@ const dongSo = (b) => b.so
   : 'Chưa có số liệu (bài mới thường có số sau khoảng một ngày)';
 
 const bayGio = new Date(), homNay = ngayVN(bayGio);
-const mai = ngayVN(new Date(bayGio.getTime() + 864e5));
-const dong = [`<b>📊 Min Charie: báo cáo ngày ${ngayNgan(homNay)}</b>`, `Số liệu cập nhật lúc ${gioVN(new Date(capnhat))} ${ngayNgan(ngayVN(new Date(capnhat)))}`, ''];
+// Báo cáo sáng (trước 12 giờ): tổng kết hôm qua, lịch hôm nay. Báo cáo tối: tổng kết hôm nay, lịch ngày mai.
+const SANG = Number(phan(bayGio).hour) < 12;
+const ngayXem = SANG ? ngayVN(new Date(bayGio.getTime() - 864e5)) : homNay;
+const mai = SANG ? homNay : ngayVN(new Date(bayGio.getTime() + 864e5));
+const tenXem = SANG ? 'Hôm qua' : 'Hôm nay', tenKe = SANG ? 'Hôm nay' : 'Ngày mai';
+const dong = [`<b>📊 Min Charie: báo cáo ${SANG ? 'sáng' : 'tối'} ${ngayNgan(homNay)}</b>`, `Số liệu cập nhật lúc ${gioVN(new Date(capnhat))} ${ngayNgan(ngayVN(new Date(capnhat)))}`, ''];
 
-// Bài đã lên hôm nay.
-const daDang = bai.filter((b) => ngayVN(new Date(b.luc)) === homNay).sort((x, y) => String(x.luc).localeCompare(String(y.luc)));
-dong.push(`<b>✅ Hôm nay đã đăng: ${daDang.length} bài</b>`);
+// Bài đã lên trong ngày được tổng kết.
+const daDang = bai.filter((b) => ngayVN(new Date(b.luc)) === ngayXem).sort((x, y) => String(x.luc).localeCompare(String(y.luc)));
+dong.push(`<b>✅ ${tenXem} ${ngayNgan(ngayXem)} đã đăng: ${daDang.length} bài</b>`);
 for (const b of daDang) {
   dong.push(`• ${gioVN(new Date(b.luc))} ${KENH[b.kenh] || b.kenh} · ${lam(tenBai(b))}`);
   dong.push(`   ${dongSo(b)}`);
   if (b.link) dong.push(`   <a href="${lam(b.link)}">Mở bài</a>`);
 }
-if (!daDang.length) dong.push('• Chưa có bài nào lên hôm nay.');
+if (!daDang.length) dong.push('• Không có bài nào lên.');
 
-// Bài trong lịch hôm nay, đã qua giờ mà chưa thấy lên (Story chị đăng tay nên không tính).
-const sot = LICH.filter((r) => r.ngay === homNay && r.kenh !== 'Story' && !khop(r, bai) && lucLich(r) < bayGio);
+// Bài trong lịch của ngày đó, đến giờ trước lần lấy số liệu mà chưa thấy lên (Story chị đăng tay nên không tính).
+// So với giờ lấy số chứ không phải giờ gửi, để bài vừa đến giờ sau lần lấy số không bị báo nhầm.
+const sot = LICH.filter((r) => r.ngay === ngayXem && r.kenh !== 'Story' && !khop(r, bai) && lucLich(r) < new Date(new Date(capnhat).getTime() - 6e5));
 if (sot.length) {
-  dong.push('', `<b>⚠️ Trong lịch hôm nay nhưng chưa lên: ${sot.length} bài</b>`);
+  dong.push('', `<b>⚠️ Trong lịch ${tenXem.toLowerCase()} nhưng chưa lên: ${sot.length} bài</b>`);
   for (const r of sot) dong.push(`• ${r.gio} ${r.kenh} · ${lam(r.chude)}`);
 }
 
@@ -89,9 +94,9 @@ if (truoc) dong.push(`<i>So với báo cáo ngày ${ngayNgan(truoc.ngay)}</i>`);
 const top = tuan.filter((b) => b.so).sort((x, y) => nguoiXem(y) - nguoiXem(x))[0];
 if (top) dong.push(`🏆 Nhiều người xem nhất: ${KENH[top.kenh] || top.kenh} · ${lam(tenBai(top))} (${so(nguoiXem(top))})`);
 
-// Lịch ngày mai, kèm bài đó đã nạp vào Buffer chưa.
+// Lịch ngày kế tiếp, kèm bài đó đã nạp vào Buffer chưa.
 const ngayMai = LICH.filter((r) => r.ngay === mai).sort((x, y) => x.gio.localeCompare(y.gio));
-dong.push('', `<b>📅 Ngày mai ${ngayNgan(mai)}: ${ngayMai.length} bài</b>`);
+dong.push('', `<b>📅 ${tenKe} ${ngayNgan(mai)}: ${ngayMai.length} bài</b>`);
 for (const r of ngayMai) dong.push(`• ${r.gio} ${r.kenh} · ${lam(r.chude)} · ${trangThai(r)}`);
 if (!ngayMai.length) dong.push('• Không có bài nào trong lịch.');
 const chuaNap = ngayMai.filter((r) => r.kenh !== 'Story' && !khop(r, bai) && !khop(r, hen)).length;
