@@ -2,8 +2,10 @@ name: Cập nhật kết quả
 
 on:
   schedule:
-    - cron: '17 1-21/4 * * *'  # 00:17, 04:17, 08:17, 12:17, 16:17, 20:17 giờ Việt Nam
-    - cron: '30 13 * * *'  # 20:30 giờ Việt Nam: lấy số rồi gửi báo cáo ngày qua Telegram
+    - cron: '30 0 * * *'   # 07:30 giờ Việt Nam: lấy số liệu từ Buffer
+    - cron: '0 1 * * *'    # 08:00 giờ Việt Nam: gửi báo cáo sáng qua Telegram
+    - cron: '30 13 * * *'  # 20:30 giờ Việt Nam: lấy số liệu từ Buffer
+    - cron: '0 14 * * *'   # 21:00 giờ Việt Nam: gửi báo cáo tối qua Telegram
   workflow_dispatch:
     inputs:
       bao_cao:
@@ -32,13 +34,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Lần gửi báo cáo dùng số đã lấy 30 phút trước, không lấy lại.
       - name: Lấy số liệu từ Buffer
+        if: github.event.schedule != '0 1 * * *' && github.event.schedule != '0 14 * * *'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: node cap-nhat.mjs
 
-      - name: Gửi báo cáo ngày qua Telegram
-        if: github.event.schedule == '30 13 * * *' || inputs.bao_cao
+      - name: Gửi báo cáo qua Telegram
+        if: github.event.schedule == '0 1 * * *' || github.event.schedule == '0 14 * * *' || inputs.bao_cao
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
