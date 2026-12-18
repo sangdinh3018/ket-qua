@@ -7,13 +7,16 @@ const XEM = process.argv.includes('--xem');
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN, CHAT = process.env.TELEGRAM_CHAT_ID;
 const TRANG = 'https://sangdinh3018.github.io/ket-qua/';
 const MUI = 'Asia/Ho_Chi_Minh';
+// Đổi số này khi đổi cách tính tổng, để báo cáo không so với số tính theo cách cũ.
+const BAN = 2;
 
 if (!XEM && (!TOKEN || !CHAT)) {
   console.log('Chưa có secret TELEGRAM_BOT_TOKEN hoặc TELEGRAM_CHAT_ID, bỏ qua báo cáo.');
   process.exit(0);
 }
 
-const { capnhat, bai } = JSON.parse(await readFile('data.json', 'utf8'));
+const data = JSON.parse(await readFile('data.json', 'utf8'));
+const capnhat = data.capnhat, bai = data.bai || [], hen = data.hen || [];
 const html = await readFile('index.html', 'utf8');
 
 // Lịch: mỗi dòng trong khối const LICH là một bài dạng JSON.
@@ -37,16 +40,19 @@ const gioVN = (d) => { const p = phan(d); return `${p.hour}:${p.minute}`; };
 const ngayNgan = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
 const so = (n) => new Intl.NumberFormat('vi-VN').format(n);
 const lam = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const nguoiXem = (b) => (b.so ? (b.so.reach ?? b.so.views ?? 0) : 0);
-const tuongTac = (b) => (b.so ? ['reactions', 'comments', 'shares', 'reposts'].reduce((t, k) => t + (b.so[k] || 0), 0) : 0);
+const lay = (b, ...k) => { if (!b.so) return 0; for (const x of k) if (Number.isFinite(b.so[x])) return b.so[x]; return 0; };
+const nguoiXem = (b) => lay(b, 'reach', 'views', 'impressions');
+const tuongTac = (b) => (b.so ? ['likes', 'reactions', 'comments', 'replies', 'shares', 'reposts', 'quotes'].reduce((t, k) => t + (b.so[k] || 0), 0) : 0);
 const lucLich = (r) => new Date(`${r.ngay}T${r.gio}:00+07:00`);
-const KENH = { facebook: 'Facebook', tiktok: 'TikTok', instagram: 'Instagram', threads: 'Threads' };
+const KENH = { facebook: 'Facebook', instagram: 'Instagram', threads: 'Threads' };
 
-// Ghép bài trên Buffer với lịch như trang: cùng link, hoặc cùng kênh và lệch không quá 30 phút.
-const lichCua = (b) => LICH.find((r) => (r.link && b.link === r.link) || (b.kenh === r.kenh.toLowerCase() && Math.abs(new Date(b.luc) - lucLich(r)) <= 18e5));
-const tenBai = (b) => { const r = lichCua(b); return r ? `${r.ma} · ${r.chude}` : (b.noidung.split('\n')[0] || 'Bài không có chữ'); };
+// Ghép bài trên Buffer với lịch như trang: cùng kênh và lệch không quá 30 phút.
+const khop = (r, ds) => ds.find((x) => x.kenh === r.kenh.toLowerCase() && Math.abs(new Date(x.luc) - lucLich(r)) <= 18e5);
+const lichCua = (b) => LICH.find((r) => khop(r, [b]));
+const tenBai = (b) => { const r = lichCua(b); return r ? r.chude : (b.noidung.split('\n').find((x) => x.trim()) || 'Bài không có chữ'); };
+const trangThai = (r) => r.kenh === 'Story' ? 'chị tự đăng' : khop(r, bai) ? 'đã lên' : khop(r, hen) ? 'Buffer đã hẹn' : 'CHƯA NẠP vào Buffer';
 const dongSo = (b) => b.so
-  ? `👀 ${so(nguoiXem(b))} người xem · ❤️ ${so(b.so.reactions || 0)} · 💬 ${so(b.so.comments || 0)} · ↗️ ${so(b.so.shares || 0)}`
+  ? `👀 ${so(nguoiXem(b))} người xem · ❤️ ${so(lay(b, 'likes', 'reactions'))} · 💬 ${so(lay(b, 'replies', 'comments'))} · ↗️ ${so(lay(b, 'shares', 'reposts'))}`
   : 'Chưa có số liệu (bài mới thường có số sau khoảng một ngày)';
 
 const bayGio = new Date(), homNay = ngayVN(bayGio);
@@ -63,30 +69,30 @@ for (const b of daDang) {
 }
 if (!daDang.length) dong.push('• Chưa có bài nào lên hôm nay.');
 
-// Bài trong lịch hôm nay mà chưa thấy lên.
-const len = new Set(bai.map((b) => lichCua(b)?.ma).filter(Boolean));
-const sot = LICH.filter((r) => r.ngay === homNay && !len.has(r.ma) && r.tt !== 'Đã đăng' && lucLich(r) < bayGio);
+// Bài trong lịch hôm nay, đã qua giờ mà chưa thấy lên (Story chị đăng tay nên không tính).
+const sot = LICH.filter((r) => r.ngay === homNay && r.kenh !== 'Story' && !khop(r, bai) && lucLich(r) < bayGio);
 if (sot.length) {
   dong.push('', `<b>⚠️ Trong lịch hôm nay nhưng chưa lên: ${sot.length} bài</b>`);
-  for (const r of sot) dong.push(`• ${r.gio} ${r.kenh} · ${lam(r.ma)} · ${lam(r.tt)}`);
+  for (const r of sot) dong.push(`• ${r.gio} ${r.kenh} · ${lam(r.chude)}`);
 }
 
 // Tổng tất cả bài và thay đổi so với báo cáo trước.
-const truoc = JSON.parse(await readFile('bao-cao.json', 'utf8').catch(() => 'null'));
+let truoc = JSON.parse(await readFile('bao-cao.json', 'utf8').catch(() => 'null'));
+if (truoc && truoc.ban !== BAN) truoc = null;
 const tong = { xem: bai.reduce((s, b) => s + nguoiXem(b), 0), tt: bai.reduce((s, b) => s + tuongTac(b), 0), bai: bai.length };
 const doi = (k) => (truoc && truoc[k] != null && tong[k] !== truoc[k] ? ` (${tong[k] > truoc[k] ? '+' : ''}${so(tong[k] - truoc[k])})` : '');
-dong.push('', `<b>📈 Tổng ${so(tong.bai)} bài đã đăng</b>`, `👀 ${so(tong.xem)} người xem${doi('xem')} · 💬 ${so(tong.tt)} tương tác${doi('tt')}`);
+dong.push('', `<b>📈 Tổng ${so(tong.bai)} bài đã đăng trên Threads, Instagram, Facebook</b>`, `👀 ${so(tong.xem)} người xem${doi('xem')} · 💬 ${so(tong.tt)} tương tác${doi('tt')}`);
 if (truoc) dong.push(`<i>So với báo cáo ngày ${ngayNgan(truoc.ngay)}</i>`);
 const top = bai.filter((b) => b.so).sort((x, y) => nguoiXem(y) - nguoiXem(x))[0];
-if (top) dong.push(`🏆 Nhiều người xem nhất: ${lam(tenBai(top))} (${so(nguoiXem(top))})`);
+if (top) dong.push(`🏆 Nhiều người xem nhất: ${KENH[top.kenh] || top.kenh} · ${lam(tenBai(top))} (${so(nguoiXem(top))})`);
 
-// Lịch ngày mai.
+// Lịch ngày mai, kèm bài đó đã nạp vào Buffer chưa.
 const ngayMai = LICH.filter((r) => r.ngay === mai).sort((x, y) => x.gio.localeCompare(y.gio));
 dong.push('', `<b>📅 Ngày mai ${ngayNgan(mai)}: ${ngayMai.length} bài</b>`);
-for (const r of ngayMai) dong.push(`• ${r.gio} ${r.kenh} · ${lam(r.ma)} · ${lam(r.tt)}`);
+for (const r of ngayMai) dong.push(`• ${r.gio} ${r.kenh} · ${lam(r.chude)} · ${trangThai(r)}`);
 if (!ngayMai.length) dong.push('• Không có bài nào trong lịch.');
-const canDuyet = ngayMai.filter((r) => ['Chờ duyệt', 'Cần kiểm tra ảnh', 'Cần sửa'].includes(r.tt)).length;
-if (canDuyet) dong.push(`👉 ${canDuyet} bài cần bạn duyệt trước khi đăng.`);
+const chuaNap = ngayMai.filter((r) => r.kenh !== 'Story' && !khop(r, bai) && !khop(r, hen)).length;
+if (chuaNap) dong.push(`👉 ${chuaNap} bài chưa nạp vào Buffer: cần chị duyệt nội dung trước.`);
 
 dong.push('', `🔗 <a href="${TRANG}">Xem chi tiết trên trang kết quả</a>`);
 let tin = dong.join('\n');
@@ -108,5 +114,5 @@ if (!j.ok) {
   if (r.status === 403 || r.status === 400) throw new Error(`Telegram không gửi được (${j.description || r.status}). Bạn cần mở bot và bấm Start, và kiểm tra TELEGRAM_CHAT_ID.`);
   throw new Error(`Telegram báo lỗi ${r.status}: ${j.description || ''}`);
 }
-await writeFile('bao-cao.json', JSON.stringify({ ngay: homNay, ...tong }) + '\n');
+await writeFile('bao-cao.json', JSON.stringify({ ngay: homNay, ban: BAN, ...tong }) + '\n');
 console.log('Đã gửi báo cáo qua Telegram.');

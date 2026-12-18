@@ -6,24 +6,47 @@
 <meta name="robots" content="noindex">
 <title>Min Charie: lịch và kết quả đăng bài</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#191919);--panel:light-dark(#fff,#232323);--ink:light-dark(#191919,#efefef);--soft:light-dark(#666,#a8a8a8);--line:light-dark(#e2e0da,#3a3a3a);--xanh:light-dark(#257de0,#338ced)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f4f0,#191817);--panel:light-dark(#fff,#242220);--ink:light-dark(#1d1716,#f0ecea);--soft:light-dark(#6b6260,#aaa29f);--line:light-dark(#e6dfda,#3b3735);--ruou:light-dark(#7a1f2b,#e0737f);
+--dang:light-dark(#2f7d4f,#5cc28a);--hen:light-dark(#6a4bc4,#a48df0);--chua:light-dark(#9a928e,#7d7672);--lo:light-dark(#c2352b,#ef6a5f);--tay:light-dark(#c47a00,#e6a23c)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,Roboto,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd{margin:0}
-main{max-width:1240px;margin:auto;padding:28px 20px 40px;display:grid;gap:32px}
-h1{font-size:30px;line-height:1.2;font-weight:600;margin-bottom:8px}
+main{max-width:1240px;margin:auto;padding:28px 20px 48px;display:grid;gap:32px}
+h1{font-size:28px;line-height:1.25;font-weight:600}
+h1 small{display:block;font-size:14px;font-weight:600;letter-spacing:.12em;color:var(--ruou);text-transform:uppercase;margin-bottom:6px}
 h2{font-size:19px;font-weight:600}
 h3{font-size:15px;font-weight:600;overflow-wrap:anywhere}
 .nho{color:var(--soft);font-size:13px}
 .mo{color:var(--soft)}
-.hop{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.hop{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+section{display:grid;gap:14px}
 .tong{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .tong .hop{display:grid;gap:2px;align-content:start}
-.lon{font-size:26px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
-section{display:grid;gap:14px}
+.lon{font-size:28px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}
+.kenh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kenh .hop{display:grid;gap:10px;align-content:start}
+.kenh h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.chi{display:grid;gap:8px}
+.chi>div{display:grid;gap:4px}
+.dong{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.dong b{font-variant-numeric:tabular-nums}
+.thanh{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.thanh i{display:block;height:100%;background:var(--ruou);border-radius:4px}
+.dau{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:end}
+select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px}
+.chu{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+.khoa{display:inline-flex;align-items:center;gap:6px}
+.khoa i{width:10px;height:10px;border-radius:3px;flex:none}
+.lich{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ngay{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:8px;align-content:start;font-size:13px;line-height:1.35}
+.ngay>b{font-weight:600}
+.ngay.nay{outline:2px solid var(--ruou)}
+.o{border-left:4px solid;padding-left:7px;overflow-wrap:anywhere;display:grid;gap:1px}
+.o span{color:var(--soft)}
+.o .tt{font-weight:600}
 .ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
-article{display:grid;grid-template-columns:minmax(110px,36%) 1fr;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.anh{background:var(--bg);border-right:1px solid var(--line);position:relative;min-height:250px;display:grid;place-items:center;font-size:19px;line-height:1.35;padding:14px}
+article{display:grid;grid-template-columns:minmax(110px,36%) 1fr;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.anh{background:var(--bg);border-right:1px solid var(--line);position:relative;min-height:250px;display:grid;place-items:center;font-size:18px;line-height:1.35;padding:14px}
 .anh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .than{padding:16px;display:grid;gap:12px;align-content:start}
 .so{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
@@ -33,171 +56,181 @@ article{display:grid;grid-template-columns:minmax(110px,36%) 1fr;background:var(
 details{font-size:13px}
 summary{cursor:pointer;padding:4px 0}
 .day-du{white-space:pre-line;overflow-wrap:anywhere;font-size:14px;padding-top:6px}
+.trong{padding:24px;text-align:center;color:var(--soft)}
 a{color:inherit;text-underline-offset:3px}
-a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--xanh);outline-offset:2px}
-.dau{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:end}
-select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px}
-.chu{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
-.khoa{display:inline-flex;align-items:center;gap:6px}
-.khoa i{width:10px;height:10px;border-radius:3px;flex:none}
-.lich{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.ngay{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:6px;align-content:start;font-size:13px;line-height:1.35}
-.ngay>b{font-weight:600}
-.ngay.nay{outline:2px solid var(--xanh)}
-.o{border-left:4px solid;padding-left:7px;overflow-wrap:anywhere}
-.o span{display:block;color:var(--soft)}
-.hang{display:grid;grid-template-columns:86px 1fr 28px;gap:10px;align-items:center}
-.vach{display:flex;gap:2px;height:20px}
-.vach i{border-radius:3px;min-width:4px}
-@media(max-width:800px){.lich{grid-template-columns:1fr}.tong{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:400px){article{grid-template-columns:1fr}.anh{border:0;min-height:0;aspect-ratio:4/3}}
+a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--ruou);outline-offset:2px}
+@media(max-width:900px){.lich{grid-template-columns:1fr}.tong{grid-template-columns:repeat(2,minmax(0,1fr))}.kenh{grid-template-columns:1fr}}
+@media(max-width:420px){article{grid-template-columns:1fr}.anh{border:0;min-height:0;aspect-ratio:4/3}}
 </style>
 </head>
 <body>
 <main>
-  <div><h1>Min Charie: lịch và kết quả đăng bài</h1>
-  <p class="mo">Đã đăng <b id="t-bai">–</b> bài qua Buffer. Trong lịch còn <b id="t-con">–</b> bài, trong đó <b id="t-vuong">–</b> bài cần bạn kiểm tra ảnh hoặc sửa nội dung.</p>
+  <div><h1><small>BST Xuân Thảnh · Đợt may Tết 1</small>Min Charie: lịch và kết quả đăng bài</h1>
+  <p class="mo" id="tom">Đang tải…</p>
   <p class="nho" id="luc">Đang tải số liệu…</p></div>
+
   <div class="tong">
+    <div class="hop"><span class="mo">Đã đăng</span><span class="lon" id="t-dang">–</span><span class="nho" id="t-dang-nho">trên Threads, Instagram, Facebook</span></div>
     <div class="hop"><span class="mo">Người xem</span><span class="lon" id="t-xem">–</span><span class="nho">Cộng người xem của từng bài</span></div>
-    <div class="hop"><span class="mo">Tương tác</span><span class="lon" id="t-tt">–</span><span class="nho">Cảm xúc, bình luận, chia sẻ</span></div>
-    <div class="hop"><span class="mo">Chờ bạn duyệt</span><span class="lon" id="t-duyet">–</span><span class="nho">Bài trong lịch đã đủ thông tin</span></div>
-    <div class="hop"><span class="mo">Bài kế tiếp trong lịch</span><div id="ke"></div></div>
+    <div class="hop"><span class="mo">Tương tác</span><span class="lon" id="t-tt">–</span><span class="nho">Thích, bình luận, chia sẻ, đăng lại</span></div>
+    <div class="hop"><span class="mo">Bài kế tiếp</span><div id="ke"></div></div>
   </div>
-  <section><div><h2>Bài đã đăng và kết quả</h2><p class="nho">Buffer cập nhật số liệu mỗi ngày một lần. Bài mới đăng hiện dấu “—” cho đến lần cập nhật sau đó.</p></div><div class="ds" id="ds"></div></section>
+
   <section>
-    <div class="dau"><div><h2>Lịch đăng bài</h2><p class="nho">Lấy từ file Excel lúc xuất gần nhất.</p></div><select id="loc" aria-label="Lọc theo kênh"><option value="">Mọi kênh</option><option>Facebook</option><option>TikTok</option><option>Instagram</option><option>Threads</option></select></div>
+    <div><h2>Từng kênh so với mục tiêu tuần</h2><p class="nho">Mục tiêu lấy từ sheet "KPI tuần" trong file kế hoạch.</p></div>
+    <div class="kenh" id="kenh"></div>
+  </section>
+
+  <section>
+    <div class="dau"><div><h2>Lịch tuần 20–26/12</h2><p class="nho">Lấy từ sheet "Lịch đăng 20-26.12". Trạng thái tự lấy từ Buffer: bài đã hẹn hay đã lên.</p></div>
+    <select id="loc" aria-label="Lọc theo kênh"><option value="">Mọi kênh</option><option>Threads</option><option>Instagram</option><option>Facebook</option><option>Story</option></select></div>
     <div class="chu" id="chu"></div>
     <div class="lich" id="lich"></div>
   </section>
-  <section class="hop"><div><h2>Mỗi kênh đã sẵn sàng đến đâu</h2><p class="nho">Số bài trong lịch của từng kênh, cùng màu với chú giải của lịch ở trên.</p></div><div id="kenh" style="display:grid;gap:14px"></div></section>
+
+  <section><div><h2>Bài đã đăng và kết quả</h2><p class="nho">Buffer làm mới số liệu khoảng mỗi ngày một lần. Bài mới đăng hiện dấu “—” cho đến lần làm mới sau đó.</p></div><div class="ds" id="ds"></div></section>
 </main>
 <script>
 {
-// Lịch lấy từ lich-dang-bai.xlsx
+// Lịch lấy từ "Kế hoạch Content tuần 20-26.12 - BST Xuân Thảnh.xlsx", sheet "Lịch đăng 20-26.12". Story do chủ shop đăng tay.
 const LICH = [
-{"ma": "Bài 1.1", "ngay": "2026-12-15", "gio": "15:15", "kenh": "Facebook", "chude": "Set đỏ rượu vang trễ vai, chân váy ngắn", "link": "https://facebook.com/1429009766972785_122096175483589639", "tt": "Đã đăng"},
-{"ma": "Bài 1.2", "ngay": "2026-12-21", "gio": "19:00", "kenh": "TikTok", "chude": "Set đỏ rượu vang trễ vai, chân váy ngắn", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 1.3", "ngay": "2026-12-21", "gio": "21:12", "kenh": "Threads", "chude": "Set đỏ rượu vang trễ vai, chân váy ngắn", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 1.4", "ngay": "2026-12-21", "gio": "06:25", "kenh": "Instagram", "chude": "Set đỏ rượu vang trễ vai, chân váy ngắn", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 2.1", "ngay": "2026-12-15", "gio": "19:15", "kenh": "Facebook", "chude": "Đầm lụa xanh navy cổ V, nhún ngực, dáng dài", "link": "https://www.facebook.com/122096023923589639/posts/122096328195589639", "tt": "Đã đăng"},
-{"ma": "Bài 2.2", "ngay": "2026-12-22", "gio": "19:00", "kenh": "TikTok", "chude": "Đầm lụa xanh navy cổ V, nhún ngực, dáng dài", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 2.3", "ngay": "2026-12-22", "gio": "21:12", "kenh": "Threads", "chude": "Đầm lụa xanh navy cổ V, nhún ngực, dáng dài", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 2.4", "ngay": "2026-12-22", "gio": "06:25", "kenh": "Instagram", "chude": "Đầm lụa xanh navy cổ V, nhún ngực, dáng dài", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 3.1", "ngay": "2026-12-15", "gio": "20:02", "kenh": "Facebook", "chude": "Set sơ mi lụa be cổ nhọn, gân dọc và chân váy bí", "link": "https://www.facebook.com/122096023923589639/posts/122096361075589639", "tt": "Đã đăng"},
-{"ma": "Bài 3.2", "ngay": "2026-12-23", "gio": "19:00", "kenh": "TikTok", "chude": "Set sơ mi lụa be cổ nhọn, gân dọc và chân váy bí", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 3.3", "ngay": "2026-12-23", "gio": "21:12", "kenh": "Threads", "chude": "Set sơ mi lụa be cổ nhọn, gân dọc và chân váy bí", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 3.4", "ngay": "2026-12-23", "gio": "06:25", "kenh": "Instagram", "chude": "Set sơ mi lụa be cổ nhọn, gân dọc và chân váy bí", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 4.1", "ngay": "2026-12-16", "gio": "15:00", "kenh": "Facebook", "chude": "Đầm lụa hai dây màu champagne, hở lưng", "link": null, "tt": "Đã lên lịch"},
-{"ma": "Bài 4.2", "ngay": "2026-12-24", "gio": "19:00", "kenh": "TikTok", "chude": "Đầm lụa hai dây màu champagne, hở lưng", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 4.3", "ngay": "2026-12-24", "gio": "21:12", "kenh": "Threads", "chude": "Đầm lụa hai dây màu champagne, hở lưng", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 4.4", "ngay": "2026-12-24", "gio": "06:25", "kenh": "Instagram", "chude": "Đầm lụa hai dây màu champagne, hở lưng", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 5.1", "ngay": "2026-12-16", "gio": "20:02", "kenh": "Facebook", "chude": "Đầm lụa hai dây cổ đổ xanh oliu", "link": null, "tt": "Đã lên lịch"},
-{"ma": "Bài 5.2", "ngay": "2026-12-25", "gio": "19:00", "kenh": "TikTok", "chude": "Đầm lụa hai dây cổ đổ xanh oliu", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 5.3", "ngay": "2026-12-25", "gio": "21:12", "kenh": "Threads", "chude": "Đầm lụa hai dây cổ đổ xanh oliu", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 5.4", "ngay": "2026-12-25", "gio": "06:25", "kenh": "Instagram", "chude": "Đầm lụa hai dây cổ đổ xanh oliu", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 6.1", "ngay": "2026-12-16", "gio": "21:02", "kenh": "Facebook", "chude": "Set trắng áo nhún vạt đính hạt và chân váy ngắn", "link": null, "tt": "Đã lên lịch"},
-{"ma": "Bài 6.2", "ngay": "2026-12-26", "gio": "19:00", "kenh": "TikTok", "chude": "Set trắng áo nhún vạt đính hạt và chân váy ngắn", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 6.3", "ngay": "2026-12-26", "gio": "21:12", "kenh": "Threads", "chude": "Set trắng áo nhún vạt đính hạt và chân váy ngắn", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 6.4", "ngay": "2026-12-26", "gio": "06:25", "kenh": "Instagram", "chude": "Set trắng áo nhún vạt đính hạt và chân váy ngắn", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 7.1", "ngay": "2026-12-27", "gio": "20:02", "kenh": "Facebook", "chude": "Áo buộc nơ xanh navy và chân váy dài màu tím khói", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 7.2", "ngay": "2026-12-27", "gio": "19:00", "kenh": "TikTok", "chude": "Áo buộc nơ xanh navy và chân váy dài màu tím khói", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 7.3", "ngay": "2026-12-27", "gio": "21:12", "kenh": "Threads", "chude": "Áo buộc nơ xanh navy và chân váy dài màu tím khói", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 7.4", "ngay": "2026-12-27", "gio": "06:25", "kenh": "Instagram", "chude": "Áo buộc nơ xanh navy và chân váy dài màu tím khói", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 8.1", "ngay": "2026-12-28", "gio": "20:02", "kenh": "Facebook", "chude": "Set áo yếm dáng xòe và quần suông màu trắng kem", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 8.2", "ngay": "2026-12-28", "gio": "19:00", "kenh": "TikTok", "chude": "Set áo yếm dáng xòe và quần suông màu trắng kem", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 8.3", "ngay": "2026-12-28", "gio": "21:12", "kenh": "Threads", "chude": "Set áo yếm dáng xòe và quần suông màu trắng kem", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 8.4", "ngay": "2026-12-28", "gio": "06:25", "kenh": "Instagram", "chude": "Set áo yếm dáng xòe và quần suông màu trắng kem", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 9.1", "ngay": "2026-12-29", "gio": "20:02", "kenh": "Facebook", "chude": "Áo dài yếm lụa trắng kem, cổ đính ngọc, kèm áo khoác mỏng", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 9.2", "ngay": "2026-12-29", "gio": "19:00", "kenh": "TikTok", "chude": "Áo dài yếm lụa trắng kem, cổ đính ngọc, kèm áo khoác mỏng", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 9.3", "ngay": "2026-12-29", "gio": "21:12", "kenh": "Threads", "chude": "Áo dài yếm lụa trắng kem, cổ đính ngọc, kèm áo khoác mỏng", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 9.4", "ngay": "2026-12-29", "gio": "06:25", "kenh": "Instagram", "chude": "Áo dài yếm lụa trắng kem, cổ đính ngọc, kèm áo khoác mỏng", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 10.1", "ngay": "2026-12-30", "gio": "20:02", "kenh": "Facebook", "chude": "Set sơ mi trắng cổ trụ tay phồng và chân váy bí trắng", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 10.2", "ngay": "2026-12-30", "gio": "19:00", "kenh": "TikTok", "chude": "Set sơ mi trắng cổ trụ tay phồng và chân váy bí trắng", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 10.3", "ngay": "2026-12-30", "gio": "21:12", "kenh": "Threads", "chude": "Set sơ mi trắng cổ trụ tay phồng và chân váy bí trắng", "link": null, "tt": "Chờ duyệt"},
-{"ma": "Bài 10.4", "ngay": "2026-12-30", "gio": "06:25", "kenh": "Instagram", "chude": "Set sơ mi trắng cổ trụ tay phồng và chân váy bí trắng", "link": null, "tt": "Chờ duyệt"}
+{"ma": "#1", "ngay": "2026-12-20", "gio": "21:00", "kenh": "Threads", "chude": "Ra mắt BST + mở Đợt may Tết 1 · cả 7 mẫu", "link": null, "tt": "Chưa làm"},
+{"ma": "#2", "ngay": "2026-12-20", "gio": "12:00", "kenh": "Instagram", "chude": "Carousel 9 ảnh ra mắt BST · cả 7 mẫu", "link": null, "tt": "Chưa làm"},
+{"ma": "#3", "ngay": "2026-12-20", "gio": "20:00", "kenh": "Facebook", "chude": "Album 9 ảnh · bài ghim Đợt may Tết 1", "link": null, "tt": "Chưa làm"},
+{"ma": "#4", "ngay": "2026-12-20", "gio": "12:30", "kenh": "Story", "chude": "Poll Rượu Xuân / Yên Chi", "link": null, "tt": "Chưa làm"},
+{"ma": "#5", "ngay": "2026-12-21", "gio": "21:00", "kenh": "Threads", "chude": "Nút Duyên · sợ lộ bụng", "link": null, "tt": "Chưa làm"},
+{"ma": "#6", "ngay": "2026-12-21", "gio": "20:30", "kenh": "Instagram", "chude": "Reel Nút Duyên · vải chuyển động", "link": null, "tt": "Chưa làm"},
+{"ma": "#7", "ngay": "2026-12-21", "gio": "20:00", "kenh": "Facebook", "chude": "Reel Nút Duyên · đầm ôm giấu bụng", "link": null, "tt": "Chưa làm"},
+{"ma": "#8", "ngay": "2026-12-21", "gio": "12:30", "kenh": "Story", "chude": "Poll màu Nút Duyên", "link": null, "tt": "Chưa làm"},
+{"ma": "#9", "ngay": "2026-12-22", "gio": "08:30", "kenh": "Threads", "chude": "Yên Chi · chuyện 1 đơn thật", "link": null, "tt": "Chưa làm"},
+{"ma": "#10", "ngay": "2026-12-22", "gio": "20:30", "kenh": "Instagram", "chude": "Reel hậu trường đóng hộp · Yên Chi", "link": null, "tt": "Chưa làm"},
+{"ma": "#11", "ngay": "2026-12-22", "gio": "12:30", "kenh": "Story", "chude": "Poll Cánh Én: đi làm / hẹn hò", "link": null, "tt": "Chưa làm"},
+{"ma": "#12", "ngay": "2026-12-23", "gio": "21:00", "kenh": "Threads", "chude": "Cánh Én · Min mặc thử, lo bắp tay", "link": null, "tt": "Chưa làm"},
+{"ma": "#13", "ngay": "2026-12-23", "gio": "20:00", "kenh": "Facebook", "chude": "Reel người làm · xưởng mùa đỏ rượu", "link": null, "tt": "Chưa làm"},
+{"ma": "#14", "ngay": "2026-12-23", "gio": "12:30", "kenh": "Story", "chude": "Poll Noel / YEP · Yên Chi", "link": null, "tt": "Chưa làm"},
+{"ma": "#15", "ngay": "2026-12-24", "gio": "08:30", "kenh": "Threads", "chude": "Minigame Noel · Rượu Xuân hay Lộc Biếc", "link": null, "tt": "Chưa làm"},
+{"ma": "#16", "ngay": "2026-12-24", "gio": "20:30", "kenh": "Instagram", "chude": "Reel Noel · Rượu Xuân, Lộc Biếc", "link": null, "tt": "Chưa làm"},
+{"ma": "#17", "ngay": "2026-12-24", "gio": "20:00", "kenh": "Facebook", "chude": "Minigame Noel bản Facebook", "link": null, "tt": "Chưa làm"},
+{"ma": "#18", "ngay": "2026-12-24", "gio": "12:30", "kenh": "Story", "chude": "Thêm của bạn: đồ đi Noel", "link": null, "tt": "Chưa làm"},
+{"ma": "#19", "ngay": "2026-12-25", "gio": "08:30", "kenh": "Threads", "chude": "Chọn giúp Min 1 màu mặc Tết", "link": null, "tt": "Chưa làm"},
+{"ma": "#20", "ngay": "2026-12-25", "gio": "21:00", "kenh": "Threads", "chude": "Mây Sớm · ngại mặc lố", "link": null, "tt": "Chưa làm"},
+{"ma": "#21", "ngay": "2026-12-25", "gio": "12:00", "kenh": "Instagram", "chude": "Carousel 6 ảnh · đi làm tới hẹn hò", "link": null, "tt": "Chưa làm"},
+{"ma": "#22", "ngay": "2026-12-25", "gio": "20:00", "kenh": "Facebook", "chude": "Album feedback khách thật", "link": null, "tt": "Chưa làm"},
+{"ma": "#23", "ngay": "2026-12-25", "gio": "12:30", "kenh": "Story", "chude": "Quiz Mây Sớm", "link": null, "tt": "Chưa làm"},
+{"ma": "#24", "ngay": "2026-12-26", "gio": "21:30", "kenh": "Threads", "chude": "Nâu Trầm · đếm ngược Đợt 1", "link": null, "tt": "Chưa làm"},
+{"ma": "#25", "ngay": "2026-12-26", "gio": "21:00", "kenh": "Story", "chude": "Quay số minigame Noel", "link": null, "tt": "Chưa làm"}
 ];
 // Số đọc trực tiếp trên Facebook, chỉ dùng khi Buffer chưa có số của bài đó.
-const FB = {luc: '2026-12-16T14:10:00+07:00', so: {
-'6b20f72e2c565a3e24d21a00': {reach:4,views:9,reactions:2,comments:2,shares:0,saves:0},
-'6b20f72ec9b6d3500d944077': {reach:2,views:14,reactions:1,comments:0,shares:0,saves:0},
-'6b20f7239694cc3366263ecc': {reach:14,views:16,reactions:1,comments:1,shares:0,saves:0},
-'6b20c58554d6a426ba9c4e1d': {reach:48,views:53,reactions:1,comments:1,shares:0,saves:0},
-'6b20c31508e878e28e71e705': {reach:2,views:17,reactions:1,comments:1,shares:0,saves:0}
+const FB = {luc: '2026-12-18T00:00:00+07:00', so: {
+
 }};
-const TEN = {reach:'Người xem',impressions:'Lượt hiển thị',reactions:'Cảm xúc',comments:'Bình luận',shares:'Chia sẻ',clicks:'Lượt bấm',views:'Lượt xem',reposts:'Đăng lại',saves:'Lưu lại'};
-const CHINH = ['reach','impressions','reactions','comments','shares','clicks'];
-const KENH = {facebook:'Facebook',tiktok:'TikTok',instagram:'Instagram',threads:'Threads'};
+// Mục tiêu tuần, theo sheet "KPI tuần".
+const MUC = {
+  threads: {ten: 'Threads', bai: 8, chi: [['Thích trung bình / bài', 'thich', 25], ['Bình luận trung bình / bài', 'bl', 10]]},
+  instagram: {ten: 'Instagram', bai: 5, chi: [['Xem trung bình / Reel', 'xemReel', 500], ['Thích trung bình / bài', 'thich', 10]]},
+  facebook: {ten: 'Facebook', bai: 5, chi: [['Xem trung bình / Reel', 'xemReel', 1000]], ghi: 'Mục tiêu 15 tin nhắn mới: Buffer không đếm được, chị xem trong hộp tin nhắn trang.'}
+};
+const TEN = {reach:'Người xem',views:'Lượt xem',impressions:'Lượt hiển thị',likes:'Thích',reactions:'Cảm xúc',comments:'Bình luận',replies:'Trả lời',shares:'Chia sẻ',reposts:'Đăng lại',quotes:'Trích dẫn',saves:'Lưu lại',clicks:'Lượt bấm'};
+const KENH = {facebook:'Facebook',instagram:'Instagram',threads:'Threads'};
+const TRANG = {'Đã đăng':'--dang','Đã lên lịch':'--hen','Chưa nạp':'--chua','Lỡ giờ':'--lo','Đăng tay':'--tay'};
+const GIAI = {'Đã đăng':'Đã lên mạng','Đã lên lịch':'Buffer đã hẹn giờ','Chưa nạp':'Chưa nạp vào Buffer','Lỡ giờ':'Qua giờ mà chưa lên','Đăng tay':'Story, chị tự đăng'};
 const $ = (id) => document.getElementById(id);
-const so = (n) => new Intl.NumberFormat('vi-VN').format(n);
-const gio = (iso) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date(iso)).map((x) => [x.type, x.value])); return `${p.hour}:${p.minute} ngày ${p.day}/${p.month}/${p.year}`; };
+const so = (n) => new Intl.NumberFormat('vi-VN', {maximumFractionDigits: 1}).format(n);
+const gio = (iso) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric',hourCycle:'h23'}).formatToParts(new Date(iso)).map((x) => [x.type, x.value])); return `${p.hour}:${p.minute} ngày ${p.day}/${p.month}`; };
 const the = (tag, cls, chu) => { const e = document.createElement(tag); if (cls) e.className = cls; if (chu != null) e.textContent = chu; return e; };
-const xem = (b) => b.so ? (b.so.reach ?? b.so.views ?? 0) : 0;
-const dongDau = (b) => b.noidung.split('\n')[0] || 'Bài không có chữ';
+const lay = (b, ...k) => { if (!b.so) return null; for (const x of k) if (Number.isFinite(b.so[x])) return b.so[x]; return null; };
+const nguoiXem = (b) => lay(b, 'reach', 'views', 'impressions') ?? 0;
+const luotXem = (b) => lay(b, 'views', 'reach', 'impressions') ?? 0;
+const thich = (b) => lay(b, 'likes', 'reactions') ?? 0;
+const binhLuan = (b) => lay(b, 'replies', 'comments') ?? 0;
+const tuongTac = (b) => b.so ? ['likes','reactions','comments','replies','shares','reposts','quotes'].reduce((t, k) => t + (b.so[k] || 0), 0) : 0;
+const dongDau = (b) => b.noidung.split('\n').find((x) => x.trim()) || 'Bài không có chữ';
+const THU = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const tenNgay = (s) => { const [y, m, d] = s.split('-').map(Number); return `${THU[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`; };
+const lucLich = (r) => new Date(`${r.ngay}T${r.gio}:00+07:00`);
+const khop = (r, ds) => ds.find((x) => x.kenh === r.kenh.toLowerCase() && Math.abs(new Date(x.luc) - lucLich(r)) <= 18e5);
+
+let bai = [], hen = [];
+// Trạng thái mỗi dòng lịch: Buffer quyết định, không cần sửa tay trong Excel.
+const trangThai = (r) => {
+  if (r.kenh === 'Story') return {tt: 'Đăng tay'};
+  const d = khop(r, bai); if (d) return {tt: 'Đã đăng', bai: d};
+  if (khop(r, hen)) return {tt: 'Đã lên lịch'};
+  return {tt: lucLich(r) < new Date() ? 'Lỡ giờ' : 'Chưa nạp'};
+};
+const mau = (t) => `var(${TRANG[t]})`;
+const khoa = (t) => { const s = the('span', 'khoa'), i = the('i'); i.style.background = mau(t); s.append(i, GIAI[t]); return s; };
+
+const veTong = () => {
+  const ds = LICH.map((r) => ({...r, ...trangThai(r)})), chinh = ds.filter((r) => r.kenh !== 'Story');
+  const daDang = chinh.filter((r) => r.tt === 'Đã đăng').length, daHen = chinh.filter((r) => r.tt === 'Đã lên lịch').length;
+  const chuaNap = chinh.filter((r) => r.tt === 'Chưa nạp').length, lo = chinh.filter((r) => r.tt === 'Lỡ giờ').length;
+  $('tom').textContent = `Tuần này có ${chinh.length} bài qua Buffer và ${ds.length - chinh.length} lượt Story chị tự đăng. Đã lên ${daDang} bài, Buffer đang hẹn ${daHen} bài, còn ${chuaNap} bài chưa nạp` + (lo ? `, ${lo} bài đã qua giờ mà chưa lên.` : '.');
+  $('t-dang').textContent = `${daDang} / ${chinh.length}`;
+  $('t-dang-nho').textContent = `bài trong lịch · ${daHen} bài đang hẹn`;
+  const toi = ds.filter((r) => r.tt !== 'Đã đăng' && lucLich(r) > new Date()).sort((a, b) => lucLich(a) - lucLich(b))[0];
+  if (toi) { const n = the('div', 'nho'); n.append(khoa(toi.tt)); $('ke').replaceChildren(the('b', '', `${toi.gio} ${tenNgay(toi.ngay)}`), the('div', '', `${toi.kenh} · ${toi.chude}`), n); } else $('ke').textContent = 'Không còn bài nào trong tuần';
+  const k = $('loc').value, loc = ds.filter((r) => !k || r.kenh === k);
+  $('chu').replaceChildren(...Object.keys(TRANG).map((t) => { const s = khoa(t); s.append(the('b', '', so(loc.filter((r) => r.tt === t).length))); return s; }));
+  const nay = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
+  $('lich').replaceChildren(...[...new Set(LICH.map((r) => r.ngay))].sort().map((n) => {
+    const o = the('div', 'ngay' + (n === nay ? ' nay' : '')); o.append(the('b', '', tenNgay(n)));
+    const trong = loc.filter((x) => x.ngay === n).sort((a, b) => a.gio.localeCompare(b.gio));
+    for (const r of trong) {
+      const c = the('div', 'o'); c.style.borderColor = mau(r.tt); c.append(the('span', '', `${r.gio} · ${r.kenh}`));
+      const link = r.bai?.link;
+      if (/^https:\/\//.test(link || '')) { const a = the('a', '', r.chude); a.href = link; a.target = '_blank'; a.rel = 'noopener'; c.append(a); } else c.append(the('div', '', r.chude));
+      const t = the('span', 'tt', GIAI[r.tt]); t.style.color = mau(r.tt); c.append(t); o.append(c);
+    }
+    if (!trong.length) o.append(the('span', 'nho', 'Không có bài'));
+    return o;
+  }));
+  $('kenh').replaceChildren(...Object.entries(MUC).map(([kenh, m]) => {
+    const h = the('div', 'hop'), cua = bai.filter((b) => b.kenh === kenh), coSo = cua.filter((b) => b.so), reel = coSo.filter((b) => b.loai === 'Video');
+    const tb = (a, f) => a.length ? a.reduce((s, b) => s + f(b), 0) / a.length : null;
+    const giaTri = {thich: tb(coSo, thich), bl: tb(coSo, binhLuan), xemReel: tb(reel, luotXem)};
+    const tieu = the('h3'); tieu.append(m.ten, the('span', 'nho', `${so(chinh.filter((r) => r.kenh === m.ten && r.tt === 'Đã lên lịch').length)} bài đang hẹn`));
+    const chi = the('div', 'chi');
+    const muc = (nhan, v, dich) => { const d = the('div'), dong = the('div', 'dong'), th = the('div', 'thanh'), i = the('i');
+      dong.append(the('span', '', nhan), the('b', '', v == null ? `Chờ số liệu / ${so(dich)}` : `${so(v)} / ${so(dich)}`));
+      i.style.width = Math.min(100, (v || 0) / dich * 100) + '%'; th.append(i); th.setAttribute('role', 'img'); th.setAttribute('aria-label', `${nhan}: ${v == null ? 'chưa có số' : so(v)} trên mục tiêu ${so(dich)}`); d.append(dong, th); return d; };
+    chi.append(muc('Số bài đã đăng', cua.length, m.bai));
+    for (const [nhan, khoaSo, dich] of m.chi) chi.append(muc(nhan, giaTri[khoaSo], dich));
+    h.append(tieu, chi, the('p', 'nho', coSo.length ? `Người xem: ${so(cua.reduce((s, b) => s + nguoiXem(b), 0))} · Tương tác: ${so(cua.reduce((s, b) => s + tuongTac(b), 0))}` : 'Chưa có bài nào có số liệu.'));
+    if (m.ghi) h.append(the('p', 'nho', m.ghi));
+    return h;
+  }));
+};
 
 const veBai = (b) => {
   const o = the('article'), anh = the('div', 'anh'), than = the('div', 'than'), mang = KENH[b.kenh] || b.kenh;
   if (b.anh) { const i = the('img'); i.src = b.anh; i.alt = 'Ảnh của bài: ' + dongDau(b); i.loading = 'lazy'; anh.append(i); } else anh.textContent = dongDau(b);
-  than.append(the('div', 'nho', `Đã đăng · ${mang} · ${b.loai} · ${gio(b.luc)}`), the('h3', '', dongDau(b)));
-  // Sáu chỉ số chính luôn hiện; chỉ số riêng của từng mạng chỉ hiện khi có.
-  const dl = the('dl', 'so');
-  for (const k of Object.keys(TEN)) if (CHINH.includes(k) || (b.so && k in b.so)) { const d = the('div'); d.append(the('dt', '', TEN[k]), the('dd', '', b.so && k in b.so ? so(b.so[k]) : '—')); dl.append(d); }
+  than.append(the('div', 'nho', `${mang} · ${b.loai} · ${gio(b.luc)}`), the('h3', '', dongDau(b)));
+  const dl = the('dl', 'so'), cac = b.so ? Object.keys(TEN).filter((k) => k in b.so) : ['reach', 'likes', 'comments'];
+  for (const k of cac) { const d = the('div'); d.append(the('dt', '', TEN[k]), the('dd', '', b.so ? so(b.so[k]) : '—')); dl.append(d); }
   than.append(dl);
   if (!b.so) than.append(the('p', 'nho', 'Đang chờ số liệu. Bài mới thường có số sau khoảng một ngày.'));
-  if (b.fb) than.append(the('p', 'nho', `Số đọc trực tiếp trên Facebook lúc ${gio(FB.luc)}. Khi Buffer có số mới hơn, trang sẽ tự thay.`));
+  if (b.fb) than.append(the('p', 'nho', `Số đọc trực tiếp trên Facebook lúc ${gio(FB.luc)}.`));
   const d = the('details'); d.append(the('summary', '', 'Xem cả bài viết'), the('div', 'day-du', b.noidung)); than.append(d);
   if (/^https:\/\//.test(b.link || '')) { const a = the('a', '', 'Mở bài trên ' + mang); a.href = b.link; a.target = '_blank'; a.rel = 'noopener'; than.append(a); }
   o.append(anh, than); return o;
 };
 
-const MAU = {'Đã đăng':'light-dark(#257de0,#338ced)','Đã duyệt':'light-dark(#f47230,#e76624)','Đã lên lịch':'light-dark(#b0408f,#b0408f)','Chờ duyệt':'light-dark(#00b894,#00a888)','Cần kiểm tra ảnh':'light-dark(#f2a600,#d28e05)','Cần sửa':'light-dark(#a3a19b,#777)'};
-const THU = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
-const tenNgay = (s) => { const [y, m, d] = s.split('-').map(Number); return `${THU[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`; };
-const lucLich = (r) => new Date(`${r.ngay}T${r.gio}:00+07:00`);
-// Bài trên Buffer khớp với lịch nếu cùng link, hoặc cùng kênh và đăng lệch không quá 30 phút.
-const ghep = (bai) => LICH.map((r) => { const b = bai.find((x) => (r.link && x.link === r.link) || (x.kenh === r.kenh.toLowerCase() && Math.abs(new Date(x.luc) - lucLich(r)) <= 18e5)); return b ? {...r, tt: 'Đã đăng', link: b.link || r.link} : r; });
-const khoa = (t) => { const s = the('span', 'khoa'), i = the('i'); i.style.background = MAU[t]; s.append(i, t); return s; };
-let baiBuffer = [];
-const veLich = () => {
-  const ds = ghep(baiBuffer), k = $('loc').value, loc = ds.filter((r) => !k || r.kenh === k);
-  const nay = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
-  $('t-duyet').textContent = so(ds.filter((r) => r.tt === 'Chờ duyệt').length);
-  $('t-con').textContent = so(ds.filter((r) => r.tt !== 'Đã đăng').length);
-  $('t-vuong').textContent = so(ds.filter((r) => r.tt === 'Cần kiểm tra ảnh' || r.tt === 'Cần sửa').length);
-  $('chu').replaceChildren(...Object.keys(MAU).map((t) => { const s = khoa(t); s.append(the('b', '', so(loc.filter((r) => r.tt === t).length))); return s; }));
-  const toi = ds.filter((r) => r.tt !== 'Đã đăng' && lucLich(r) > new Date()).sort((a, b) => lucLich(a) - lucLich(b))[0];
-  if (toi) { const n = the('div', 'nho'); n.append(khoa(toi.tt)); $('ke').replaceChildren(the('b', '', `${toi.gio} ${tenNgay(toi.ngay)}`), the('div', '', `${toi.ma} · ${toi.kenh} · ${toi.chude}`), n); } else $('ke').textContent = 'Không còn bài nào';
-  const ks = Object.values(KENH).map((k) => [k, ds.filter((r) => r.kenh === k)]), max = Math.max(1, ...ks.map((x) => x[1].length));
-  $('kenh').replaceChildren(...ks.map(([k, a]) => {
-    const h = the('div', 'hang'), v = the('div', 'vach'), dem = Object.keys(MAU).map((t) => [t, a.filter((r) => r.tt === t).length]).filter((x) => x[1]);
-    v.setAttribute('role', 'img'); v.setAttribute('aria-label', k + ': ' + dem.map((x) => x.join(' ')).join(', '));
-    for (const [t, n] of dem) { const i = the('i'); i.style.background = MAU[t]; i.style.width = n / max * 100 + '%'; i.title = `${t}: ${n} bài`; v.append(i); }
-    h.append(the('span', '', k), v, the('span', '', so(a.length))); return h;
-  }));
-  $('lich').replaceChildren(...[...new Set(loc.map((r) => r.ngay))].sort().map((n) => {
-    const o = the('div', 'ngay' + (n === nay ? ' nay' : '')); o.append(the('b', '', tenNgay(n)));
-    for (const r of loc.filter((x) => x.ngay === n).sort((a, b) => a.gio.localeCompare(b.gio))) {
-      const c = the('div', 'o'); c.style.borderColor = MAU[r.tt]; c.append(the('span', '', `${r.gio} ${r.kenh} · ${r.ma}`));
-      if (/^https:\/\//.test(r.link || '')) { const a = the('a', '', r.chude); a.href = r.link; a.target = '_blank'; a.rel = 'noopener'; c.append(a); } else c.append(r.chude);
-      c.append(the('span', '', r.tt)); o.append(c);
-    }
-    return o;
-  }));
-};
-$('loc').addEventListener('change', veLich);
-veLich();
+$('loc').addEventListener('change', veTong);
+veTong();
 
-fetch('data.json?t=' + Date.now()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(({capnhat, bai}) => {
-  const cu = Date.now() - new Date(capnhat) > 3 * 864e5;
-  $('luc').textContent = 'Cập nhật lúc ' + gio(capnhat) + (cu ? '. Số liệu đang chậm hơn bình thường.' : '');
-  // Mỗi bài lấy số mới hơn: số đọc trên Facebook thay số Buffer nếu đọc sau lần Buffer làm mới số của bài đó.
+fetch('data.json?t=' + Date.now()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+  const cu = Date.now() - new Date(d.capnhat) > 864e5;
+  $('luc').textContent = 'Số liệu cập nhật lúc ' + gio(d.capnhat) + '. Trang tự lấy số mới khoảng 4 tiếng một lần.' + (cu ? ' Lần cập nhật này đã hơn 1 ngày, có thể GitHub đang chậm.' : '');
+  // Chỉ giữ bài của 3 kênh đang dùng; bài của trang Facebook cũ không tính.
+  bai = (d.bai || []).filter((b) => b.kenhId && KENH[b.kenh]);
+  hen = (d.hen || []).filter((b) => KENH[b.kenh]);
   for (const b of bai) if (FB.so[b.id] && (!b.so || !b.capso || new Date(FB.luc) > new Date(b.capso))) { b.so = {...b.so, ...FB.so[b.id]}; b.fb = true; }
-  baiBuffer = bai; veLich();
+  veTong();
   const co = bai.filter((b) => b.so);
-  $('t-bai').textContent = so(bai.length);
-  $('t-xem').textContent = co.length ? so(co.reduce((s, b) => s + xem(b), 0)) : 'Chờ số liệu';
-  $('t-tt').textContent = co.length ? so(co.reduce((s, b) => s + ['reactions','comments','shares','reposts'].reduce((t, k) => t + (b.so[k] || 0), 0), 0)) : 'Chờ số liệu';
-  $('ds').replaceChildren(...bai.map(veBai));
+  $('t-xem').textContent = co.length ? so(co.reduce((s, b) => s + nguoiXem(b), 0)) : 'Chờ số liệu';
+  $('t-tt').textContent = co.length ? so(co.reduce((s, b) => s + tuongTac(b), 0)) : 'Chờ số liệu';
+  $('ds').replaceChildren(...(bai.length ? bai.map(veBai) : [the('p', 'hop trong', 'Chưa có bài nào lên. Bài đầu tiên của tuần là Instagram lúc 12:00 Chủ nhật 20/12.')]));
 }).catch(() => { $('luc').textContent = 'Chưa tải được số liệu. Bạn thử mở lại trang sau ít phút.'; });
 }
 </script>
