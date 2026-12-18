@@ -146,7 +146,7 @@ const MUC = {
 const TEN = {reach:'Người xem',views:'Lượt xem',impressions:'Lượt hiển thị',likes:'Thích',reactions:'Cảm xúc',comments:'Bình luận',replies:'Trả lời',shares:'Chia sẻ',reposts:'Đăng lại',quotes:'Trích dẫn',saves:'Lưu lại',clicks:'Lượt bấm'};
 const KENH = {facebook:'Facebook',instagram:'Instagram',threads:'Threads'};
 const TRANG = {'Đã đăng':'--dang','Đã lên lịch':'--hen','Chưa nạp':'--chua','Lỡ giờ':'--lo','Đăng tay':'--tay'};
-const GIAI = {'Đã đăng':'Đã lên mạng','Đã lên lịch':'Buffer đã hẹn giờ','Chưa nạp':'Chưa nạp vào Buffer','Lỡ giờ':'Qua giờ mà chưa lên','Đăng tay':'Story, chị tự đăng'};
+const GIAI = {'Đã đăng':'Đã lên mạng','Đã lên lịch':'Buffer đã hẹn giờ','Chưa nạp':'Chưa nạp vào Buffer','Lỡ giờ':'Qua giờ mà chưa lên','Đăng tay':'Story chưa hẹn, chị tự đăng'};
 const $ = (id) => document.getElementById(id);
 const so = (n) => new Intl.NumberFormat('vi-VN', {maximumFractionDigits: 1}).format(n);
 const gio = (iso) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric',hourCycle:'h23'}).formatToParts(new Date(iso)).map((x) => [x.type, x.value])); return `${p.hour}:${p.minute} ngày ${p.day}/${p.month}`; };
@@ -161,18 +161,20 @@ const dongDau = (b) => b.noidung.split('\n').find((x) => x.trim()) || 'Bài khô
 const THU = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
 const tenNgay = (s) => { const [y, m, d] = s.split('-').map(Number); return `${THU[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`; };
 const lucLich = (r) => new Date(`${r.ngay}T${r.gio}:00+07:00`);
-const khop = (r, ds) => ds.find((x) => x.kenh === r.kenh.toLowerCase() && Math.abs(new Date(x.luc) - lucLich(r)) <= 18e5);
+// Story chỉ ghép với story, bài chính chỉ ghép với bài chính (story và bài chính có thể cách nhau dưới 30 phút).
+const khop = (r, ds) => ds.find((x) => x.kenh === r.kenh.toLowerCase() && laStory(x) === !!r.story && Math.abs(new Date(x.luc) - lucLich(r)) <= 18e5);
 // Tuần tính từ 0:00 ngày đầu đến hết ngày cuối của lịch.
 const NGAY = LICH.map((r) => r.ngay).sort();
 const TU = new Date(`${NGAY[0]}T00:00:00+07:00`), DEN = new Date(new Date(`${NGAY[NGAY.length - 1]}T00:00:00+07:00`).getTime() + 864e5);
-const laStory = (b) => /\/stories\//.test(b.link || '');
+function laStory(b) { return !!b.story || /\/stories\//.test(b.link || ''); }
 const loaiBai = (b) => laStory(b) ? 'Story' : b.loai;
 const tb = (a, f) => a.length ? a.reduce((s, b) => s + f(b), 0) / a.length : null;
 
 let bai = [], hen = [], tuan = [], cu = [];
 // Trạng thái mỗi dòng lịch: Buffer quyết định, không cần sửa tay trong Excel.
 const trangThai = (r) => {
-  if (r.kenh === 'Story') return {tt: 'Đăng tay'};
+  // Story: Buffer đăng lên Instagram và Facebook; nếu Buffer có story cùng giờ trên Instagram thì không phải đăng tay.
+  if (r.kenh === 'Story') { const ig = {...r, kenh: 'Instagram', story: true}, d = khop(ig, bai); if (d) return {tt: 'Đã đăng', bai: d}; return {tt: khop(ig, hen) ? 'Đã lên lịch' : 'Đăng tay'}; }
   const d = khop(r, bai); if (d) return {tt: 'Đã đăng', bai: d};
   if (khop(r, hen)) return {tt: 'Đã lên lịch'};
   return {tt: lucLich(r) < new Date() ? 'Lỡ giờ' : 'Chưa nạp'};
@@ -184,7 +186,8 @@ const veTong = () => {
   const ds = LICH.map((r) => ({...r, ...trangThai(r)})), chinh = ds.filter((r) => r.kenh !== 'Story');
   const daDang = chinh.filter((r) => r.tt === 'Đã đăng').length, daHen = chinh.filter((r) => r.tt === 'Đã lên lịch').length;
   const chuaNap = chinh.filter((r) => r.tt === 'Chưa nạp').length, lo = chinh.filter((r) => r.tt === 'Lỡ giờ').length;
-  $('tom').textContent = `Tuần này có ${chinh.length} bài qua Buffer và ${ds.length - chinh.length} lượt Story chị tự đăng. Đã lên ${daDang} bài, Buffer đang hẹn ${daHen} bài, còn ${chuaNap} bài chưa nạp` + (lo ? `, ${lo} bài đã qua giờ mà chưa lên.` : '.');
+  const hs = hen.filter(laStory).length;
+  $('tom').textContent = `Tuần này có ${chinh.length} bài chính qua Buffer` + (hs ? `, Buffer đang hẹn thêm ${hs} story` : '') + `. Đã lên ${daDang} bài, Buffer đang hẹn ${daHen} bài, còn ${chuaNap} bài chưa nạp` + (lo ? `, ${lo} bài đã qua giờ mà chưa lên.` : '.');
   $('t-dang').textContent = `${daDang} / ${chinh.length}`;
   $('t-dang-nho').textContent = `bài trong lịch · ${daHen} bài đang hẹn`;
   const toi = ds.filter((r) => r.tt !== 'Đã đăng' && lucLich(r) > new Date()).sort((a, b) => lucLich(a) - lucLich(b))[0];

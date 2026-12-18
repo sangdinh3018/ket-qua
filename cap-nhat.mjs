@@ -11,12 +11,15 @@ const MOT_GIO = 3600000;
 
 if (!KEY) throw new Error('Chưa có secret BUFFER_API_KEY trong phần cài đặt của GitHub.');
 
+// Loại bài (story hay bài thường) nằm trong metadata. Nếu Buffer không nhận phần này thì lấy lại không có nó.
+const META = 'metadata { __typename ... on InstagramPostMetadata { type } ... on FacebookPostMetadata { type } }';
 const Q_DANG = `query BaiDaDang($org: OrganizationId!, $after: String) {
   posts(first: 50, after: $after, input: { organizationId: $org, filter: { status: [sent] } }) {
     edges { node {
       id text sentAt channelId channelService externalLink metricsUpdatedAt
       assets { thumbnail mimeType }
       metrics { type value }
+      ${META}
     } }
     pageInfo { hasNextPage endCursor }
   }
@@ -24,10 +27,11 @@ const Q_DANG = `query BaiDaDang($org: OrganizationId!, $after: String) {
 
 const Q_HEN = `query BaiDangHen($org: OrganizationId!, $after: String) {
   posts(first: 50, after: $after, input: { organizationId: $org, filter: { status: [scheduled] } }) {
-    edges { node { id dueAt channelId channelService } }
+    edges { node { id dueAt channelId channelService ${META} } }
     pageInfo { hasNextPage endCursor }
   }
 }`;
+const laStory = (p) => p.metadata?.type === 'story';
 
 async function hoiBuffer(query, after) {
   const r = await fetch('https://api.buffer.com', {
@@ -42,7 +46,7 @@ async function hoiBuffer(query, after) {
   return j.data.posts;
 }
 
-async function layHet(query) {
+async function layHetMot(query) {
   const ds = [];
   let after = null;
   do {
@@ -51,6 +55,16 @@ async function layHet(query) {
     after = trang.pageInfo.hasNextPage ? trang.pageInfo.endCursor : null;
   } while (after);
   return ds;
+}
+
+async function layHet(query) {
+  try {
+    return await layHetMot(query);
+  } catch (e) {
+    if (/từ chối mã/.test(e.message)) throw e;
+    console.warn('Không lấy được loại bài, lấy lại không có phần này: ' + e.message);
+    return layHetMot(query.replace(META, ''));
+  }
 }
 
 // Giữ một bản ảnh riêng, vì link ảnh của Buffer có thể hết hạn.
@@ -83,7 +97,7 @@ let hen = cu.hen || [];
 try {
   hen = (await layHet(Q_HEN))
     .filter((p) => KENH_DUNG.includes(p.channelId))
-    .map((p) => ({ id: p.id, kenh: p.channelService, luc: p.dueAt }))
+    .map((p) => ({ id: p.id, kenh: p.channelService, luc: p.dueAt, ...(laStory(p) && { story: true }) }))
     .sort((x, y) => String(x.luc).localeCompare(String(y.luc)));
 } catch (e) {
   console.warn('Không lấy được danh sách bài đang hẹn, giữ danh sách cũ: ' + e.message);
@@ -100,6 +114,7 @@ for (const p of posts) {
     id: p.id,
     kenh: p.channelService,
     kenhId: p.channelId,
+    ...((laStory(p) || cu.bai.find((x) => x.id === p.id)?.story) && { story: true }),
     loai: !a ? 'Bài chữ' : (a.mimeType || '').startsWith('video') ? 'Video' : p.assets.length > 1 ? 'Nhiều ảnh' : 'Ảnh',
     luc: p.sentAt,
     noidung: p.text || '',

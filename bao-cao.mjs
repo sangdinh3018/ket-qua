@@ -8,7 +8,7 @@ const TOKEN = process.env.TELEGRAM_BOT_TOKEN, CHAT = process.env.TELEGRAM_CHAT_I
 const TRANG = 'https://sangdinh3018.github.io/ket-qua/';
 const MUI = 'Asia/Ho_Chi_Minh';
 // Đổi số này khi đổi cách tính tổng, để báo cáo không so với số tính theo cách cũ.
-const BAN = 2;
+const BAN = 3;
 
 if (!XEM && (!TOKEN || !CHAT)) {
   console.log('Chưa có secret TELEGRAM_BOT_TOKEN hoặc TELEGRAM_CHAT_ID, bỏ qua báo cáo.');
@@ -47,10 +47,16 @@ const lucLich = (r) => new Date(`${r.ngay}T${r.gio}:00+07:00`);
 const KENH = { facebook: 'Facebook', instagram: 'Instagram', threads: 'Threads' };
 
 // Ghép bài trên Buffer với lịch như trang: cùng kênh và lệch không quá 30 phút.
-const khop = (r, ds) => ds.find((x) => x.kenh === r.kenh.toLowerCase() && Math.abs(new Date(x.luc) - lucLich(r)) <= 18e5);
-const lichCua = (b) => LICH.find((r) => khop(r, [b]));
+// Story chỉ ghép với story, bài chính chỉ ghép với bài chính.
+const laStory = (b) => !!b.story || /\/stories\//.test(b.link || '');
+const khop = (r, ds) => ds.find((x) => x.kenh === r.kenh.toLowerCase() && laStory(x) === !!r.story && Math.abs(new Date(x.luc) - lucLich(r)) <= 18e5);
+const lichCua = (b) => LICH.find((r) => khop(r.kenh === 'Story' ? { ...r, kenh: 'Instagram', story: true } : r, [b]));
 const tenBai = (b) => { const r = lichCua(b); return r ? r.chude : (b.noidung.split('\n').find((x) => x.trim()) || 'Bài không có chữ'); };
-const trangThai = (r) => r.kenh === 'Story' ? 'chị tự đăng' : khop(r, bai) ? 'đã lên' : khop(r, hen) ? 'Buffer đã hẹn' : 'CHƯA NẠP vào Buffer';
+// Story xét theo kênh Instagram (Buffer đăng story lên cả Instagram và Facebook).
+const trangThai = (r) => {
+  const x = r.kenh === 'Story' ? { ...r, kenh: 'Instagram', story: true } : r;
+  return khop(x, bai) ? 'đã lên' : khop(x, hen) ? 'Buffer đã hẹn' : r.kenh === 'Story' ? 'chưa hẹn, chị tự đăng' : 'CHƯA NẠP vào Buffer';
+};
 const dongSo = (b) => b.so
   ? `👀 ${so(nguoiXem(b))} người xem · ❤️ ${so(lay(b, 'likes', 'reactions'))} · 💬 ${so(lay(b, 'replies', 'comments'))} · ↗️ ${so(lay(b, 'shares', 'reposts'))}`
   : 'Chưa có số liệu (bài mới thường có số sau khoảng một ngày)';
@@ -64,8 +70,11 @@ const tenXem = SANG ? 'Hôm qua' : 'Hôm nay', tenKe = SANG ? 'Hôm nay' : 'Ngà
 const dong = [`<b>📊 Min Charie: báo cáo ${SANG ? 'sáng' : 'tối'} ${ngayNgan(homNay)}</b>`, `Số liệu cập nhật lúc ${gioVN(new Date(capnhat))} ${ngayNgan(ngayVN(new Date(capnhat)))}`, ''];
 
 // Bài đã lên trong ngày được tổng kết.
-const daDang = bai.filter((b) => ngayVN(new Date(b.luc)) === ngayXem).sort((x, y) => String(x.luc).localeCompare(String(y.luc)));
+// Story chỉ đếm gộp một dòng, để tin không quá dài.
+const caNgay = bai.filter((b) => ngayVN(new Date(b.luc)) === ngayXem).sort((x, y) => String(x.luc).localeCompare(String(y.luc)));
+const daDang = caNgay.filter((b) => !laStory(b)), storyNgay = caNgay.filter(laStory);
 dong.push(`<b>✅ ${tenXem} ${ngayNgan(ngayXem)} đã đăng: ${daDang.length} bài</b>`);
+if (storyNgay.length) dong.push(`📸 Story đã lên: ${storyNgay.length} (Instagram ${storyNgay.filter((b) => b.kenh === 'instagram').length} · Facebook ${storyNgay.filter((b) => b.kenh === 'facebook').length})`);
 for (const b of daDang) {
   dong.push(`• ${gioVN(new Date(b.luc))} ${KENH[b.kenh] || b.kenh} · ${lam(tenBai(b))}`);
   dong.push(`   ${dongSo(b)}`);
@@ -84,7 +93,7 @@ if (sot.length) {
 // Tổng các bài trong tuần của lịch (Buffer còn giữ bài cũ của tài khoản, không tính vào đây) và thay đổi so với báo cáo trước.
 const NGAY = LICH.map((r) => r.ngay).sort();
 const TU = new Date(`${NGAY[0]}T00:00:00+07:00`), DEN = new Date(new Date(`${NGAY[NGAY.length - 1]}T00:00:00+07:00`).getTime() + 864e5);
-const tuan = bai.filter((b) => new Date(b.luc) >= TU && new Date(b.luc) < DEN);
+const tuan = bai.filter((b) => !laStory(b) && new Date(b.luc) >= TU && new Date(b.luc) < DEN);
 let truoc = JSON.parse(await readFile('bao-cao.json', 'utf8').catch(() => 'null'));
 if (truoc && (truoc.ban !== BAN || truoc.tu !== NGAY[0])) truoc = null;
 const tong = { xem: tuan.reduce((s, b) => s + nguoiXem(b), 0), tt: tuan.reduce((s, b) => s + tuongTac(b), 0), bai: tuan.length };
@@ -99,6 +108,8 @@ const ngayMai = LICH.filter((r) => r.ngay === mai).sort((x, y) => x.gio.localeCo
 dong.push('', `<b>📅 ${tenKe} ${ngayNgan(mai)}: ${ngayMai.length} bài</b>`);
 for (const r of ngayMai) dong.push(`• ${r.gio} ${r.kenh} · ${lam(r.chude)} · ${trangThai(r)}`);
 if (!ngayMai.length) dong.push('• Không có bài nào trong lịch.');
+const storyMai = hen.filter((h) => laStory(h) && ngayVN(new Date(h.luc)) === mai);
+if (storyMai.length) dong.push(`📸 Buffer đang hẹn ${storyMai.length} story (Instagram ${storyMai.filter((h) => h.kenh === 'instagram').length} · Facebook ${storyMai.filter((h) => h.kenh === 'facebook').length})`);
 const chuaNap = ngayMai.filter((r) => r.kenh !== 'Story' && !khop(r, bai) && !khop(r, hen)).length;
 if (chuaNap) dong.push(`👉 ${chuaNap} bài chưa nạp vào Buffer: cần chị duyệt nội dung trước.`);
 
