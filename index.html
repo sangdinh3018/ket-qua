@@ -146,7 +146,7 @@ const MUC = {
 const TEN = {reach:'Người xem',views:'Lượt xem',impressions:'Lượt hiển thị',likes:'Thích',reactions:'Cảm xúc',comments:'Bình luận',replies:'Trả lời',shares:'Chia sẻ',reposts:'Đăng lại',quotes:'Trích dẫn',saves:'Lưu lại',clicks:'Lượt bấm'};
 const KENH = {facebook:'Facebook',instagram:'Instagram',threads:'Threads'};
 const TRANG = {'Đã đăng':'--dang','Đã lên lịch':'--hen','Chưa nạp':'--chua','Lỡ giờ':'--lo','Đăng tay':'--tay'};
-const GIAI = {'Đã đăng':'Đã lên mạng','Đã lên lịch':'Buffer đã hẹn giờ','Chưa nạp':'Chưa nạp vào Buffer','Lỡ giờ':'Qua giờ mà chưa lên','Đăng tay':'Story chưa hẹn, chị tự đăng'};
+const GIAI = {'Đã đăng':'Đã lên mạng','Đã lên lịch':'Buffer đã hẹn giờ','Chưa nạp':'Chưa nạp vào Buffer','Lỡ giờ':'Qua giờ mà chưa lên','Đăng tay':'Story chưa nạp (nạp vào sáng hôm đó)'};
 const $ = (id) => document.getElementById(id);
 const so = (n) => new Intl.NumberFormat('vi-VN', {maximumFractionDigits: 1}).format(n);
 const gio = (iso) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric',hourCycle:'h23'}).formatToParts(new Date(iso)).map((x) => [x.type, x.value])); return `${p.hour}:${p.minute} ngày ${p.day}/${p.month}`; };

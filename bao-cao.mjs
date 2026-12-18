@@ -55,7 +55,7 @@ const tenBai = (b) => { const r = lichCua(b); return r ? r.chude : (b.noidung.sp
 // Story xét theo kênh Instagram (Buffer đăng story lên cả Instagram và Facebook).
 const trangThai = (r) => {
   const x = r.kenh === 'Story' ? { ...r, kenh: 'Instagram', story: true } : r;
-  return khop(x, bai) ? 'đã lên' : khop(x, hen) ? 'Buffer đã hẹn' : r.kenh === 'Story' ? 'chưa hẹn, chị tự đăng' : 'CHƯA NẠP vào Buffer';
+  return khop(x, bai) ? 'đã lên' : khop(x, hen) ? 'Buffer đã hẹn' : r.kenh === 'Story' ? 'story chưa nạp, cần mở Claude nạp' : 'CHƯA NẠP vào Buffer';
 };
 const dongSo = (b) => b.so
   ? `👀 ${so(nguoiXem(b))} người xem · ❤️ ${so(lay(b, 'likes', 'reactions'))} · 💬 ${so(lay(b, 'replies', 'comments'))} · ↗️ ${so(lay(b, 'shares', 'reposts'))}`
