@@ -1,10 +1,11 @@
 {
- "capnhat": "2026-12-18T04:51:28.558Z",
+ "capnhat": "2026-12-18T05:22:26.361Z",
  "bai": [
   {
    "id": "6b24b0b52fed0d046fe82d55",
    "kenh": "instagram",
    "kenhId": "6b24b092b77058c0400883f9",
+   "story": true,
    "loai": "Video",
    "luc": "2026-12-17T10:40:27.000Z",
    "noidung": "Link catalogue tham khảo e để đây nè",
@@ -3062,9 +3063,93 @@
  ],
  "hen": [
   {
+   "id": "6b24c22351188606e6160b2b",
+   "kenh": "facebook",
+   "luc": "2026-12-20T00:00:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b24c205c0c7ba1de17af609",
+   "kenh": "instagram",
+   "luc": "2026-12-20T00:00:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b24c2361944729d88aeec39",
+   "kenh": "facebook",
+   "luc": "2026-12-20T02:00:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b24c2191944729d88aee411",
+   "kenh": "instagram",
+   "luc": "2026-12-20T02:00:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b24c237fe56bf747ced5f07",
+   "kenh": "facebook",
+   "luc": "2026-12-20T04:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b24c21ac0c7ba1de17afa66",
+   "kenh": "instagram",
+   "luc": "2026-12-20T04:30:00.000Z",
+   "story": true
+  },
+  {
    "id": "6b24b75d51188606e6130f7b",
    "kenh": "instagram",
    "luc": "2026-12-20T05:00:00.000Z"
+  },
+  {
+   "id": "6b24c2384487d8c9692367a4",
+   "kenh": "facebook",
+   "luc": "2026-12-20T05:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b24c21bfe56bf747ced58b3",
+   "kenh": "instagram",
+   "luc": "2026-12-20T05:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b24c238c0c7ba1de17afdc6",
+   "kenh": "facebook",
+   "luc": "2026-12-20T08:00:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b24c21bfe56bf747ced58b5",
+   "kenh": "instagram",
+   "luc": "2026-12-20T08:00:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b24c23951188606e6160e2c",
+   "kenh": "facebook",
+   "luc": "2026-12-20T10:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b24c21cc0c7ba1de17afa68",
+   "kenh": "instagram",
+   "luc": "2026-12-20T10:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b24c239c0c7ba1de17afdc8",
+   "kenh": "facebook",
+   "luc": "2026-12-20T12:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b24c21c1944729d88aee415",
+   "kenh": "instagram",
+   "luc": "2026-12-20T12:30:00.000Z",
+   "story": true
   },
   {
    "id": "6b24b76e4487d8c969209ab3",
@@ -3072,9 +3157,33 @@
    "luc": "2026-12-20T13:00:00.000Z"
   },
   {
+   "id": "6b24c23afe56bf747ced5f0e",
+   "kenh": "facebook",
+   "luc": "2026-12-20T13:15:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b24c21dfe56bf747ced58b8",
+   "kenh": "instagram",
+   "luc": "2026-12-20T13:15:00.000Z",
+   "story": true
+  },
+  {
    "id": "6b24b78c51188606e613148c",
    "kenh": "threads",
    "luc": "2026-12-20T14:00:00.000Z"
+  },
+  {
+   "id": "6b24c23ac0c7ba1de17afdc9",
+   "kenh": "facebook",
+   "luc": "2026-12-20T14:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b24c21d9ad967ec1ef2d5b7",
+   "kenh": "instagram",
+   "luc": "2026-12-20T14:30:00.000Z",
+   "story": true
   }
  ]
 }
