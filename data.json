@@ -1,5 +1,5 @@
 {
- "capnhat": "2026-12-17T21:54:15.239Z",
+ "capnhat": "2026-12-18T02:04:45.635Z",
  "bai": [
   {
    "id": "6b223d57ad98db79675cc90d",
@@ -12,12 +12,12 @@
    "so": {
     "reactions": 0,
     "comments": 0,
-    "impressions": 0,
-    "reach": 0,
+    "impressions": 2,
+    "reach": 2,
     "shares": 0,
     "clicks": 0
    },
-   "capso": "2026-12-17T02:21:55.991Z"
+   "capso": "2026-12-18T01:22:07.724Z"
   },
   {
    "id": "6b223d567f4f34fcabc27d9c",
@@ -30,12 +30,12 @@
    "so": {
     "reactions": 0,
     "comments": 0,
-    "impressions": 9,
+    "impressions": 10,
     "reach": 6,
     "shares": 0,
     "clicks": 0
    },
-   "capso": "2026-12-17T02:21:55.991Z"
+   "capso": "2026-12-18T01:22:07.724Z"
   },
   {
    "id": "6b223bd57f4f34fcabc20f41",
@@ -48,12 +48,12 @@
    "so": {
     "reactions": 2,
     "comments": 0,
-    "impressions": 43,
-    "reach": 31,
+    "impressions": 45,
+    "reach": 32,
     "shares": 0,
     "clicks": 0
    },
-   "capso": "2026-12-17T02:21:55.991Z"
+   "capso": "2026-12-18T01:22:07.724Z"
   },
   {
    "id": "6b20f72e2c565a3e24d21a00",
@@ -66,12 +66,12 @@
    "so": {
     "reactions": 3,
     "comments": 2,
-    "impressions": 23,
+    "impressions": 24,
     "reach": 9,
     "shares": 0,
     "clicks": 2
    },
-   "capso": "2026-12-17T02:21:55.991Z"
+   "capso": "2026-12-18T01:22:07.724Z"
   },
   {
    "id": "6b20f72ec9b6d3500d944077",
@@ -84,12 +84,12 @@
    "so": {
     "reactions": 2,
     "comments": 0,
-    "impressions": 20,
+    "impressions": 21,
     "reach": 2,
     "shares": 0,
     "clicks": 0
    },
-   "capso": "2026-12-17T02:21:55.991Z"
+   "capso": "2026-12-18T01:22:07.724Z"
   },
   {
    "id": "6b20f7239694cc3366263ecc",
@@ -107,7 +107,7 @@
     "shares": 0,
     "clicks": 1
    },
-   "capso": "2026-12-17T02:21:55.991Z"
+   "capso": "2026-12-18T01:22:07.724Z"
   },
   {
    "id": "6b20c58554d6a426ba9c4e1d",
@@ -125,7 +125,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "capso": "2026-12-17T02:21:55.991Z"
+   "capso": "2026-12-18T01:22:07.725Z"
   },
   {
    "id": "6b20c31508e878e28e71e705",
@@ -143,7 +143,7 @@
     "shares": 0,
     "clicks": 0
    },
-   "capso": "2026-12-17T02:21:55.991Z"
+   "capso": "2026-12-18T01:22:07.725Z"
   }
  ]
 }
