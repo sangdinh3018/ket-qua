@@ -76,14 +76,17 @@ if (sot.length) {
   for (const r of sot) dong.push(`• ${r.gio} ${r.kenh} · ${lam(r.chude)}`);
 }
 
-// Tổng tất cả bài và thay đổi so với báo cáo trước.
+// Tổng các bài trong tuần của lịch (Buffer còn giữ bài cũ của tài khoản, không tính vào đây) và thay đổi so với báo cáo trước.
+const NGAY = LICH.map((r) => r.ngay).sort();
+const TU = new Date(`${NGAY[0]}T00:00:00+07:00`), DEN = new Date(new Date(`${NGAY[NGAY.length - 1]}T00:00:00+07:00`).getTime() + 864e5);
+const tuan = bai.filter((b) => new Date(b.luc) >= TU && new Date(b.luc) < DEN);
 let truoc = JSON.parse(await readFile('bao-cao.json', 'utf8').catch(() => 'null'));
-if (truoc && truoc.ban !== BAN) truoc = null;
-const tong = { xem: bai.reduce((s, b) => s + nguoiXem(b), 0), tt: bai.reduce((s, b) => s + tuongTac(b), 0), bai: bai.length };
+if (truoc && (truoc.ban !== BAN || truoc.tu !== NGAY[0])) truoc = null;
+const tong = { xem: tuan.reduce((s, b) => s + nguoiXem(b), 0), tt: tuan.reduce((s, b) => s + tuongTac(b), 0), bai: tuan.length };
 const doi = (k) => (truoc && truoc[k] != null && tong[k] !== truoc[k] ? ` (${tong[k] > truoc[k] ? '+' : ''}${so(tong[k] - truoc[k])})` : '');
-dong.push('', `<b>📈 Tổng ${so(tong.bai)} bài đã đăng trên Threads, Instagram, Facebook</b>`, `👀 ${so(tong.xem)} người xem${doi('xem')} · 💬 ${so(tong.tt)} tương tác${doi('tt')}`);
+dong.push('', `<b>📈 Tuần ${ngayNgan(NGAY[0])}–${ngayNgan(NGAY[NGAY.length - 1])}: ${so(tong.bai)} bài đã đăng</b>`, `👀 ${so(tong.xem)} người xem${doi('xem')} · 💬 ${so(tong.tt)} tương tác${doi('tt')}`);
 if (truoc) dong.push(`<i>So với báo cáo ngày ${ngayNgan(truoc.ngay)}</i>`);
-const top = bai.filter((b) => b.so).sort((x, y) => nguoiXem(y) - nguoiXem(x))[0];
+const top = tuan.filter((b) => b.so).sort((x, y) => nguoiXem(y) - nguoiXem(x))[0];
 if (top) dong.push(`🏆 Nhiều người xem nhất: ${KENH[top.kenh] || top.kenh} · ${lam(tenBai(top))} (${so(nguoiXem(top))})`);
 
 // Lịch ngày mai, kèm bài đó đã nạp vào Buffer chưa.
@@ -114,5 +117,5 @@ if (!j.ok) {
   if (r.status === 403 || r.status === 400) throw new Error(`Telegram không gửi được (${j.description || r.status}). Bạn cần mở bot và bấm Start, và kiểm tra TELEGRAM_CHAT_ID.`);
   throw new Error(`Telegram báo lỗi ${r.status}: ${j.description || ''}`);
 }
-await writeFile('bao-cao.json', JSON.stringify({ ngay: homNay, ban: BAN, ...tong }) + '\n');
+await writeFile('bao-cao.json', JSON.stringify({ ngay: homNay, ban: BAN, tu: NGAY[0], ...tong }) + '\n');
 console.log('Đã gửi báo cáo qua Telegram.');

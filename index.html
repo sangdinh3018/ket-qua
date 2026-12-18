@@ -57,6 +57,11 @@ details{font-size:13px}
 summary{cursor:pointer;padding:4px 0}
 .day-du{white-space:pre-line;overflow-wrap:anywhere;font-size:14px;padding-top:6px}
 .trong{padding:24px;text-align:center;color:var(--soft)}
+.chon{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 18px;cursor:pointer;justify-self:center}
+button:hover{border-color:var(--ruou)}
+button:focus-visible{outline:2px solid var(--ruou);outline-offset:2px}
+.moc{border-top:1px solid var(--line);padding-top:8px}
 a{color:inherit;text-underline-offset:3px}
 a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--ruou);outline-offset:2px}
 @media(max-width:900px){.lich{grid-template-columns:1fr}.tong{grid-template-columns:repeat(2,minmax(0,1fr))}.kenh{grid-template-columns:1fr}}
@@ -88,7 +93,15 @@ a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var
     <div class="lich" id="lich"></div>
   </section>
 
-  <section><div><h2>Bài đã đăng và kết quả</h2><p class="nho">Buffer làm mới số liệu khoảng mỗi ngày một lần. Bài mới đăng hiện dấu “—” cho đến lần làm mới sau đó.</p></div><div class="ds" id="ds"></div></section>
+  <section><div><h2>Bài tuần này và kết quả</h2><p class="nho">Buffer làm mới số liệu khoảng mỗi ngày một lần. Bài mới đăng hiện dấu “—” cho đến lần làm mới sau đó.</p></div><div class="ds" id="ds"></div></section>
+
+  <section>
+    <div class="dau"><div><h2>Bài trước tuần này</h2><p class="nho" id="cu-nho">Buffer lấy về từ 3 tài khoản khi kết nối. Dùng làm mốc để so với tuần này.</p></div>
+    <div class="chon"><select id="loc-cu" aria-label="Lọc bài cũ theo kênh"><option value="">Mọi kênh</option><option value="threads">Threads</option><option value="instagram">Instagram</option><option value="facebook">Facebook</option></select>
+    <select id="xep" aria-label="Sắp xếp bài cũ"><option value="moi">Mới nhất trước</option><option value="xem">Nhiều người xem nhất</option><option value="tt">Nhiều tương tác nhất</option></select></div></div>
+    <div class="ds" id="ds-cu"></div>
+    <button type="button" id="them" hidden>Xem thêm</button>
+  </section>
 </main>
 <script>
 {
@@ -149,8 +162,14 @@ const THU = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Th�
 const tenNgay = (s) => { const [y, m, d] = s.split('-').map(Number); return `${THU[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`; };
 const lucLich = (r) => new Date(`${r.ngay}T${r.gio}:00+07:00`);
 const khop = (r, ds) => ds.find((x) => x.kenh === r.kenh.toLowerCase() && Math.abs(new Date(x.luc) - lucLich(r)) <= 18e5);
+// Tuần tính từ 0:00 ngày đầu đến hết ngày cuối của lịch.
+const NGAY = LICH.map((r) => r.ngay).sort();
+const TU = new Date(`${NGAY[0]}T00:00:00+07:00`), DEN = new Date(new Date(`${NGAY[NGAY.length - 1]}T00:00:00+07:00`).getTime() + 864e5);
+const laStory = (b) => /\/stories\//.test(b.link || '');
+const loaiBai = (b) => laStory(b) ? 'Story' : b.loai;
+const tb = (a, f) => a.length ? a.reduce((s, b) => s + f(b), 0) / a.length : null;
 
-let bai = [], hen = [];
+let bai = [], hen = [], tuan = [], cu = [];
 // Trạng thái mỗi dòng lịch: Buffer quyết định, không cần sửa tay trong Excel.
 const trangThai = (r) => {
   if (r.kenh === 'Story') return {tt: 'Đăng tay'};
@@ -186,9 +205,11 @@ const veTong = () => {
     return o;
   }));
   $('kenh').replaceChildren(...Object.entries(MUC).map(([kenh, m]) => {
-    const h = the('div', 'hop'), cua = bai.filter((b) => b.kenh === kenh), coSo = cua.filter((b) => b.so), reel = coSo.filter((b) => b.loai === 'Video');
-    const tb = (a, f) => a.length ? a.reduce((s, b) => s + f(b), 0) / a.length : null;
+    // KPI chỉ tính bài chính trong tuần, không tính Story.
+    const h = the('div', 'hop'), cua = tuan.filter((b) => b.kenh === kenh && !laStory(b)), coSo = cua.filter((b) => b.so), reel = coSo.filter((b) => b.loai === 'Video');
     const giaTri = {thich: tb(coSo, thich), bl: tb(coSo, binhLuan), xemReel: tb(reel, luotXem)};
+    // Mốc: bài chính của chính kênh này trong 30 ngày trước tuần.
+    const moc = cu.filter((b) => b.kenh === kenh && !laStory(b) && b.so && new Date(b.luc) >= new Date(TU.getTime() - 30 * 864e5));
     const tieu = the('h3'); tieu.append(m.ten, the('span', 'nho', `${so(chinh.filter((r) => r.kenh === m.ten && r.tt === 'Đã lên lịch').length)} bài đang hẹn`));
     const chi = the('div', 'chi');
     const muc = (nhan, v, dich) => { const d = the('div'), dong = the('div', 'dong'), th = the('div', 'thanh'), i = the('i');
@@ -196,7 +217,8 @@ const veTong = () => {
       i.style.width = Math.min(100, (v || 0) / dich * 100) + '%'; th.append(i); th.setAttribute('role', 'img'); th.setAttribute('aria-label', `${nhan}: ${v == null ? 'chưa có số' : so(v)} trên mục tiêu ${so(dich)}`); d.append(dong, th); return d; };
     chi.append(muc('Số bài đã đăng', cua.length, m.bai));
     for (const [nhan, khoaSo, dich] of m.chi) chi.append(muc(nhan, giaTri[khoaSo], dich));
-    h.append(tieu, chi, the('p', 'nho', coSo.length ? `Người xem: ${so(cua.reduce((s, b) => s + nguoiXem(b), 0))} · Tương tác: ${so(cua.reduce((s, b) => s + tuongTac(b), 0))}` : 'Chưa có bài nào có số liệu.'));
+    h.append(tieu, chi, the('p', 'nho', coSo.length ? `Tuần này: ${so(cua.reduce((s, b) => s + nguoiXem(b), 0))} người xem · ${so(cua.reduce((s, b) => s + tuongTac(b), 0))} tương tác` : 'Tuần này chưa có bài nào có số liệu.'));
+    if (moc.length) h.append(the('p', 'nho moc', `Mốc 30 ngày trước tuần: ${moc.length} bài, trung bình mỗi bài ${so(Math.round(tb(moc, luotXem)))} lượt xem · ${so(tb(moc, thich))} thích · ${so(tb(moc, binhLuan))} bình luận`));
     if (m.ghi) h.append(the('p', 'nho', m.ghi));
     return h;
   }));
@@ -205,7 +227,7 @@ const veTong = () => {
 const veBai = (b) => {
   const o = the('article'), anh = the('div', 'anh'), than = the('div', 'than'), mang = KENH[b.kenh] || b.kenh;
   if (b.anh) { const i = the('img'); i.src = b.anh; i.alt = 'Ảnh của bài: ' + dongDau(b); i.loading = 'lazy'; anh.append(i); } else anh.textContent = dongDau(b);
-  than.append(the('div', 'nho', `${mang} · ${b.loai} · ${gio(b.luc)}`), the('h3', '', dongDau(b)));
+  than.append(the('div', 'nho', `${mang} · ${loaiBai(b)} · ${gio(b.luc)}`), the('h3', '', dongDau(b)));
   const dl = the('dl', 'so'), cac = b.so ? Object.keys(TEN).filter((k) => k in b.so) : ['reach', 'likes', 'comments'];
   for (const k of cac) { const d = the('div'); d.append(the('dt', '', TEN[k]), the('dd', '', b.so ? so(b.so[k]) : '—')); dl.append(d); }
   than.append(dl);
@@ -216,21 +238,37 @@ const veBai = (b) => {
   o.append(anh, than); return o;
 };
 
+// Bài trước tuần: lọc theo kênh, sắp xếp, hiện 12 bài mỗi lần.
+let soCu = 12;
+const XEP = {moi: (a, b) => String(b.luc).localeCompare(String(a.luc)), xem: (a, b) => luotXem(b) - luotXem(a), tt: (a, b) => tuongTac(b) - tuongTac(a)};
+const veCu = () => {
+  const k = $('loc-cu').value, ds = cu.filter((b) => !k || b.kenh === k).sort(XEP[$('xep').value]);
+  $('ds-cu').replaceChildren(...(ds.length ? ds.slice(0, soCu).map(veBai) : [the('p', 'hop trong', 'Không có bài nào.')]));
+  $('them').hidden = ds.length <= soCu;
+  $('them').textContent = `Xem thêm (còn ${so(ds.length - soCu)} bài)`;
+};
+$('loc-cu').addEventListener('change', () => { soCu = 12; veCu(); });
+$('xep').addEventListener('change', () => { soCu = 12; veCu(); });
+$('them').addEventListener('click', () => { soCu += 12; veCu(); });
 $('loc').addEventListener('change', veTong);
 veTong();
 
 fetch('data.json?t=' + Date.now()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
-  const cu = Date.now() - new Date(d.capnhat) > 864e5;
-  $('luc').textContent = 'Số liệu cập nhật lúc ' + gio(d.capnhat) + '. Trang tự lấy số mới khoảng 4 tiếng một lần.' + (cu ? ' Lần cập nhật này đã hơn 1 ngày, có thể GitHub đang chậm.' : '');
+  const tre = Date.now() - new Date(d.capnhat) > 864e5;
+  $('luc').textContent = 'Số liệu cập nhật lúc ' + gio(d.capnhat) + '. Trang tự lấy số mới khoảng 4 tiếng một lần.' + (tre ? ' Lần cập nhật này đã hơn 1 ngày, có thể GitHub đang chậm.' : '');
   // Chỉ giữ bài của 3 kênh đang dùng; bài của trang Facebook cũ không tính.
   bai = (d.bai || []).filter((b) => b.kenhId && KENH[b.kenh]);
   hen = (d.hen || []).filter((b) => KENH[b.kenh]);
   for (const b of bai) if (FB.so[b.id] && (!b.so || !b.capso || new Date(FB.luc) > new Date(b.capso))) { b.so = {...b.so, ...FB.so[b.id]}; b.fb = true; }
+  tuan = bai.filter((b) => new Date(b.luc) >= TU && new Date(b.luc) < DEN);
+  cu = bai.filter((b) => new Date(b.luc) < TU);
   veTong();
-  const co = bai.filter((b) => b.so);
+  const co = tuan.filter((b) => b.so);
   $('t-xem').textContent = co.length ? so(co.reduce((s, b) => s + nguoiXem(b), 0)) : 'Chờ số liệu';
   $('t-tt').textContent = co.length ? so(co.reduce((s, b) => s + tuongTac(b), 0)) : 'Chờ số liệu';
-  $('ds').replaceChildren(...(bai.length ? bai.map(veBai) : [the('p', 'hop trong', 'Chưa có bài nào lên. Bài đầu tiên của tuần là Instagram lúc 12:00 Chủ nhật 20/12.')]));
+  $('ds').replaceChildren(...(tuan.length ? tuan.map(veBai) : [the('p', 'hop trong', 'Tuần này chưa có bài nào lên. Bài đầu tiên là Instagram lúc 12:00 Chủ nhật 20/12.')]));
+  if (cu.length) { const dau = cu.reduce((a, b) => (a.luc < b.luc ? a : b)); $('cu-nho').textContent = `${so(cu.length)} bài Buffer lấy về từ 3 tài khoản khi kết nối, đăng từ ${gio(dau.luc).slice(-5)} đến trước tuần này. Dùng làm mốc để so với tuần này.`; }
+  veCu();
 }).catch(() => { $('luc').textContent = 'Chưa tải được số liệu. Bạn thử mở lại trang sau ít phút.'; });
 }
 </script>
