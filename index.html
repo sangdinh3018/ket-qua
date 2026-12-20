@@ -182,15 +182,32 @@ const trangThai = (r) => {
 const mau = (t) => `var(${TRANG[t]})`;
 const khoa = (t) => { const s = the('span', 'khoa'), i = the('i'); i.style.background = mau(t); s.append(i, GIAI[t]); return s; };
 
+// Story Buffer đã đăng hoặc đang hẹn mà lịch Excel không có dòng riêng: gom theo giờ, mỗi giờ một dòng.
+const ngayGio = (iso) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric',hourCycle:'h23'}).formatToParts(new Date(iso)).map((x) => [x.type, x.value])); return [`${p.year}-${p.month}-${p.day}`, `${p.hour}:${p.minute}`]; };
+const storyBuffer = () => {
+  const nhom = new Map();
+  const them = (b, len) => { const t = new Date(b.luc); if (t < TU || t >= DEN) return;
+    const k = Math.round(t / 18e5); const g = nhom.get(k) || {luc: b.luc, kenh: new Set(), len: [], hen: 0}; nhom.set(k, g);
+    g.kenh.add(KENH[b.kenh] || b.kenh); if (len) { g.len.push(b); if (b.luc < g.luc) g.luc = b.luc; } else g.hen++; };
+  bai.filter(laStory).forEach((b) => them(b, true)); hen.filter(laStory).forEach((b) => them(b, false));
+  return [...nhom.values()].map((g) => { const [ngay, gioPhut] = ngayGio(g.luc);
+    return {ngay, gio: gioPhut, kenh: 'Story', chude: `Story ${[...g.kenh].join(' + ')}` + (g.len.length && g.hen ? ` · đã lên ${g.len.length}, còn hẹn ${g.hen}` : ''), tt: g.len.length ? 'Đã đăng' : 'Đã lên lịch', bai: g.len[0]}; });
+};
+
 const veTong = () => {
-  const ds = LICH.map((r) => ({...r, ...trangThai(r)})), chinh = ds.filter((r) => r.kenh !== 'Story');
+  const goc = LICH.map((r) => ({...r, ...trangThai(r)}));
+  // Thêm story từ Buffer, bỏ những cái đã trùng một dòng Story trong lịch (cách nhau dưới 30 phút).
+  const sb = storyBuffer().filter((s) => !goc.some((r) => r.kenh === 'Story' && Math.abs(lucLich(r) - lucLich(s)) < 18e5));
+  const ds = [...goc, ...sb], chinh = ds.filter((r) => r.kenh !== 'Story');
+  const stLen = bai.filter((b) => laStory(b) && new Date(b.luc) >= TU && new Date(b.luc) < DEN);
+  const demKenh = (k) => stLen.filter((b) => b.kenh === k).length;
   const daDang = chinh.filter((r) => r.tt === 'Đã đăng').length, daHen = chinh.filter((r) => r.tt === 'Đã lên lịch').length;
   const chuaNap = chinh.filter((r) => r.tt === 'Chưa nạp').length, lo = chinh.filter((r) => r.tt === 'Lỡ giờ').length;
   const hs = hen.filter(laStory).length;
-  $('tom').textContent = `Tuần này có ${chinh.length} bài chính qua Buffer` + (hs ? `, Buffer đang hẹn thêm ${hs} story` : '') + `. Đã lên ${daDang} bài, Buffer đang hẹn ${daHen} bài, còn ${chuaNap} bài chưa nạp` + (lo ? `, ${lo} bài đã qua giờ mà chưa lên.` : '.');
+  $('tom').textContent = `Tuần này có ${chinh.length} bài chính qua Buffer. Đã lên ${daDang} bài, Buffer đang hẹn ${daHen} bài, còn ${chuaNap} bài chưa nạp` + (lo ? `, ${lo} bài đã qua giờ mà chưa lên.` : '.') + ` Story đã lên ${stLen.length} (Instagram ${demKenh('instagram')} · Facebook ${demKenh('facebook')}), Buffer đang hẹn ${hs} story.`;
   $('t-dang').textContent = `${daDang} / ${chinh.length}`;
-  $('t-dang-nho').textContent = `bài trong lịch · ${daHen} bài đang hẹn`;
-  const toi = ds.filter((r) => r.tt !== 'Đã đăng' && lucLich(r) > new Date()).sort((a, b) => lucLich(a) - lucLich(b))[0];
+  $('t-dang-nho').textContent = `bài chính · ${daHen} bài đang hẹn · ${stLen.length} story đã lên`;
+  const toi = goc.filter((r) => r.tt !== 'Đã đăng' && lucLich(r) > new Date()).sort((a, b) => lucLich(a) - lucLich(b))[0];
   if (toi) { const n = the('div', 'nho'); n.append(khoa(toi.tt)); $('ke').replaceChildren(the('b', '', `${toi.gio} ${tenNgay(toi.ngay)}`), the('div', '', `${toi.kenh} · ${toi.chude}`), n); } else $('ke').textContent = 'Không còn bài nào trong tuần';
   const k = $('loc').value, loc = ds.filter((r) => !k || r.kenh === k);
   $('chu').replaceChildren(...Object.keys(TRANG).map((t) => { const s = khoa(t); s.append(the('b', '', so(loc.filter((r) => r.tt === t).length))); return s; }));
