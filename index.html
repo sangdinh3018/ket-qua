@@ -20,7 +20,8 @@ h3{font-size:15px;font-weight:600;overflow-wrap:anywhere}
 .mo{color:var(--soft)}
 .hop{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 section{display:grid;gap:14px}
-.tong{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tong{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.tong{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tong .hop{display:grid;gap:2px;align-content:start}
 .lon{font-size:28px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}
 .kenh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -76,6 +77,7 @@ a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var
 
   <div class="tong">
     <div class="hop"><span class="mo">Đã đăng</span><span class="lon" id="t-dang">–</span><span class="nho" id="t-dang-nho">trên Threads, Instagram, Facebook</span></div>
+    <div class="hop"><span class="mo">Story đã lên</span><span class="lon" id="t-story">–</span><span class="nho" id="t-story-nho">Instagram và Facebook</span></div>
     <div class="hop"><span class="mo">Người xem</span><span class="lon" id="t-xem">–</span><span class="nho">Cộng người xem của từng bài</span></div>
     <div class="hop"><span class="mo">Tương tác</span><span class="lon" id="t-tt">–</span><span class="nho">Thích, bình luận, chia sẻ, đăng lại</span></div>
     <div class="hop"><span class="mo">Bài kế tiếp</span><div id="ke"></div></div>
@@ -206,7 +208,9 @@ const veTong = () => {
   const hs = hen.filter(laStory).length;
   $('tom').textContent = `Tuần này có ${chinh.length} bài chính qua Buffer. Đã lên ${daDang} bài, Buffer đang hẹn ${daHen} bài, còn ${chuaNap} bài chưa nạp` + (lo ? `, ${lo} bài đã qua giờ mà chưa lên.` : '.') + ` Story đã lên ${stLen.length} (Instagram ${demKenh('instagram')} · Facebook ${demKenh('facebook')}), Buffer đang hẹn ${hs} story.`;
   $('t-dang').textContent = `${daDang} / ${chinh.length}`;
-  $('t-dang-nho').textContent = `bài chính · ${daHen} bài đang hẹn · ${stLen.length} story đã lên`;
+  $('t-dang-nho').textContent = `bài chính · ${daHen} bài đang hẹn`;
+  $('t-story').textContent = `${stLen.length} / ${stLen.length + hs}`;
+  $('t-story-nho').textContent = `story đã nạp · Instagram ${demKenh('instagram')} · Facebook ${demKenh('facebook')} · ${hs} đang hẹn`;
   const toi = goc.filter((r) => r.tt !== 'Đã đăng' && lucLich(r) > new Date()).sort((a, b) => lucLich(a) - lucLich(b))[0];
   if (toi) { const n = the('div', 'nho'); n.append(khoa(toi.tt)); $('ke').replaceChildren(the('b', '', `${toi.gio} ${tenNgay(toi.ngay)}`), the('div', '', `${toi.kenh} · ${toi.chude}`), n); } else $('ke').textContent = 'Không còn bài nào trong tuần';
   const k = $('loc').value, loc = ds.filter((r) => !k || r.kenh === k);
