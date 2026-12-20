@@ -279,7 +279,7 @@ veTong();
 
 fetch('data.json?t=' + Date.now()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
   const tre = Date.now() - new Date(d.capnhat) > 864e5;
-  $('luc').textContent = 'Số liệu cập nhật lúc ' + gio(d.capnhat) + '. Trang tự lấy số mới khoảng 4 tiếng một lần.' + (tre ? ' Lần cập nhật này đã hơn 1 ngày, có thể GitHub đang chậm.' : '');
+  $('luc').textContent = 'Số liệu cập nhật lúc ' + gio(d.capnhat) + '. Trang tự lấy số mới lúc 7:30, 13:30 và 20:30 (GitHub có thể trễ 20–50 phút).' + (tre ? ' Lần cập nhật này đã hơn 1 ngày, có thể GitHub đang chậm.' : '');
   // Chỉ giữ bài của 3 kênh đang dùng; bài của trang Facebook cũ không tính.
   bai = (d.bai || []).filter((b) => b.kenhId && KENH[b.kenh]);
   hen = (d.hen || []).filter((b) => KENH[b.kenh]);
