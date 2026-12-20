@@ -3,8 +3,9 @@ name: Cập nhật kết quả
 on:
   schedule:
     - cron: '30 0 * * *'   # 07:30 giờ Việt Nam: lấy số liệu từ Buffer
-    - cron: '0 1 * * *'    # 08:00 giờ Việt Nam: gửi báo cáo sáng qua Telegram
+    - cron: '30 6 * * *'   # 13:30 giờ Việt Nam: lấy số liệu từ Buffer
     - cron: '30 13 * * *'  # 20:30 giờ Việt Nam: lấy số liệu từ Buffer
+    - cron: '0 1 * * *'    # 08:00 giờ Việt Nam: gửi báo cáo sáng qua Telegram
     - cron: '0 14 * * *'   # 21:00 giờ Việt Nam: gửi báo cáo tối qua Telegram
   workflow_dispatch:
     inputs:
