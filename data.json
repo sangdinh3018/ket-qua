@@ -1,6 +1,68 @@
 {
- "capnhat": "2026-12-21T12:23:16.537Z",
+ "capnhat": "2026-12-21T14:22:34.400Z",
  "bai": [
+  {
+   "id": "6b27dce5544619e1600fd12d",
+   "kenh": "threads",
+   "kenhId": "6b24b05bb77058c040087f36",
+   "loai": "Video",
+   "luc": "2026-12-21T14:05:07.897Z",
+   "noidung": "Chị nào mê đầm lụa ôm mà sợ lộ bụng dưới thì nhìn cái nút xoắn ngang eo của Nút Duyên nha ạ 🤎",
+   "link": "https://www.threads.com/@mincharie.22/post/DhNppaCiaoD",
+   "anh": "anh/6b27dce5544619e1600fd12d.jpg",
+   "so": null,
+   "capso": null
+  },
+  {
+   "id": "6b27dd11544619e1600fdbf9",
+   "kenh": "instagram",
+   "kenhId": "6b24b092b77058c0400883f9",
+   "story": true,
+   "loai": "Ảnh",
+   "luc": "2026-12-21T13:35:13.894Z",
+   "noidung": "",
+   "link": "https://www.instagram.com/stories/mincharie.22/4057067096958104546",
+   "anh": "anh/6b27dd11544619e1600fdbf9.jpg",
+   "so": null,
+   "capso": null
+  },
+  {
+   "id": "6b27dd12425e7504c4ab359b",
+   "kenh": "facebook",
+   "kenhId": "6b24b033b77058c040087adf",
+   "story": true,
+   "loai": "Ảnh",
+   "luc": "2026-12-21T13:35:12.710Z",
+   "noidung": "",
+   "link": "https://facebook.com/stories/101028186021221/UzpfSVNDOjE1OTk4OTg0ODk4NzAyMjY=/?view_single=1",
+   "anh": "anh/6b27dd12425e7504c4ab359b.jpg",
+   "so": null,
+   "capso": null
+  },
+  {
+   "id": "6b27dce58853afb10b360678",
+   "kenh": "instagram",
+   "kenhId": "6b24b092b77058c0400883f9",
+   "loai": "Video",
+   "luc": "2026-12-21T13:32:45.770Z",
+   "noidung": "Bí mật nằm ở một nút xoắn ngang eo 🤎\nNút Duyên – BST Xuân Thảnh. Đầm lụa cổ yếm 750k, may theo số đo của chị.\nĐợt may Tết 1 nhận đến CN 27/12.\nComment \"SỐ ĐO\" – Min gửi bảng màu + giá ạ.\n#XuanThanh #NutDuyen #damlua #maytheosodo #MinCharie",
+   "link": "https://www.instagram.com/reel/DhNl29GRjJu/",
+   "anh": "anh/6b27dce58853afb10b360678.jpg",
+   "so": null,
+   "capso": null
+  },
+  {
+   "id": "6b27dce4c7a6e541bd3c22c4",
+   "kenh": "facebook",
+   "kenhId": "6b24b033b77058c040087adf",
+   "loai": "Video",
+   "luc": "2026-12-21T13:04:06.109Z",
+   "noidung": "Muốn mặc đầm lụa ôm đi tiệc cuối năm mà sợ lộ bụng?\nNút Duyên có một nút xoắn nằm ngang eo, che khéo vòng hai mà dáng vẫn ôm, cổ yếm tôn vai.\nMin may theo số đo ngực – eo – mông – chiều cao của chị, nên không có chuyện vừa eo mà chật mông.\n\n📌 Nút Duyên 750k · BST Xuân Thảnh\n📌 Đợt may Tết 1 nhận đến CN 27/12 · Cọc 200k giữ slot · Gửi hàng T2 & T5\n📌 Inbox \"SỐ ĐO\" để nhận bảng màu",
+   "link": "https://www.facebook.com/reel/1165686223022184/",
+   "anh": "anh/6b27dce4c7a6e541bd3c22c4.jpg",
+   "so": null,
+   "capso": null
+  },
   {
    "id": "6b27dd0fc7a6e541bd3c3417",
    "kenh": "instagram",
@@ -22,10 +84,15 @@
    "loai": "Video",
    "luc": "2026-12-21T10:30:41.394Z",
    "noidung": "",
-   "link": "https://www.facebook.com/109153058390275",
+   "link": "https://facebook.com/stories/101028186021221/UzpfSVNDOjE1MDM4MDc1MzUxOTQzNjk=/?view_single=1",
    "anh": "anh/6b27dd11544619e1600fdbf4.jpg",
-   "so": null,
-   "capso": null
+   "so": {
+    "reach": 0,
+    "comments": 0,
+    "reactions": 0,
+    "shares": 0
+   },
+   "capso": "2026-12-21T12:54:22.143Z"
   },
   {
    "id": "6b27dd0e544619e1600fda20",
@@ -56,8 +123,13 @@
    "noidung": "",
    "link": "https://facebook.com/stories/101028186021221/UzpfSVNDOjExMjE3OTM3Mjc1NzkzMTA=/?view_single=1",
    "anh": "anh/6b27dd0ecdca2b4c2a8a88b1.jpg",
-   "so": null,
-   "capso": null
+   "so": {
+    "reach": 0,
+    "comments": 0,
+    "reactions": 0,
+    "shares": 0
+   },
+   "capso": "2026-12-21T12:54:22.137Z"
   },
   {
    "id": "6b27dd0c425e7504c4ab33a9",
@@ -94,7 +166,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-21T08:13:18.151Z"
+   "capso": "2026-12-21T12:54:22.138Z"
   },
   {
    "id": "6b27dd0bc7a6e541bd3c2b2b",
@@ -131,7 +203,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-21T08:13:18.153Z"
+   "capso": "2026-12-21T12:54:22.139Z"
   },
   {
    "id": "6b27dd07c7a6e541bd3c2970",
@@ -168,7 +240,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-21T08:13:18.157Z"
+   "capso": "2026-12-21T12:54:22.123Z"
   },
   {
    "id": "6b27dd06ba690c34a14c5635",
@@ -205,7 +277,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-21T08:13:18.139Z"
+   "capso": "2026-12-21T12:54:22.124Z"
   },
   {
    "id": "6b27dbc8425e7504c4aac15d",
@@ -242,7 +314,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-21T08:13:18.146Z"
+   "capso": "2026-12-21T12:54:22.156Z"
   },
   {
    "id": "6b24c21d9ad967ec1ef2d5b7",
@@ -255,13 +327,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4056370789822133502",
    "anh": "anh/6b24c21d9ad967ec1ef2d5b7.jpg",
    "so": {
-    "views": 108,
-    "reach": 74,
+    "views": 120,
+    "reach": 82,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-21T10:50:28.477Z"
+   "capso": "2026-12-21T14:22:30.817Z"
   },
   {
    "id": "6b24c23ac0c7ba1de17afdc9",
@@ -279,7 +351,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-21T08:13:18.165Z"
+   "capso": "2026-12-21T14:21:30.521Z"
   },
   {
    "id": "6b24b78c51188606e613148c",
@@ -317,7 +389,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-21T08:13:18.166Z"
+   "capso": "2026-12-21T13:05:38.281Z"
   },
   {
    "id": "6b24c21dfe56bf747ced58b8",
@@ -330,13 +402,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4056332413391880721",
    "anh": "anh/6b24c21dfe56bf747ced58b8.jpg",
    "so": {
-    "views": 114,
-    "reach": 75,
+    "views": 122,
+    "reach": 80,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-21T10:50:28.475Z"
+   "capso": "2026-12-21T13:05:34.752Z"
   },
   {
    "id": "6b24b76e4487d8c969209ab3",
@@ -3871,33 +3943,6 @@
  ],
  "hen": [
   {
-   "id": "6b27dce4c7a6e541bd3c22c4",
-   "kenh": "facebook",
-   "luc": "2026-12-21T13:00:00.000Z"
-  },
-  {
-   "id": "6b27dce58853afb10b360678",
-   "kenh": "instagram",
-   "luc": "2026-12-21T13:30:00.000Z"
-  },
-  {
-   "id": "6b27dd12425e7504c4ab359b",
-   "kenh": "facebook",
-   "luc": "2026-12-21T13:35:00.000Z",
-   "story": true
-  },
-  {
-   "id": "6b27dd11544619e1600fdbf9",
-   "kenh": "instagram",
-   "luc": "2026-12-21T13:35:00.000Z",
-   "story": true
-  },
-  {
-   "id": "6b27dce5544619e1600fd12d",
-   "kenh": "threads",
-   "luc": "2026-12-21T14:00:00.000Z"
-  },
-  {
    "id": "6b2919abef20f70279ae8e72",
    "kenh": "facebook",
    "luc": "2026-12-21T14:30:00.000Z",
@@ -3919,6 +3964,83 @@
    "id": "6b2919ad47258d916e267e15",
    "kenh": "instagram",
    "luc": "2026-12-21T15:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b291adc5697d6cc92176b6f",
+   "kenh": "facebook",
+   "luc": "2026-12-22T00:00:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b291adbef20f70279aef878",
+   "kenh": "instagram",
+   "luc": "2026-12-22T00:00:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b291abc757db72e6dfa3b71",
+   "kenh": "threads",
+   "luc": "2026-12-22T01:30:00.000Z"
+  },
+  {
+   "id": "6b291adda7e62a45ca759937",
+   "kenh": "facebook",
+   "luc": "2026-12-22T01:45:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b291adcef20f70279aef8a9",
+   "kenh": "instagram",
+   "luc": "2026-12-22T01:45:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b291adf30765c7d27f74e8d",
+   "kenh": "facebook",
+   "luc": "2026-12-22T04:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b291adea7e62a45ca75993b",
+   "kenh": "instagram",
+   "luc": "2026-12-22T04:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b291ae030765c7d27f7509f",
+   "kenh": "facebook",
+   "luc": "2026-12-22T05:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b291adfef20f70279aef94c",
+   "kenh": "instagram",
+   "luc": "2026-12-22T05:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b291ae1a7e62a45ca759b84",
+   "kenh": "facebook",
+   "luc": "2026-12-22T08:00:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b291ae147258d916e26ec39",
+   "kenh": "instagram",
+   "luc": "2026-12-22T08:00:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b291ae330765c7d27f751da",
+   "kenh": "facebook",
+   "luc": "2026-12-22T10:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b291ae2757db72e6dfa4a89",
+   "kenh": "instagram",
+   "luc": "2026-12-22T10:30:00.000Z",
    "story": true
   }
  ]
