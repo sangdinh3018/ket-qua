@@ -1,6 +1,32 @@
 {
- "capnhat": "2026-12-22T01:41:33.730Z",
+ "capnhat": "2026-12-22T01:52:50.978Z",
  "bai": [
+  {
+   "id": "6b291adda7e62a45ca759937",
+   "kenh": "facebook",
+   "kenhId": "6b24b033b77058c040087adf",
+   "story": true,
+   "loai": "Ảnh",
+   "luc": "2026-12-22T01:45:17.674Z",
+   "noidung": "",
+   "link": "https://facebook.com/stories/101028186021221/UzpfSVNDOjMwMDQzODA2MDg1MzA0ODc5/?view_single=1",
+   "anh": "anh/6b291adda7e62a45ca759937.jpg",
+   "so": null,
+   "capso": null
+  },
+  {
+   "id": "6b291adcef20f70279aef8a9",
+   "kenh": "instagram",
+   "kenhId": "6b24b092b77058c0400883f9",
+   "story": true,
+   "loai": "Ảnh",
+   "luc": "2026-12-22T01:45:15.326Z",
+   "noidung": "",
+   "link": "https://www.instagram.com/stories/mincharie.22/4057434512359164840",
+   "anh": "anh/6b291adcef20f70279aef8a9.jpg",
+   "so": null,
+   "capso": null
+  },
   {
    "id": "6b291abc757db72e6dfa3b71",
    "kenh": "threads",
@@ -371,13 +397,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4056717859517569103",
    "anh": "anh/6b27dd07c7a6e541bd3c2970.jpg",
    "so": {
-    "views": 81,
-    "reach": 66,
+    "views": 83,
+    "reach": 68,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-21T21:24:14.525Z"
+   "capso": "2026-12-22T01:52:00.870Z"
   },
   {
    "id": "6b27dd09425e7504c4ab30a2",
@@ -395,7 +421,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-21T22:55:27.450Z"
+   "capso": "2026-12-22T01:51:24.258Z"
   },
   {
    "id": "6b27dd06ba690c34a14c5635",
@@ -4098,18 +4124,6 @@
  ],
  "hen": [
   {
-   "id": "6b291adda7e62a45ca759937",
-   "kenh": "facebook",
-   "luc": "2026-12-22T01:45:00.000Z",
-   "story": true
-  },
-  {
-   "id": "6b291adcef20f70279aef8a9",
-   "kenh": "instagram",
-   "luc": "2026-12-22T01:45:00.000Z",
-   "story": true
-  },
-  {
    "id": "6b291adf30765c7d27f74e8d",
    "kenh": "facebook",
    "luc": "2026-12-22T04:30:00.000Z",
@@ -4224,6 +4238,21 @@
    "id": "6b29ca7363db521ce10f25f4",
    "kenh": "threads",
    "luc": "2026-12-24T01:30:00.000Z"
+  },
+  {
+   "id": "6b29d5b763db521ce11382fa",
+   "kenh": "threads",
+   "luc": "2026-12-25T01:30:00.000Z"
+  },
+  {
+   "id": "6b29d5b88ce2727aa1110c38",
+   "kenh": "threads",
+   "luc": "2026-12-25T14:00:00.000Z"
+  },
+  {
+   "id": "6b29d67d8ce2727aa1114f9f",
+   "kenh": "threads",
+   "luc": "2026-12-26T14:30:00.000Z"
   }
  ]
 }
