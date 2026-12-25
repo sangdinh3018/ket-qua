@@ -1,6 +1,87 @@
 {
- "capnhat": "2026-12-24T14:19:12.973Z",
+ "capnhat": "2026-12-25T01:41:22.994Z",
  "bai": [
+  {
+   "id": "6b29d5b763db521ce11382fa",
+   "kenh": "threads",
+   "kenhId": "6b24b05bb77058c040087f36",
+   "loai": "Nhiều ảnh",
+   "luc": "2026-12-25T01:31:13.055Z",
+   "noidung": "Chị em chọn giúp Min 1 màu mặc Tết? 🌸 Comment màu chị thích, Min gợi ý mẫu Xuân Thảnh hợp màu đó ạ",
+   "link": "https://www.threads.com/@mincharie.22/post/DhWmjVaFLSc",
+   "anh": "anh/6b29d5b763db521ce11382fa.jpg",
+   "so": null,
+   "capso": null
+  },
+  {
+   "id": "6b2d3c15d256f8ae32238607",
+   "kenh": "instagram",
+   "kenhId": "6b24b092b77058c0400883f9",
+   "story": true,
+   "loai": "Ảnh",
+   "luc": "2026-12-25T00:02:03.906Z",
+   "noidung": "",
+   "link": "https://www.instagram.com/stories/mincharie.22/4059556515778601255",
+   "anh": "anh/6b2d3c15d256f8ae32238607.jpg",
+   "so": {
+    "views": 7,
+    "reach": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "reactions": 0
+   },
+   "capso": "2026-12-25T01:09:21.110Z"
+  },
+  {
+   "id": "6b2d3c15799bc4be8f202916",
+   "kenh": "facebook",
+   "kenhId": "6b24b033b77058c040087adf",
+   "story": true,
+   "loai": "Ảnh",
+   "luc": "2026-12-25T00:00:48.403Z",
+   "noidung": "",
+   "link": "https://facebook.com/stories/101028186021221/UzpfSVNDOjE4NDkyNTUwNjYyOTU0NzY=/?view_single=1",
+   "anh": "anh/6b2d3c15799bc4be8f202916.jpg",
+   "so": null,
+   "capso": null
+  },
+  {
+   "id": "6b2bea860040109f6abe28c7",
+   "kenh": "instagram",
+   "kenhId": "6b24b092b77058c0400883f9",
+   "story": true,
+   "loai": "Ảnh",
+   "luc": "2026-12-24T15:32:36.689Z",
+   "noidung": "",
+   "link": "https://www.instagram.com/stories/mincharie.22/4059300020750826440",
+   "anh": "anh/6b2bea860040109f6abe28c7.jpg",
+   "so": {
+    "views": 26,
+    "reach": 20,
+    "comments": 0,
+    "engagementRate": 0,
+    "reactions": 0
+   },
+   "capso": "2026-12-25T01:09:21.125Z"
+  },
+  {
+   "id": "6b2bea87256d7198d0a8e561",
+   "kenh": "facebook",
+   "kenhId": "6b24b033b77058c040087adf",
+   "story": true,
+   "loai": "Ảnh",
+   "luc": "2026-12-24T15:31:06.799Z",
+   "noidung": "",
+   "link": "https://facebook.com/stories/101028186021221/UzpfSVNDOjE4ODE1NjYyMjk3NTk2NTk=/?view_single=1",
+   "anh": "anh/6b2bea87256d7198d0a8e561.jpg",
+   "so": {
+    "reach": 0,
+    "comments": 0,
+    "reactions": 0,
+    "shares": 0
+   },
+   "capso": "2026-12-25T00:17:05.554Z"
+  },
   {
    "id": "6b2bea852cf6e485e4e1d1bf",
    "kenh": "instagram",
@@ -11,8 +92,14 @@
    "noidung": "",
    "link": "https://www.instagram.com/stories/mincharie.22/4059241374960370752",
    "anh": "anh/6b2bea852cf6e485e4e1d1bf.jpg",
-   "so": null,
-   "capso": null
+   "so": {
+    "views": 38,
+    "reach": 26,
+    "comments": 0,
+    "engagementRate": 0,
+    "reactions": 0
+   },
+   "capso": "2026-12-25T01:09:21.118Z"
   },
   {
    "id": "6b2bea852cf6e485e4e1d1c1",
@@ -24,8 +111,13 @@
    "noidung": "",
    "link": "https://facebook.com/stories/101028186021221/UzpfSVNDOjExODYzNzkxMTcwOTYyOTI=/?view_single=1",
    "anh": "anh/6b2bea852cf6e485e4e1d1c1.jpg",
-   "so": null,
-   "capso": null
+   "so": {
+    "reach": 0,
+    "comments": 0,
+    "reactions": 3,
+    "shares": 0
+   },
+   "capso": "2026-12-25T00:17:05.551Z"
   },
   {
    "id": "6b2bcac6ddcefce61a04b40f",
@@ -36,8 +128,18 @@
    "noidung": "Đêm Noel mặc đỏ rượu nhé? 🎄\nMerry Christmas từ Min 🤍\nRượu Xuân: đầm đỏ rượu cổ đổ, tay bồng. 780k, may theo số đo.\nComment màu chị sẽ mặc tối nay nha.\n#XuanThanh #RuouXuan #MinCharie",
    "link": "https://www.instagram.com/reel/DhVUQ_biLek/",
    "anh": "anh/6b2bcac6ddcefce61a04b40f.jpg",
-   "so": null,
-   "capso": null
+   "so": {
+    "reactions": 0,
+    "comments": 0,
+    "engagementRate": 0,
+    "views": 42,
+    "shares": 0,
+    "saves": 0,
+    "totalTimeWatched": 2.01,
+    "averageTimeWatched": 4.82,
+    "reach": 26
+   },
+   "capso": "2026-12-24T21:05:01.489Z"
   },
   {
    "id": "6b2bcac5ddcefce61a04b3d7",
@@ -48,8 +150,16 @@
    "noidung": "Đêm Noel, chị chọn ĐỎ hay XANH? 🎄\nĐỎ = Rượu Xuân (đầm đỏ rượu cổ đổ, tay bồng) · XANH = Lộc Biếc (đầm xanh rêu vai nghiêng). Cả 2 cùng 780k, may theo số đo.\nChị comment màu mình thích nhé. Min chúc các chị Giáng sinh an lành 🤍\n\n📌 Đợt may Tết 1 nhận đến CN 27/12 · Cọc 200k giữ slot · Gửi hàng T2 & T5\n📌 Inbox \"SỐ ĐO\" để nhận bảng màu",
    "link": "https://www.facebook.com/1152840144173348/posts/1159415776849118",
    "anh": "anh/6b2bcac5ddcefce61a04b3d7.jpg",
-   "so": null,
-   "capso": null
+   "so": {
+    "reactions": 1,
+    "comments": 0,
+    "engagementRate": 5,
+    "impressions": 40,
+    "reach": 24,
+    "shares": 0,
+    "clicks": 1
+   },
+   "capso": "2026-12-24T21:03:04.865Z"
   },
   {
    "id": "6b2bcad82dae516e30353ccd",
@@ -61,8 +171,14 @@
    "noidung": "",
    "link": "https://www.instagram.com/stories/mincharie.22/4059209295866876505",
    "anh": "anh/6b2bcad82dae516e30353ccd.jpg",
-   "so": null,
-   "capso": null
+   "so": {
+    "views": 35,
+    "reach": 27,
+    "comments": 0,
+    "engagementRate": 0,
+    "reactions": 0
+   },
+   "capso": "2026-12-25T01:09:21.182Z"
   },
   {
    "id": "6b2bcad92ab7af1bfccc3b77",
@@ -77,10 +193,10 @@
    "so": {
     "reach": 0,
     "comments": 0,
-    "reactions": 0,
+    "reactions": 3,
     "shares": 0
    },
-   "capso": "2026-12-24T13:57:19.715Z"
+   "capso": "2026-12-25T00:17:05.552Z"
   },
   {
    "id": "6b2bcad7cdc497646c7fe558",
@@ -92,8 +208,14 @@
    "noidung": "",
    "link": "https://www.instagram.com/stories/mincharie.22/4059148877747823493",
    "anh": "anh/6b2bcad7cdc497646c7fe558.jpg",
-   "so": null,
-   "capso": null
+   "so": {
+    "views": 35,
+    "reach": 30,
+    "comments": 0,
+    "engagementRate": 0,
+    "reactions": 0
+   },
+   "capso": "2026-12-25T01:09:21.116Z"
   },
   {
    "id": "6b2bcad82dae516e30353ca9",
@@ -108,10 +230,10 @@
    "so": {
     "reach": 0,
     "comments": 0,
-    "reactions": 0,
+    "reactions": 3,
     "shares": 0
    },
-   "capso": "2026-12-24T13:57:19.773Z"
+   "capso": "2026-12-25T00:17:05.558Z"
   },
   {
    "id": "6b2bcad3ddcefce61a04b5df",
@@ -124,13 +246,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4059074114492516602",
    "anh": "anh/6b2bcad3ddcefce61a04b5df.jpg",
    "so": {
-    "views": 5,
-    "reach": 0,
+    "views": 40,
+    "reach": 33,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-24T09:24:16.534Z"
+   "capso": "2026-12-25T01:09:21.124Z"
   },
   {
    "id": "6b2bcad5cdc497646c7fe536",
@@ -145,10 +267,10 @@
    "so": {
     "reach": 0,
     "comments": 0,
-    "reactions": 0,
+    "reactions": 5,
     "shares": 0
    },
-   "capso": "2026-12-24T13:57:19.714Z"
+   "capso": "2026-12-25T00:17:05.549Z"
   },
   {
    "id": "6b2bcad22dae516e303539ad",
@@ -161,13 +283,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4058997385019028439",
    "anh": "anh/6b2bcad22dae516e303539ad.jpg",
    "so": {
-    "views": 13,
-    "reach": 12,
+    "views": 47,
+    "reach": 38,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-24T09:24:16.529Z"
+   "capso": "2026-12-25T01:09:21.119Z"
   },
   {
    "id": "6b2bcad22ab7af1bfccc3a12",
@@ -185,7 +307,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-24T13:57:19.710Z"
+   "capso": "2026-12-25T00:17:05.547Z"
   },
   {
    "id": "6b2bcace2ab7af1bfccc3959",
@@ -198,13 +320,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4058967189188887814",
    "anh": "anh/6b2bcace2ab7af1bfccc3959.jpg",
    "so": {
-    "views": 15,
-    "reach": 12,
+    "views": 48,
+    "reach": 39,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-24T09:24:16.532Z"
+   "capso": "2026-12-25T01:09:21.176Z"
   },
   {
    "id": "6b2bcad0cdc497646c7fe27e",
@@ -222,7 +344,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-24T13:57:19.775Z"
+   "capso": "2026-12-25T00:17:05.553Z"
   },
   {
    "id": "6b2bcacccdc497646c7fe0a3",
@@ -235,13 +357,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4058884073897070050",
    "anh": "anh/6b2bcacccdc497646c7fe0a3.jpg",
    "so": {
-    "views": 20,
-    "reach": 18,
+    "views": 53,
+    "reach": 42,
     "comments": 0,
-    "engagementRate": 5.56,
-    "reactions": 1
+    "engagementRate": 0,
+    "reactions": 0
    },
-   "capso": "2026-12-24T09:24:16.531Z"
+   "capso": "2026-12-25T01:35:13.956Z"
   },
   {
    "id": "6b2bcace2bffa8fa055f975c",
@@ -259,7 +381,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-24T13:57:19.731Z"
+   "capso": "2026-12-25T01:35:12.390Z"
   },
   {
    "id": "6b29ca7363db521ce10f25f4",
@@ -270,8 +392,16 @@
    "noidung": "Đêm Noel chọn giúp Min: Rượu Xuân đỏ rượu hay Lộc Biếc xanh rêu? 🎄 Comment ĐỎ hoặc XANH nha",
    "link": "https://www.threads.com/@mincharie.22/post/DhUB2DZkQS7",
    "anh": "anh/6b29ca7363db521ce10f25f4.jpg",
-   "so": null,
-   "capso": null
+   "so": {
+    "reactions": 0,
+    "comments": 1,
+    "engagementRate": 0.47,
+    "views": 211,
+    "quotes": 0,
+    "reposts": 0,
+    "shares": 0
+   },
+   "capso": "2026-12-24T21:08:01.652Z"
   },
   {
    "id": "6b2bcac8cdc497646c7fdd62",
@@ -284,13 +414,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4058831859626171366",
    "anh": "anh/6b2bcac8cdc497646c7fdd62.jpg",
    "so": {
-    "views": 23,
-    "reach": 20,
+    "views": 50,
+    "reach": 42,
     "comments": 0,
-    "engagementRate": 5,
-    "reactions": 1
+    "engagementRate": 0,
+    "reactions": 0
    },
-   "capso": "2026-12-24T09:24:16.540Z"
+   "capso": "2026-12-24T23:52:43.046Z"
   },
   {
    "id": "6b2bcacbcdc497646c7fe094",
@@ -308,7 +438,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-24T13:57:19.778Z"
+   "capso": "2026-12-24T23:50:56.347Z"
   },
   {
    "id": "6b2a9925351ed149871699c7",
@@ -321,13 +451,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4058575017117912544",
    "anh": "anh/6b2a9925351ed149871699c7.jpg",
    "so": {
-    "views": 29,
-    "reach": 28,
+    "views": 42,
+    "reach": 37,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-24T09:24:16.543Z"
+   "capso": "2026-12-24T15:21:39.171Z"
   },
   {
    "id": "6b2bcac4ddcefce61a04b08d",
@@ -345,7 +475,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-24T13:57:19.723Z"
+   "capso": "2026-12-24T15:20:43.537Z"
   },
   {
    "id": "6b2a880aea27113b742f83ae",
@@ -358,13 +488,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4058544849276313378",
    "anh": "anh/6b2a880aea27113b742f83ae.jpg",
    "so": {
-    "views": 34,
-    "reach": 30,
+    "views": 46,
+    "reach": 39,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-24T09:24:16.539Z"
+   "capso": "2026-12-24T14:29:33.394Z"
   },
   {
    "id": "6b2a992573c50221fe6e334a",
@@ -382,7 +512,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-24T13:57:19.721Z"
+   "capso": "2026-12-24T14:20:45.479Z"
   },
   {
    "id": "6b29c8bf57f52dcb11e8c0c4",
@@ -394,15 +524,15 @@
    "link": "https://www.threads.com/@mincharie.22/post/DhSzVVaEhMl",
    "anh": "anh/6b29c8bf57f52dcb11e8c0c4.jpg",
    "so": {
-    "reactions": 0,
+    "reactions": 1,
     "comments": 1,
-    "engagementRate": 0.74,
-    "views": 135,
+    "engagementRate": 0.27,
+    "views": 740,
     "quotes": 0,
     "reposts": 0,
-    "shares": 0
+    "shares": 1
    },
-   "capso": "2026-12-23T22:07:03.338Z"
+   "capso": "2026-12-24T21:08:01.653Z"
   },
   {
    "id": "6b2a8809ea27113b742f8337",
@@ -453,13 +583,13 @@
    "so": {
     "reactions": 2,
     "comments": 0,
-    "engagementRate": 5.88,
-    "impressions": 119,
-    "reach": 95,
+    "engagementRate": 3.68,
+    "impressions": 272,
+    "reach": 228,
     "shares": 2,
-    "clicks": 3
+    "clicks": 6
    },
-   "capso": "2026-12-23T22:02:53.951Z"
+   "capso": "2026-12-24T21:03:04.865Z"
   },
   {
    "id": "6b2a8808a250282f1de690a2",
@@ -825,15 +955,15 @@
    "so": {
     "reactions": 1,
     "comments": 0,
-    "engagementRate": 1.32,
-    "views": 105,
+    "engagementRate": 1.23,
+    "views": 110,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 4.47,
-    "averageTimeWatched": 3.44,
-    "reach": 76
+    "totalTimeWatched": 4.84,
+    "averageTimeWatched": 3.54,
+    "reach": 81
    },
-   "capso": "2026-12-24T03:04:33.849Z"
+   "capso": "2026-12-24T21:05:01.489Z"
   },
   {
    "id": "6b29c7dcb3fbd43a639fb36f",
@@ -1069,13 +1199,13 @@
    "so": {
     "reactions": 0,
     "comments": 5,
-    "engagementRate": 0.88,
-    "views": 568,
+    "engagementRate": 0.79,
+    "views": 636,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-23T22:07:03.338Z"
+   "capso": "2026-12-24T21:08:01.653Z"
   },
   {
    "id": "6b291adbef20f70279aef878",
@@ -1200,13 +1330,13 @@
    "so": {
     "reactions": 0,
     "comments": 1,
-    "engagementRate": 0.3,
-    "views": 337,
+    "engagementRate": 0.28,
+    "views": 362,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-23T22:07:03.338Z"
+   "capso": "2026-12-24T21:08:01.653Z"
   },
   {
    "id": "6b27dd11544619e1600fdbf9",
@@ -1257,15 +1387,15 @@
    "so": {
     "reactions": 2,
     "comments": 0,
-    "engagementRate": 2.59,
-    "views": 156,
+    "engagementRate": 2.48,
+    "views": 161,
     "shares": 1,
     "saves": 0,
-    "totalTimeWatched": 7.13,
-    "averageTimeWatched": 3.42,
-    "reach": 116
+    "totalTimeWatched": 7.68,
+    "averageTimeWatched": 3.57,
+    "reach": 121
    },
-   "capso": "2026-12-24T03:04:33.854Z"
+   "capso": "2026-12-24T21:05:01.490Z"
   },
   {
    "id": "6b27dce4c7a6e541bd3c22c4",
@@ -1279,13 +1409,13 @@
    "so": {
     "reactions": 2,
     "comments": 0,
-    "engagementRate": 1.92,
-    "impressions": 156,
-    "reach": 135,
+    "engagementRate": 1.8,
+    "impressions": 167,
+    "reach": 140,
     "shares": 0,
     "clicks": 1
    },
-   "capso": "2026-12-23T22:02:53.951Z"
+   "capso": "2026-12-24T21:03:04.865Z"
   },
   {
    "id": "6b27dd0fc7a6e541bd3c3417",
@@ -1595,13 +1725,13 @@
    "so": {
     "reactions": 0,
     "comments": 11,
-    "engagementRate": 0.55,
-    "views": 2007,
+    "engagementRate": 0.54,
+    "views": 2033,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-23T22:07:03.338Z"
+   "capso": "2026-12-24T21:08:01.653Z"
   },
   {
    "id": "6b24c23afe56bf747ced5f0e",
@@ -1652,13 +1782,13 @@
    "so": {
     "reactions": 6,
     "comments": 0,
-    "engagementRate": 15.14,
-    "impressions": 218,
-    "reach": 82,
+    "engagementRate": 13.92,
+    "impressions": 237,
+    "reach": 85,
     "shares": 0,
     "clicks": 27
    },
-   "capso": "2026-12-23T22:02:53.952Z"
+   "capso": "2026-12-24T21:03:04.865Z"
   },
   {
    "id": "6b24c21c1944729d88aee415",
@@ -1858,14 +1988,14 @@
    "so": {
     "reactions": 12,
     "comments": 0,
-    "engagementRate": 4.11,
-    "views": 806,
+    "engagementRate": 4,
+    "views": 817,
     "shares": 0,
     "saves": 0,
     "follows": 0,
-    "reach": 292
+    "reach": 300
    },
-   "capso": "2026-12-24T03:04:33.868Z"
+   "capso": "2026-12-24T21:05:01.490Z"
   },
   {
    "id": "6b24c21ac0c7ba1de17afa66",
@@ -2143,12 +2273,12 @@
     "reactions": 10,
     "comments": 27,
     "engagementRate": 1.11,
-    "views": 3322,
+    "views": 3344,
     "quotes": 0,
     "reposts": 0,
     "shares": 1
    },
-   "capso": "2026-12-23T22:07:03.339Z"
+   "capso": "2026-12-24T21:08:01.653Z"
   },
   {
    "id": "6b24b04c7327047892eaf572",
@@ -2162,13 +2292,13 @@
    "so": {
     "reactions": 2,
     "comments": 0,
-    "engagementRate": 5.58,
-    "impressions": 233,
-    "reach": 81,
+    "engagementRate": 5.62,
+    "impressions": 249,
+    "reach": 83,
     "shares": 1,
-    "clicks": 10
+    "clicks": 11
    },
-   "capso": "2026-12-23T22:02:53.952Z"
+   "capso": "2026-12-24T21:03:04.865Z"
   },
   {
    "id": "6b24b0694bfc3978890e57d9",
@@ -2182,13 +2312,13 @@
    "so": {
     "reactions": 14,
     "comments": 13,
-    "engagementRate": 1.31,
-    "views": 2142,
+    "engagementRate": 1.29,
+    "views": 2168,
     "quotes": 1,
     "reposts": 0,
     "shares": 2
    },
-   "capso": "2026-12-23T22:07:03.339Z"
+   "capso": "2026-12-24T21:08:01.653Z"
   },
   {
    "id": "6b24b096956ece05c4058cbd",
@@ -2202,14 +2332,14 @@
    "so": {
     "reactions": 4,
     "comments": 2,
-    "engagementRate": 3.03,
-    "views": 438,
+    "engagementRate": 2.99,
+    "views": 442,
     "shares": 0,
     "saves": 0,
     "follows": 0,
-    "reach": 198
+    "reach": 201
    },
-   "capso": "2026-12-24T03:04:33.818Z"
+   "capso": "2026-12-24T21:05:01.490Z"
   },
   {
    "id": "6b24b04c7327047892eaf574",
@@ -2223,13 +2353,13 @@
    "so": {
     "reactions": 3,
     "comments": 0,
-    "engagementRate": 5,
-    "impressions": 280,
-    "reach": 119,
+    "engagementRate": 5.15,
+    "impressions": 291,
+    "reach": 122,
     "shares": 1,
-    "clicks": 10
+    "clicks": 11
    },
-   "capso": "2026-12-23T22:02:53.952Z"
+   "capso": "2026-12-24T21:03:04.865Z"
   },
   {
    "id": "6b24b096956ece05c4058cb6",
@@ -2243,14 +2373,14 @@
    "so": {
     "reactions": 2,
     "comments": 0,
-    "engagementRate": 0.8,
-    "views": 533,
+    "engagementRate": 0.79,
+    "views": 541,
     "shares": 0,
     "saves": 0,
     "follows": 0,
-    "reach": 250
+    "reach": 253
    },
-   "capso": "2026-12-24T03:04:33.837Z"
+   "capso": "2026-12-24T21:05:01.490Z"
   },
   {
    "id": "6b24b04c7327047892eaf57b",
@@ -2264,13 +2394,13 @@
    "so": {
     "reactions": 5,
     "comments": 0,
-    "engagementRate": 5.39,
-    "impressions": 167,
+    "engagementRate": 5.29,
+    "impressions": 170,
     "reach": 107,
     "shares": 0,
     "clicks": 4
    },
-   "capso": "2026-12-23T22:02:53.952Z"
+   "capso": "2026-12-24T21:03:04.865Z"
   },
   {
    "id": "6b24b0694bfc3978890e57d7",
@@ -2284,13 +2414,13 @@
    "so": {
     "reactions": 5,
     "comments": 10,
-    "engagementRate": 0.8,
-    "views": 1879,
+    "engagementRate": 0.79,
+    "views": 1892,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-23T22:07:03.339Z"
+   "capso": "2026-12-24T21:08:01.653Z"
   },
   {
    "id": "6b24b096956ece05c4058cb9",
@@ -2304,15 +2434,15 @@
    "so": {
     "reactions": 2,
     "comments": 0,
-    "engagementRate": 1.08,
-    "views": 264,
+    "engagementRate": 1.06,
+    "views": 268,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 11.43,
-    "averageTimeWatched": 3.22,
-    "reach": 186
+    "totalTimeWatched": 12.05,
+    "averageTimeWatched": 3.36,
+    "reach": 188
    },
-   "capso": "2026-12-24T03:04:33.814Z"
+   "capso": "2026-12-24T21:05:01.490Z"
   },
   {
    "id": "6b24b096956ece05c4058cbb",
@@ -2326,14 +2456,14 @@
    "so": {
     "reactions": 1,
     "comments": 0,
-    "engagementRate": 3.67,
-    "views": 296,
+    "engagementRate": 3.6,
+    "views": 299,
     "shares": 3,
     "saves": 0,
     "follows": 0,
-    "reach": 109
+    "reach": 111
    },
-   "capso": "2026-12-24T03:04:33.843Z"
+   "capso": "2026-12-24T21:05:01.490Z"
   },
   {
    "id": "6b24b04c7327047892eaf571",
@@ -2347,13 +2477,13 @@
    "so": {
     "reactions": 3,
     "comments": 0,
-    "engagementRate": 2.86,
-    "impressions": 315,
-    "reach": 84,
+    "engagementRate": 2.74,
+    "impressions": 329,
+    "reach": 88,
     "shares": 0,
     "clicks": 6
    },
-   "capso": "2026-12-23T22:02:53.952Z"
+   "capso": "2026-12-24T21:03:04.865Z"
   },
   {
    "id": "6b24b0694bfc3978890e57c1",
@@ -2365,15 +2495,15 @@
    "link": "https://www.threads.com/@mincharie.22/post/DgqZkeuk3xG",
    "anh": "anh/6b24b0694bfc3978890e57c1.jpg",
    "so": {
-    "reactions": 10,
+    "reactions": 11,
     "comments": 9,
-    "engagementRate": 1.34,
-    "views": 1492,
+    "engagementRate": 1.37,
+    "views": 1535,
     "quotes": 0,
     "reposts": 1,
     "shares": 0
    },
-   "capso": "2026-12-23T22:07:03.339Z"
+   "capso": "2026-12-24T21:08:01.653Z"
   },
   {
    "id": "6b24b096956ece05c4058cd2",
@@ -2387,14 +2517,14 @@
    "so": {
     "reactions": 3,
     "comments": 0,
-    "engagementRate": 2.97,
-    "views": 443,
+    "engagementRate": 2.94,
+    "views": 448,
     "shares": 1,
     "saves": 2,
     "follows": 0,
-    "reach": 202
+    "reach": 204
    },
-   "capso": "2026-12-24T03:04:33.850Z"
+   "capso": "2026-12-24T21:05:01.490Z"
   },
   {
    "id": "6b24b0694bfc3978890e57c2",
@@ -2408,13 +2538,13 @@
    "so": {
     "reactions": 8,
     "comments": 10,
-    "engagementRate": 1.31,
-    "views": 1448,
+    "engagementRate": 1.3,
+    "views": 1464,
     "quotes": 0,
     "reposts": 1,
     "shares": 1
    },
-   "capso": "2026-12-23T22:07:03.339Z"
+   "capso": "2026-12-24T21:08:01.653Z"
   },
   {
    "id": "6b24b04c7327047892eaf56e",
@@ -2428,13 +2558,13 @@
    "so": {
     "reactions": 6,
     "comments": 0,
-    "engagementRate": 3.91,
-    "impressions": 230,
-    "reach": 105,
+    "engagementRate": 3.81,
+    "impressions": 236,
+    "reach": 107,
     "shares": 0,
     "clicks": 3
    },
-   "capso": "2026-12-23T22:02:53.952Z"
+   "capso": "2026-12-24T21:03:04.865Z"
   },
   {
    "id": "6b24b0694bfc3978890e57d2",
@@ -2449,12 +2579,12 @@
     "reactions": 11,
     "comments": 8,
     "engagementRate": 0.59,
-    "views": 3228,
+    "views": 3240,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-23T22:07:03.339Z"
+   "capso": "2026-12-24T21:08:01.653Z"
   },
   {
    "id": "6b24b04c7327047892eaf570",
@@ -2468,13 +2598,13 @@
    "so": {
     "reactions": 1,
     "comments": 0,
-    "engagementRate": 3.43,
-    "impressions": 233,
-    "reach": 102,
+    "engagementRate": 3.36,
+    "impressions": 238,
+    "reach": 104,
     "shares": 1,
     "clicks": 6
    },
-   "capso": "2026-12-23T22:02:53.952Z"
+   "capso": "2026-12-24T21:03:04.865Z"
   },
   {
    "id": "6b24b096956ece05c4058cba",
@@ -2495,7 +2625,7 @@
     "follows": 0,
     "reach": 222
    },
-   "capso": "2026-12-24T03:04:33.844Z"
+   "capso": "2026-12-24T21:05:01.490Z"
   },
   {
    "id": "6b24b0694bfc3978890e57c6",
@@ -2509,13 +2639,13 @@
    "so": {
     "reactions": 11,
     "comments": 15,
-    "engagementRate": 1.33,
-    "views": 1962,
+    "engagementRate": 1.32,
+    "views": 1973,
     "quotes": 0,
     "reposts": 0,
     "shares": 2
    },
-   "capso": "2026-12-23T22:07:03.339Z"
+   "capso": "2026-12-24T21:08:01.653Z"
   },
   {
    "id": "6b24b04c7327047892eaf58e",
@@ -2529,13 +2659,13 @@
    "so": {
     "reactions": 4,
     "comments": 0,
-    "engagementRate": 3.15,
-    "impressions": 222,
-    "reach": 101,
-    "shares": 1,
+    "engagementRate": 2.64,
+    "impressions": 227,
+    "reach": 103,
+    "shares": 0,
     "clicks": 2
    },
-   "capso": "2026-12-23T22:02:53.952Z"
+   "capso": "2026-12-24T21:03:04.865Z"
   },
   {
    "id": "6b24b096956ece05c4058cc5",
@@ -2556,7 +2686,7 @@
     "follows": 0,
     "reach": 263
    },
-   "capso": "2026-12-24T03:04:33.890Z"
+   "capso": "2026-12-24T21:05:01.490Z"
   },
   {
    "id": "6b24b0694bfc3978890e57c7",
@@ -2570,13 +2700,13 @@
    "so": {
     "reactions": 10,
     "comments": 15,
-    "engagementRate": 1.44,
-    "views": 1737,
+    "engagementRate": 1.43,
+    "views": 1748,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-23T22:07:03.339Z"
+   "capso": "2026-12-24T21:08:01.653Z"
   },
   {
    "id": "6b24b04c7327047892eaf573",
@@ -2590,13 +2720,13 @@
    "so": {
     "reactions": 3,
     "comments": 0,
-    "engagementRate": 3.02,
-    "impressions": 265,
-    "reach": 124,
+    "engagementRate": 2.97,
+    "impressions": 269,
+    "reach": 125,
     "shares": 0,
     "clicks": 5
    },
-   "capso": "2026-12-23T22:02:53.952Z"
+   "capso": "2026-12-24T21:03:04.865Z"
   },
   {
    "id": "6b24b0694bfc3978890e57bf",
@@ -2611,12 +2741,12 @@
     "reactions": 4,
     "comments": 0,
     "engagementRate": 0.31,
-    "views": 1289,
+    "views": 1297,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-23T22:07:03.339Z"
+   "capso": "2026-12-24T21:08:01.653Z"
   },
   {
    "id": "6b24b096956ece05c4058cca",
@@ -2630,14 +2760,14 @@
    "so": {
     "reactions": 3,
     "comments": 0,
-    "engagementRate": 1.75,
-    "views": 351,
+    "engagementRate": 1.74,
+    "views": 352,
     "shares": 0,
     "saves": 0,
     "follows": 0,
-    "reach": 171
+    "reach": 172
    },
-   "capso": "2026-12-24T03:04:33.820Z"
+   "capso": "2026-12-24T21:05:01.490Z"
   },
   {
    "id": "6b24b04c7327047892eaf58b",
@@ -5173,26 +5303,81 @@
  ],
  "hen": [
   {
-   "id": "6b2bea87256d7198d0a8e561",
+   "id": "6b2d3c389b795f9a8daab0bc",
    "kenh": "facebook",
-   "luc": "2026-12-24T15:30:00.000Z",
+   "luc": "2026-12-25T01:45:00.000Z",
    "story": true
   },
   {
-   "id": "6b2bea860040109f6abe28c7",
+   "id": "6b2d3c3861e424a9f89f50ad",
    "kenh": "instagram",
-   "luc": "2026-12-24T15:30:00.000Z",
+   "luc": "2026-12-25T01:45:00.000Z",
    "story": true
   },
   {
-   "id": "6b29d5b763db521ce11382fa",
-   "kenh": "threads",
-   "luc": "2026-12-25T01:30:00.000Z"
+   "id": "6b2d3c3abc1a406ff0a77e63",
+   "kenh": "facebook",
+   "luc": "2026-12-25T04:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b2d3c39bc1a406ff0a77e62",
+   "kenh": "instagram",
+   "luc": "2026-12-25T04:30:00.000Z",
+   "story": true
   },
   {
    "id": "6b2c618219ced2050a7df66e",
    "kenh": "instagram",
    "luc": "2026-12-25T05:00:00.000Z"
+  },
+  {
+   "id": "6b2d3c3bbc1a406ff0a77e9a",
+   "kenh": "facebook",
+   "luc": "2026-12-25T05:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b2d3c3abc1a406ff0a77e64",
+   "kenh": "instagram",
+   "luc": "2026-12-25T05:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b2d3c3c61e424a9f89f52e8",
+   "kenh": "facebook",
+   "luc": "2026-12-25T08:00:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b2d3c3b7d6a8c0c22781e87",
+   "kenh": "instagram",
+   "luc": "2026-12-25T08:00:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b2d3c3dbc1a406ff0a77ea5",
+   "kenh": "facebook",
+   "luc": "2026-12-25T10:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b2d3c3d61e424a9f89f52e9",
+   "kenh": "instagram",
+   "luc": "2026-12-25T10:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b2d3c3ed256f8ae32239472",
+   "kenh": "instagram",
+   "luc": "2026-12-25T12:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b2d3c3e780f48bf2a686249",
+   "kenh": "facebook",
+   "luc": "2026-12-25T12:30:00.000Z",
+   "story": true
   },
   {
    "id": "6b2c618319ced2050a7df695",
@@ -5203,6 +5388,30 @@
    "id": "6b29d5b88ce2727aa1110c38",
    "kenh": "threads",
    "luc": "2026-12-25T14:00:00.000Z"
+  },
+  {
+   "id": "6b2d3c407d6a8c0c22781f86",
+   "kenh": "facebook",
+   "luc": "2026-12-25T14:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b2d3c3f799bc4be8f203bbb",
+   "kenh": "instagram",
+   "luc": "2026-12-25T14:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b2d3c41bc1a406ff0a77f65",
+   "kenh": "facebook",
+   "luc": "2026-12-25T15:30:00.000Z",
+   "story": true
+  },
+  {
+   "id": "6b2d3c40a2e9933895edf311",
+   "kenh": "instagram",
+   "luc": "2026-12-25T15:30:00.000Z",
+   "story": true
   },
   {
    "id": "6b29d67d8ce2727aa1114f9f",
