@@ -1,6 +1,18 @@
 {
- "capnhat": "2026-12-31T07:41:07.538Z",
+ "capnhat": "2026-12-31T14:21:21.336Z",
  "bai": [
+  {
+   "id": "6b3664520d19fd9d74cb4583",
+   "kenh": "threads",
+   "kenhId": "6b24b05bb77058c040087f36",
+   "loai": "Bài chữ",
+   "luc": "2026-12-31T14:18:53.000Z",
+   "noidung": "Các chị em nay có COUNTDOWN ko ạ?!",
+   "link": "https://www.threads.com/@mincharie.22/post/DhnbNwwE5pQ",
+   "anh": null,
+   "so": null,
+   "capso": null
+  },
   {
    "id": "6b35fb7171f18040beed6650",
    "kenh": "threads",
@@ -10,8 +22,54 @@
    "noidung": "Khi mọi người biết tới page tui, câu đầu tiên sẽ là:\n- huhu sao giờ e mới biết tới c, mê đồ c may quá điii\nHihi, e mà e vui tới chớtttt",
    "link": "https://www.threads.com/@mincharie.22/post/DhmoAP6k1yB",
    "anh": null,
-   "so": null,
-   "capso": null
+   "so": {
+    "reactions": 1,
+    "comments": 0,
+    "engagementRate": 0.45,
+    "views": 221,
+    "quotes": 0,
+    "reposts": 0,
+    "shares": 0
+   },
+   "capso": "2026-12-31T14:15:14.050Z"
+  },
+  {
+   "id": "6b3631cf07489a91987a1b17",
+   "kenh": "instagram",
+   "kenhId": "6b24b092b77058c0400883f9",
+   "story": true,
+   "loai": "Video",
+   "luc": "2026-12-31T06:50:49.000Z",
+   "noidung": "",
+   "link": "https://www.instagram.com/stories/mincharie.22/4064111408496105135",
+   "anh": "anh/6b3631cf07489a91987a1b17.jpg",
+   "so": {
+    "views": 13,
+    "reach": 9,
+    "comments": 0,
+    "engagementRate": 0,
+    "reactions": 0
+   },
+   "capso": "2026-12-31T10:43:27.196Z"
+  },
+  {
+   "id": "6b3631cf07489a91987a1b16",
+   "kenh": "instagram",
+   "kenhId": "6b24b092b77058c0400883f9",
+   "story": true,
+   "loai": "Video",
+   "luc": "2026-12-31T06:50:06.000Z",
+   "noidung": "",
+   "link": "https://www.instagram.com/stories/mincharie.22/4064111042528519276",
+   "anh": "anh/6b3631cf07489a91987a1b16.jpg",
+   "so": {
+    "views": 12,
+    "reach": 9,
+    "comments": 0,
+    "engagementRate": 0,
+    "reactions": 0
+   },
+   "capso": "2026-12-31T10:43:27.195Z"
   },
   {
    "id": "6b346ccc816c717eb76d9ec7",
@@ -24,13 +82,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4063648675810425130",
    "anh": "anh/6b346ccc816c717eb76d9ec7.jpg",
    "so": {
-    "views": 14,
-    "reach": 12,
+    "views": 22,
+    "reach": 17,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-31T05:10:09.982Z"
+   "capso": "2026-12-31T10:43:27.194Z"
   },
   {
    "id": "6b346ccc57756705bf8db35c",
@@ -48,7 +106,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-31T05:33:24.648Z"
+   "capso": "2026-12-31T10:38:30.689Z"
   },
   {
    "id": "6b3425348c7ad6599ff58cf2",
@@ -61,13 +119,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4063618786724122652",
    "anh": "anh/6b3425348c7ad6599ff58cf2.jpg",
    "so": {
-    "views": 14,
-    "reach": 13,
+    "views": 26,
+    "reach": 21,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-31T05:10:09.984Z"
+   "capso": "2026-12-31T10:43:27.197Z"
   },
   {
    "id": "6b34253583506ddaddef9cbd",
@@ -85,7 +143,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-31T05:33:24.650Z"
+   "capso": "2026-12-31T10:38:30.695Z"
   },
   {
    "id": "6b342533816c717eb7514714",
@@ -98,13 +156,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4063588610549171837",
    "anh": "anh/6b342533816c717eb7514714.jpg",
    "so": {
-    "views": 17,
-    "reach": 17,
+    "views": 36,
+    "reach": 30,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-31T05:10:10.040Z"
+   "capso": "2026-12-31T13:23:57.132Z"
   },
   {
    "id": "6b337bf32e0f5d2fa06d2bf7",
@@ -117,14 +175,14 @@
    "anh": "anh/6b337bf32e0f5d2fa06d2bf7.jpg",
    "so": {
     "reactions": 2,
-    "comments": 1,
-    "engagementRate": 4.21,
-    "views": 95,
+    "comments": 4,
+    "engagementRate": 1.77,
+    "views": 395,
     "quotes": 0,
     "reposts": 1,
     "shares": 0
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.050Z"
   },
   {
    "id": "6b342533ee76f8b08e27b996",
@@ -142,7 +200,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-31T05:33:24.645Z"
+   "capso": "2026-12-31T13:21:27.691Z"
   },
   {
    "id": "6b342532929979eff7738736",
@@ -156,13 +214,13 @@
    "so": {
     "reactions": 1,
     "comments": 0,
-    "engagementRate": 18.18,
-    "impressions": 22,
-    "reach": 13,
+    "engagementRate": 7.41,
+    "impressions": 54,
+    "reach": 31,
     "shares": 0,
     "clicks": 3
    },
-   "capso": "2026-12-30T15:04:05.784Z"
+   "capso": "2026-12-31T14:04:13.176Z"
   },
   {
    "id": "6b3425312a68e87cc68835a2",
@@ -175,13 +233,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4063558107724984160",
    "anh": "anh/6b3425312a68e87cc68835a2.jpg",
    "so": {
-    "views": 19,
-    "reach": 19,
+    "views": 33,
+    "reach": 30,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-31T05:10:10.031Z"
+   "capso": "2026-12-31T12:22:42.550Z"
   },
   {
    "id": "6b342531929979eff77386ed",
@@ -199,7 +257,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-31T05:33:24.643Z"
+   "capso": "2026-12-31T12:21:21.061Z"
   },
   {
    "id": "6b34252f131484acae2d6527",
@@ -212,13 +270,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4063497312948793279",
    "anh": "anh/6b34252f131484acae2d6527.jpg",
    "so": {
-    "views": 27,
-    "reach": 24,
+    "views": 34,
+    "reach": 31,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-31T05:10:09.983Z"
+   "capso": "2026-12-31T10:21:53.936Z"
   },
   {
    "id": "6b342530ee76f8b08e27b8ad",
@@ -236,7 +294,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-31T05:33:24.646Z"
+   "capso": "2026-12-31T10:21:15.309Z"
   },
   {
    "id": "6b34e4fb9835332d43a8cf80",
@@ -249,13 +307,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4063487303982554932",
    "anh": "anh/6b34e4fb9835332d43a8cf80.jpg",
    "so": {
-    "views": 30,
-    "reach": 25,
+    "views": 40,
+    "reach": 32,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-31T05:10:10.022Z"
+   "capso": "2026-12-31T10:00:50.812Z"
   },
   {
    "id": "6b34e4fb9835332d43a8cf7f",
@@ -268,13 +326,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4063466335868419850",
    "anh": "anh/6b34e4fb9835332d43a8cf7f.jpg",
    "so": {
-    "views": 29,
-    "reach": 25,
+    "views": 35,
+    "reach": 29,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-31T05:10:10.026Z"
+   "capso": "2026-12-31T09:19:13.983Z"
   },
   {
    "id": "6b34252e8c7ad6599ff58754",
@@ -287,13 +345,13 @@
    "link": "https://www.instagram.com/stories/mincharie.22/4063422274973281830",
    "anh": "anh/6b34252e8c7ad6599ff58754.jpg",
    "so": {
-    "views": 31,
-    "reach": 27,
+    "views": 38,
+    "reach": 34,
     "comments": 0,
     "engagementRate": 0,
     "reactions": 0
    },
-   "capso": "2026-12-31T05:10:09.987Z"
+   "capso": "2026-12-31T07:52:39.892Z"
   },
   {
    "id": "6b337bfa7cf40506c88f3f73",
@@ -311,7 +369,7 @@
     "reactions": 0,
     "shares": 0
    },
-   "capso": "2026-12-31T05:33:24.638Z"
+   "capso": "2026-12-31T07:51:43.250Z"
   },
   {
    "id": "6b34252d131484acae2d634f",
@@ -362,14 +420,14 @@
    "so": {
     "reactions": 1,
     "comments": 0,
-    "engagementRate": 1.66,
-    "views": 415,
+    "engagementRate": 1.37,
+    "views": 508,
     "shares": 0,
     "saves": 2,
     "follows": 0,
-    "reach": 181
+    "reach": 219
    },
-   "capso": "2026-12-31T03:05:46.894Z"
+   "capso": "2026-12-31T14:06:15.479Z"
   },
   {
    "id": "6b348ddd4707bb42baa8f93e",
@@ -607,14 +665,14 @@
    "so": {
     "reactions": 0,
     "comments": 0,
-    "engagementRate": 1.23,
-    "views": 173,
+    "engagementRate": 1.11,
+    "views": 210,
     "shares": 0,
     "saves": 1,
     "follows": 0,
-    "reach": 81
+    "reach": 90
    },
-   "capso": "2026-12-31T03:05:46.872Z"
+   "capso": "2026-12-31T14:06:15.479Z"
   },
   {
    "id": "6b304fbceecc05c0d3b8d8ce",
@@ -628,13 +686,13 @@
    "so": {
     "reactions": 3,
     "comments": 5,
-    "engagementRate": 1,
-    "views": 798,
+    "engagementRate": 0.89,
+    "views": 897,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.050Z"
   },
   {
    "id": "6b3325e72e0f5d2fa04d7c97",
@@ -1042,13 +1100,13 @@
    "so": {
     "reactions": 12,
     "comments": 11,
-    "engagementRate": 0.89,
-    "views": 2585,
+    "engagementRate": 0.86,
+    "views": 2666,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.050Z"
   },
   {
    "id": "6b30473f3b7750b7ea33a252",
@@ -1062,13 +1120,13 @@
    "so": {
     "reactions": 10,
     "comments": 1,
-    "engagementRate": 12.01,
-    "impressions": 333,
-    "reach": 206,
+    "engagementRate": 11.46,
+    "impressions": 349,
+    "reach": 212,
     "shares": 0,
     "clicks": 29
    },
-   "capso": "2026-12-30T15:04:05.784Z"
+   "capso": "2026-12-31T14:04:13.176Z"
   },
   {
    "id": "6b31ba34ff2c8162daa3dc11",
@@ -1436,13 +1494,13 @@
    "so": {
     "reactions": 3,
     "comments": 4,
-    "engagementRate": 0.4,
-    "views": 1756,
+    "engagementRate": 0.39,
+    "views": 1812,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.050Z"
   },
   {
    "id": "6b3117d37e66e02da134f36e",
@@ -1475,13 +1533,13 @@
    "so": {
     "reactions": 2,
     "comments": 0,
-    "engagementRate": 9.38,
-    "impressions": 128,
-    "reach": 66,
+    "engagementRate": 8.7,
+    "impressions": 138,
+    "reach": 69,
     "shares": 0,
     "clicks": 10
    },
-   "capso": "2026-12-30T15:04:05.784Z"
+   "capso": "2026-12-31T14:04:13.176Z"
   },
   {
    "id": "6b303de2b240e18b87235242",
@@ -1702,13 +1760,13 @@
    "so": {
     "reactions": 3,
     "comments": 6,
-    "engagementRate": 0.62,
-    "views": 1775,
+    "engagementRate": 0.6,
+    "views": 1830,
     "quotes": 0,
     "reposts": 2,
     "shares": 0
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.050Z"
   },
   {
    "id": "6b308e4a1861edb2c7be2edf",
@@ -1798,12 +1856,12 @@
     "reactions": 1,
     "comments": 1,
     "engagementRate": 0.2,
-    "views": 978,
+    "views": 1025,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.050Z"
   },
   {
    "id": "6b2e8da43b7750b7ea99dddf",
@@ -2150,13 +2208,13 @@
    "so": {
     "reactions": 3,
     "comments": 1,
-    "engagementRate": 0.59,
-    "views": 848,
+    "engagementRate": 0.56,
+    "views": 890,
     "quotes": 0,
     "reposts": 1,
     "shares": 0
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.050Z"
   },
   {
    "id": "6b2c618319ced2050a7df695",
@@ -2170,13 +2228,13 @@
    "so": {
     "reactions": 3,
     "comments": 0,
-    "engagementRate": 7.81,
-    "impressions": 128,
-    "reach": 65,
+    "engagementRate": 7.09,
+    "impressions": 141,
+    "reach": 67,
     "shares": 0,
     "clicks": 7
    },
-   "capso": "2026-12-30T15:04:05.784Z"
+   "capso": "2026-12-31T14:04:13.176Z"
   },
   {
    "id": "6b2d3c3ed256f8ae32239472",
@@ -2357,14 +2415,14 @@
    "so": {
     "reactions": 3,
     "comments": 0,
-    "engagementRate": 1.9,
-    "views": 373,
+    "engagementRate": 1.89,
+    "views": 389,
     "shares": 0,
     "saves": 0,
     "follows": 0,
-    "reach": 158
+    "reach": 159
    },
-   "capso": "2026-12-31T03:05:46.880Z"
+   "capso": "2026-12-31T14:06:15.479Z"
   },
   {
    "id": "6b2d3c39bc1a406ff0a77e62",
@@ -2452,13 +2510,13 @@
    "so": {
     "reactions": 2,
     "comments": 1,
-    "engagementRate": 0.24,
-    "views": 1238,
+    "engagementRate": 0.23,
+    "views": 1278,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.050Z"
   },
   {
    "id": "6b2d3c15d256f8ae32238607",
@@ -2584,14 +2642,14 @@
     "reactions": 0,
     "comments": 0,
     "engagementRate": 0,
-    "views": 134,
+    "views": 139,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 8.68,
-    "averageTimeWatched": 5.85,
+    "totalTimeWatched": 9.7,
+    "averageTimeWatched": 6.47,
     "reach": 83
    },
-   "capso": "2026-12-31T03:05:46.879Z"
+   "capso": "2026-12-31T14:06:15.479Z"
   },
   {
    "id": "6b2bcac5ddcefce61a04b3d7",
@@ -2605,13 +2663,13 @@
    "so": {
     "reactions": 1,
     "comments": 0,
-    "engagementRate": 2.24,
-    "impressions": 134,
-    "reach": 77,
+    "engagementRate": 2.07,
+    "impressions": 145,
+    "reach": 78,
     "shares": 0,
     "clicks": 2
    },
-   "capso": "2026-12-30T15:04:05.784Z"
+   "capso": "2026-12-31T14:04:13.176Z"
   },
   {
    "id": "6b2bcad82dae516e30353ccd",
@@ -2847,13 +2905,13 @@
    "so": {
     "reactions": 4,
     "comments": 1,
-    "engagementRate": 0.59,
-    "views": 841,
+    "engagementRate": 0.57,
+    "views": 881,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.050Z"
   },
   {
    "id": "6b2bcac8cdc497646c7fdd62",
@@ -2978,13 +3036,13 @@
    "so": {
     "reactions": 2,
     "comments": 1,
-    "engagementRate": 0.24,
-    "views": 1269,
+    "engagementRate": 0.23,
+    "views": 1304,
     "quotes": 0,
     "reposts": 0,
     "shares": 1
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.050Z"
   },
   {
    "id": "6b2a8809ea27113b742f8337",
@@ -3035,13 +3093,13 @@
    "so": {
     "reactions": 3,
     "comments": 0,
-    "engagementRate": 3.31,
-    "impressions": 332,
-    "reach": 271,
+    "engagementRate": 3.27,
+    "impressions": 336,
+    "reach": 273,
     "shares": 2,
     "clicks": 6
    },
-   "capso": "2026-12-30T15:04:05.785Z"
+   "capso": "2026-12-31T14:04:13.176Z"
   },
   {
    "id": "6b2a8808a250282f1de690a2",
@@ -3407,15 +3465,15 @@
    "so": {
     "reactions": 1,
     "comments": 0,
-    "engagementRate": 0.8,
-    "views": 171,
+    "engagementRate": 0.79,
+    "views": 173,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 9.37,
-    "averageTimeWatched": 4.53,
-    "reach": 125
+    "totalTimeWatched": 9.43,
+    "averageTimeWatched": 4.49,
+    "reach": 127
    },
-   "capso": "2026-12-31T03:05:46.898Z"
+   "capso": "2026-12-31T14:06:15.479Z"
   },
   {
    "id": "6b29c7dcb3fbd43a639fb36f",
@@ -3651,13 +3709,13 @@
    "so": {
     "reactions": 3,
     "comments": 5,
-    "engagementRate": 0.73,
-    "views": 1096,
+    "engagementRate": 0.7,
+    "views": 1135,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.050Z"
   },
   {
    "id": "6b291adbef20f70279aef878",
@@ -3782,13 +3840,13 @@
    "so": {
     "reactions": 3,
     "comments": 1,
-    "engagementRate": 0.53,
-    "views": 757,
+    "engagementRate": 0.51,
+    "views": 792,
     "quotes": 0,
     "reposts": 0,
     "shares": 1
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.050Z"
   },
   {
    "id": "6b27dd11544619e1600fdbf9",
@@ -3840,14 +3898,14 @@
     "reactions": 3,
     "comments": 0,
     "engagementRate": 2.7,
-    "views": 205,
+    "views": 208,
     "shares": 1,
     "saves": 0,
-    "totalTimeWatched": 10.53,
-    "averageTimeWatched": 3.93,
+    "totalTimeWatched": 11.09,
+    "averageTimeWatched": 4.08,
     "reach": 148
    },
-   "capso": "2026-12-31T03:05:46.935Z"
+   "capso": "2026-12-31T14:06:15.479Z"
   },
   {
    "id": "6b27dce4c7a6e541bd3c22c4",
@@ -3861,13 +3919,13 @@
    "so": {
     "reactions": 3,
     "comments": 0,
-    "engagementRate": 1.94,
-    "impressions": 206,
+    "engagementRate": 1.9,
+    "impressions": 210,
     "reach": 165,
     "shares": 0,
     "clicks": 1
    },
-   "capso": "2026-12-30T15:04:05.785Z"
+   "capso": "2026-12-31T14:04:13.176Z"
   },
   {
    "id": "6b27dd0fc7a6e541bd3c3417",
@@ -4177,13 +4235,13 @@
    "so": {
     "reactions": 11,
     "comments": 11,
-    "engagementRate": 0.92,
-    "views": 2403,
+    "engagementRate": 0.9,
+    "views": 2435,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.050Z"
   },
   {
    "id": "6b24c23afe56bf747ced5f0e",
@@ -4234,13 +4292,13 @@
    "so": {
     "reactions": 6,
     "comments": 1,
-    "engagementRate": 10.8,
-    "impressions": 324,
+    "engagementRate": 10.61,
+    "impressions": 330,
     "reach": 104,
     "shares": 0,
     "clicks": 29
    },
-   "capso": "2026-12-30T15:04:05.785Z"
+   "capso": "2026-12-31T14:04:13.177Z"
   },
   {
    "id": "6b24c21c1944729d88aee415",
@@ -4440,14 +4498,14 @@
    "so": {
     "reactions": 13,
     "comments": 0,
-    "engagementRate": 4.11,
-    "views": 928,
+    "engagementRate": 4.09,
+    "views": 931,
     "shares": 0,
     "saves": 1,
     "follows": 0,
-    "reach": 341
+    "reach": 342
    },
-   "capso": "2026-12-31T03:05:46.883Z"
+   "capso": "2026-12-31T14:06:15.480Z"
   },
   {
    "id": "6b24c21ac0c7ba1de17afa66",
@@ -4724,13 +4782,13 @@
    "so": {
     "reactions": 19,
     "comments": 27,
-    "engagementRate": 1.26,
-    "views": 3657,
+    "engagementRate": 1.25,
+    "views": 3685,
     "quotes": 0,
     "reposts": 0,
     "shares": 1
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.051Z"
   },
   {
    "id": "6b24b04c7327047892eaf572",
@@ -4764,13 +4822,13 @@
    "so": {
     "reactions": 16,
     "comments": 13,
-    "engagementRate": 1.26,
-    "views": 2457,
+    "engagementRate": 1.25,
+    "views": 2489,
     "quotes": 1,
     "reposts": 1,
     "shares": 2
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.051Z"
   },
   {
    "id": "6b24b096956ece05c4058cbd",
@@ -4784,14 +4842,14 @@
    "so": {
     "reactions": 4,
     "comments": 2,
-    "engagementRate": 2.78,
-    "views": 476,
+    "engagementRate": 2.76,
+    "views": 481,
     "shares": 0,
     "saves": 0,
     "follows": 0,
-    "reach": 216
+    "reach": 217
    },
-   "capso": "2026-12-31T03:05:46.896Z"
+   "capso": "2026-12-31T14:06:15.480Z"
   },
   {
    "id": "6b24b04c7327047892eaf574",
@@ -4826,13 +4884,13 @@
     "reactions": 2,
     "comments": 0,
     "engagementRate": 0.73,
-    "views": 575,
+    "views": 580,
     "shares": 0,
     "saves": 0,
     "follows": 0,
-    "reach": 273
+    "reach": 275
    },
-   "capso": "2026-12-31T03:05:46.890Z"
+   "capso": "2026-12-31T14:06:15.480Z"
   },
   {
    "id": "6b24b04c7327047892eaf57b",
@@ -4866,13 +4924,13 @@
    "so": {
     "reactions": 5,
     "comments": 10,
-    "engagementRate": 0.71,
-    "views": 2123,
+    "engagementRate": 0.7,
+    "views": 2144,
     "quotes": 0,
     "reposts": 0,
     "shares": 1
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.051Z"
   },
   {
    "id": "6b24b096956ece05c4058cb9",
@@ -4887,14 +4945,14 @@
     "reactions": 2,
     "comments": 1,
     "engagementRate": 1.46,
-    "views": 286,
+    "views": 287,
     "shares": 0,
     "saves": 0,
-    "totalTimeWatched": 13.57,
+    "totalTimeWatched": 13.66,
     "averageTimeWatched": 3.53,
-    "reach": 205
+    "reach": 206
    },
-   "capso": "2026-12-31T03:05:46.878Z"
+   "capso": "2026-12-31T14:06:15.480Z"
   },
   {
    "id": "6b24b096956ece05c4058cbb",
@@ -4908,14 +4966,14 @@
    "so": {
     "reactions": 1,
     "comments": 0,
-    "engagementRate": 3.31,
-    "views": 321,
+    "engagementRate": 3.28,
+    "views": 324,
     "shares": 3,
     "saves": 0,
     "follows": 0,
-    "reach": 121
+    "reach": 122
    },
-   "capso": "2026-12-31T03:05:46.885Z"
+   "capso": "2026-12-31T14:06:15.480Z"
   },
   {
    "id": "6b24b04c7327047892eaf571",
@@ -4949,13 +5007,13 @@
    "so": {
     "reactions": 12,
     "comments": 9,
-    "engagementRate": 0.78,
-    "views": 2834,
+    "engagementRate": 0.75,
+    "views": 2918,
     "quotes": 0,
     "reposts": 1,
     "shares": 0
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.051Z"
   },
   {
    "id": "6b24b096956ece05c4058cd2",
@@ -4970,13 +5028,13 @@
     "reactions": 3,
     "comments": 0,
     "engagementRate": 2.75,
-    "views": 482,
+    "views": 484,
     "shares": 1,
     "saves": 2,
     "follows": 0,
     "reach": 218
    },
-   "capso": "2026-12-31T03:05:46.891Z"
+   "capso": "2026-12-31T14:06:15.480Z"
   },
   {
    "id": "6b24b0694bfc3978890e57c2",
@@ -4990,13 +5048,13 @@
    "so": {
     "reactions": 8,
     "comments": 10,
-    "engagementRate": 1.15,
-    "views": 1653,
+    "engagementRate": 1.14,
+    "views": 1673,
     "quotes": 0,
     "reposts": 1,
     "shares": 1
    },
-   "capso": "2026-12-30T15:14:16.035Z"
+   "capso": "2026-12-31T14:15:14.051Z"
   },
   {
    "id": "6b24b04c7327047892eaf56e",
@@ -5030,13 +5088,13 @@
    "so": {
     "reactions": 11,
     "comments": 8,
-    "engagementRate": 0.56,
-    "views": 3419,
+    "engagementRate": 0.55,
+    "views": 3438,
     "quotes": 0,
     "reposts": 0,
     "shares": 0
    },
-   "capso": "2026-12-30T15:14:16.036Z"
+   "capso": "2026-12-31T14:15:14.051Z"
   },
   {
    "id": "6b24b04c7327047892eaf570",
@@ -5077,7 +5135,7 @@
     "follows": 0,
     "reach": 237
    },
-   "capso": "2026-12-31T03:05:46.853Z"
+   "capso": "2026-12-31T14:06:15.480Z"
   },
   {
    "id": "6b24b0694bfc3978890e57c6",
@@ -5091,13 +5149,13 @@
    "so": {
     "reactions": 12,
     "comments": 15,
-    "engagementRate": 1.27,
-    "views": 2124,
+    "engagementRate": 1.26,
+    "views": 2141,
     "quotes": 0,
     "reposts": 0,
     "shares": 2
    },
-   "capso": "2026-12-30T15:14:16.036Z"
+   "capso": "2026-12-31T14:15:14.051Z"
   },
   {
    "id": "6b24b04c7327047892eaf58e",
