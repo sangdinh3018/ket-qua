@@ -1,6 +1,44 @@
 {
- "capnhat": "2027-01-01T14:18:40.766Z",
+ "capnhat": "2027-01-02T01:35:02.077Z",
  "bai": [
+  {
+   "id": "6b37e200eb3a7e624c9d28ef",
+   "kenh": "instagram",
+   "kenhId": "6b24b092b77058c0400883f9",
+   "story": true,
+   "loai": "Video",
+   "luc": "2027-01-01T12:24:33.000Z",
+   "noidung": "",
+   "link": "https://www.instagram.com/stories/mincharie.22/4065004114288892557",
+   "anh": "anh/6b37e200eb3a7e624c9d28ef.jpg",
+   "so": {
+    "views": 20,
+    "reach": 18,
+    "comments": 0,
+    "engagementRate": 0,
+    "reactions": 0
+   },
+   "capso": "2027-01-02T00:01:26.794Z"
+  },
+  {
+   "id": "6b37e200eb3a7e624c9d28f0",
+   "kenh": "instagram",
+   "kenhId": "6b24b092b77058c0400883f9",
+   "story": true,
+   "loai": "Video",
+   "luc": "2027-01-01T12:24:04.000Z",
+   "noidung": "",
+   "link": "https://www.instagram.com/stories/mincharie.22/4065003867992603139",
+   "anh": "anh/6b37e200eb3a7e624c9d28f0.jpg",
+   "so": {
+    "views": 25,
+    "reach": 21,
+    "comments": 0,
+    "engagementRate": 0,
+    "reactions": 0
+   },
+   "capso": "2027-01-02T00:01:26.805Z"
+  },
   {
    "id": "6b3761cd8d0fbc928e629dfd",
    "kenh": "threads",
